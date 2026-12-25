@@ -1,7 +1,7 @@
 import type { Lesson } from './course';
 
 // Initial curriculum adapted from the actual 15 JavaPro packages.
-// The examples are standalone original adaptations for the single-file Java IDE.
+// The examples are original adaptations organized as runnable Java projects.
 export const javaProModules = [
   {
     "name": "01 · Classes and clean code",
@@ -77,11 +77,26 @@ export const javaProLessons: Lesson[] = [
       "static allows main to run without creating an object.",
       "println prints and moves to the next line."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        System.out.println(\"Hello, Java!\");\n        System.out.println(\"Learning Java\");\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        System.out.println(\"Hello, Java!\");\n        System.out.println(\"Learning Java\");\n    }\n}"
+      }
+    ],
     "task": "Print exactly Hello, Webster!",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "Hello, Webster!",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        System.out.println(\"Hello, Webster!\");\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        System.out.println(\"Hello, Webster!\");\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m01_classe_mail",
@@ -102,11 +117,26 @@ export const javaProLessons: Lesson[] = [
       "static final constants cannot be reassigned.",
       "Spaces around operators help readability."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        int stockQuantity = 10;\n        int addedQuantity = 20;\n        int totalStock = stockQuantity + addedQuantity;\n        System.out.println(\"Stock: \" + totalStock);\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        int stockQuantity = 10;\n        int addedQuantity = 20;\n        int totalStock = stockQuantity + addedQuantity;\n        System.out.println(\"Stock: \" + totalStock);\n    }\n}"
+      }
+    ],
     "task": "Create stockQuantity = 25 and addedQuantity = 15. Print Stock: 40.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "Stock: 40",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        int stockQuantity = 25;\n        int addedQuantity = 15;\n        System.out.println(\"Stock: \" + (stockQuantity + addedQuantity));\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        int stockQuantity = 25;\n        int addedQuantity = 15;\n        System.out.println(\"Stock: \" + (stockQuantity + addedQuantity));\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m01_classe_mail",
@@ -128,11 +158,26 @@ export const javaProLessons: Lesson[] = [
       "double supports decimal results.",
       "Use parentheses to evaluate arithmetic before string concatenation."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        double first = 50;\n        double second = 80;\n        System.out.println(\"Sum: \" + (first + second));\n        System.out.println(\"Division: \" + first / second);\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        double first = 50;\n        double second = 80;\n        System.out.println(\"Sum: \" + (first + second));\n        System.out.println(\"Division: \" + first / second);\n    }\n}"
+      }
+    ],
     "task": "Use 60 and 20 as double values. Print the sum and division with the same labels.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "Sum: 80.0\nDivision: 3.0",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        double first = 60;\n        double second = 20;\n        System.out.println(\"Sum: \" + (first + second));\n        System.out.println(\"Division: \" + first / second);\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        double first = 60;\n        double second = 20;\n        System.out.println(\"Sum: \" + (first + second));\n        System.out.println(\"Division: \" + first / second);\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m01_classe_mail",
@@ -153,11 +198,26 @@ export const javaProLessons: Lesson[] = [
       "boolean holds true or false; char holds one UTF-16 code unit.",
       "A wrapper can be null; unboxing null throws an exception."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        int age = 38;\n        Integer boxed = age;\n        int unboxed = boxed;\n        System.out.println(unboxed);\n        boolean active = true;\n        System.out.println(active);\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        int age = 38;\n        Integer boxed = age;\n        int unboxed = boxed;\n        System.out.println(unboxed);\n        boolean active = true;\n        System.out.println(active);\n    }\n}"
+      }
+    ],
     "task": "Box the primitive int 42 into an Integer, then unbox and print it.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "42",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        int value = 42;\n        Integer boxed = value;\n        int unboxed = boxed;\n        System.out.println(unboxed);\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        int value = 42;\n        Integer boxed = value;\n        int unboxed = boxed;\n        System.out.println(unboxed);\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m02_variaveis_tipoe_operador",
@@ -180,11 +240,26 @@ export const javaProLessons: Lesson[] = [
       "Use 38F for float; 38.0 is double.",
       "var requires an initializer and cannot declare instance fields."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        Integer age = 38;\n        var inferredAge = 38;\n        Float rate = 38F;\n        var inferredRate = 38F;\n        var average = 38.0;\n        System.out.println(inferredAge + 2);\n        System.out.println(inferredRate + 2F);\n        System.out.println(average + 2);\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        Integer age = 38;\n        var inferredAge = 38;\n        Float rate = 38F;\n        var inferredRate = 38F;\n        var average = 38.0;\n        System.out.println(inferredAge + 2);\n        System.out.println(inferredRate + 2F);\n        System.out.println(average + 2);\n    }\n}"
+      }
+    ],
     "task": "Declare var total = 12.5 and print total multiplied by 2.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "25.0",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        var total = 12.5;\n        System.out.println(total * 2);\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        var total = 12.5;\n        System.out.println(total * 2);\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m02_variaveis_tipoe_operador",
@@ -205,11 +280,26 @@ export const javaProLessons: Lesson[] = [
       "Casting double to int discards the fractional part.",
       "+= changes the value of a variable."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        int count = 8;\n        long largerCount = count;\n        double decimal = 19.9;\n        int whole = (int) decimal;\n        System.out.println(largerCount);\n        System.out.println(whole);\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        int count = 8;\n        long largerCount = count;\n        double decimal = 19.9;\n        int whole = (int) decimal;\n        System.out.println(largerCount);\n        System.out.println(whole);\n    }\n}"
+      }
+    ],
     "task": "Convert 45.75 to an int. Print the integer value, then add 5 and print again.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "45\n50",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        double amount = 45.75;\n        int whole = (int) amount;\n        System.out.println(whole);\n        whole += 5;\n        System.out.println(whole);\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        double amount = 45.75;\n        int whole = (int) amount;\n        System.out.println(whole);\n        whole += 5;\n        System.out.println(whole);\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m02_variaveis_tipoe_operador",
@@ -231,11 +321,26 @@ export const javaProLessons: Lesson[] = [
       "! negates a boolean.",
       "Comparisons like >= and == produce true or false."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        int age = 20;\n        boolean registered = true;\n        boolean allowed = age >= 18 && registered;\n        System.out.println(allowed);\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        int age = 20;\n        boolean registered = true;\n        boolean allowed = age >= 18 && registered;\n        System.out.println(allowed);\n    }\n}"
+      }
+    ],
     "task": "For age 17 and registered true, print whether age >= 18 AND registered.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "false",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        int age = 17;\n        boolean registered = true;\n        System.out.println(age >= 18 && registered);\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        int age = 17;\n        boolean registered = true;\n        System.out.println(age >= 18 && registered);\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m02_variaveis_tipoe_operador",
@@ -260,11 +365,26 @@ export const javaProLessons: Lesson[] = [
       "A fresh int array contains zeros; boolean fields default to false.",
       "Reference fields default to null."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        int[] quantities = new int[2];\n        String text = String.valueOf(10.10);\n        System.out.println(text);\n        System.out.println(quantities[0]);\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        int[] quantities = new int[2];\n        String text = String.valueOf(10.10);\n        System.out.println(text);\n        System.out.println(quantities[0]);\n    }\n}"
+      }
+    ],
     "task": "Convert the number 125 to a String and print it followed by the first value of a new int array.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "125\n0",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        String text = String.valueOf(125);\n        int[] values = new int[2];\n        System.out.println(text);\n        System.out.println(values[0]);\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        String text = String.valueOf(125);\n        int[] values = new int[2];\n        System.out.println(text);\n        System.out.println(values[0]);\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m02_variaveis_tipoe_operador",
@@ -286,11 +406,26 @@ export const javaProLessons: Lesson[] = [
       "nextInt reads an integer token.",
       "Use Locale.US for predictable decimal input in these exercises."
     ],
-    "example": "import java.util.Locale;\nimport java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in).useLocale(Locale.US);\n        String name = scanner.nextLine();\n        int age = scanner.nextInt();\n        double salary = scanner.nextDouble();\n        System.out.println(name + \", \" + age + \", \" + salary);\n        scanner.close();\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.Locale;\nimport java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in).useLocale(Locale.US);\n        String name = scanner.nextLine();\n        int age = scanner.nextInt();\n        double salary = scanner.nextDouble();\n        System.out.println(name + \", \" + age + \", \" + salary);\n        scanner.close();\n    }\n}"
+      }
+    ],
     "task": "Read the supplied name, age and salary. Print them separated by commas.",
-    "starter": "import java.util.Locale;\nimport java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.Locale;\nimport java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "Maya, 25, 1500.0",
-    "solution": "import java.util.Locale;\nimport java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in).useLocale(Locale.US);\n        String name = scanner.nextLine();\n        int age = scanner.nextInt();\n        double salary = scanner.nextDouble();\n        System.out.println(name + \", \" + age + \", \" + salary);\n        scanner.close();\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.Locale;\nimport java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in).useLocale(Locale.US);\n        String name = scanner.nextLine();\n        int age = scanner.nextInt();\n        double salary = scanner.nextDouble();\n        System.out.println(name + \", \" + age + \", \" + salary);\n        scanner.close();\n    }\n}"
+      }
+    ],
     "input": "Maya\n25\n1500\n",
     "kind": "practice",
     "origin": {
@@ -312,11 +447,38 @@ export const javaProLessons: Lesson[] = [
       "Two references to one object see the same field changes.",
       "new creates a separate object."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        int x = 10;\n        int y = x;\n        y = 20;\n        System.out.println(x);\n        class Person {\n\n            String name;\n        }\n        Person first = new Person();\n        Person second = first;\n        second.name = \"Maya\";\n        System.out.println(first.name);\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        int x = 10;\n        int y = x;\n        y = 20;\n        System.out.println(x);\n        Person first = new Person();\n        Person second = first;\n        second.name = \"Maya\";\n        System.out.println(first.name);\n    }\n}"
+      },
+      {
+        "name": "Person.java",
+        "code": "public class Person {\n\n    String name;\n}"
+      }
+    ],
     "task": "Create a Person with name Ana. Copy its reference, change the name to Luis through the second reference, and print the first name.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      },
+      {
+        "name": "Person.java",
+        "code": "// Define Person here."
+      }
+    ],
     "expected": "Luis",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        class Person {\n\n            String name;\n        }\n        Person person = new Person();\n        person.name = \"Ana\";\n        Person second = person;\n        second.name = \"Luis\";\n        System.out.println(person.name);\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        Person person = new Person();\n        person.name = \"Ana\";\n        Person second = person;\n        second.name = \"Luis\";\n        System.out.println(person.name);\n    }\n}"
+      },
+      {
+        "name": "Person.java",
+        "code": "public class Person {\n\n    String name;\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m03_entradade_dados_memoria_debug",
@@ -338,11 +500,26 @@ export const javaProLessons: Lesson[] = [
       "StringBuilder is mutable.",
       "toString returns the assembled String."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        String first = \"Java\";\n        String second = first.concat(\" Spring\");\n        System.out.println(first);\n        System.out.println(second);\n        StringBuilder stack = new StringBuilder(\"Java\");\n        stack.append(\", Hibernate\").append(\", Spring Boot\");\n        System.out.println(stack);\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        String first = \"Java\";\n        String second = first.concat(\" Spring\");\n        System.out.println(first);\n        System.out.println(second);\n        StringBuilder stack = new StringBuilder(\"Java\");\n        stack.append(\", Hibernate\").append(\", Spring Boot\");\n        System.out.println(stack);\n    }\n}"
+      }
+    ],
     "task": "Build and print Java, JDBC, Hibernate using StringBuilder.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "Java, JDBC, Hibernate",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        StringBuilder stack = new StringBuilder(\"Java\");\n        stack.append(\", JDBC\").append(\", Hibernate\");\n        System.out.println(stack);\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        StringBuilder stack = new StringBuilder(\"Java\");\n        stack.append(\", JDBC\").append(\", Hibernate\");\n        System.out.println(stack);\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m03_entradade_dados_memoria_debug",
@@ -363,11 +540,38 @@ export const javaProLessons: Lesson[] = [
       "A local reference can point to an object managed by the JVM.",
       "Unreachable objects may be garbage collected; setting one reference to null does not guarantee collection, and System.gc is only a request."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        class Person {\n\n            private String name = \"Maya\";\n\n            String getName() {\n                System.out.println(\"Inside getter\");\n                return name;\n            }\n        }\n        Person person = new Person();\n        System.out.println(\"Before getter\");\n        System.out.println(person.getName());\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        Person person = new Person();\n        System.out.println(\"Before getter\");\n        System.out.println(person.getName());\n    }\n}"
+      },
+      {
+        "name": "Person.java",
+        "code": "public class Person {\n\n    private String name = \"Maya\";\n\n    String getName() {\n        System.out.println(\"Inside getter\");\n        return name;\n    }\n}"
+      }
+    ],
     "task": "Create a Person with a getter that prints Inside getter and returns Luis. Print Before getter before calling the getter.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      },
+      {
+        "name": "Person.java",
+        "code": "// Define Person here."
+      }
+    ],
     "expected": "Before getter\nInside getter\nLuis",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        class Person {\n\n            private String name = \"Luis\";\n\n            String getName() {\n                System.out.println(\"Inside getter\");\n                return name;\n            }\n        }\n        Person person = new Person();\n        System.out.println(\"Before getter\");\n        System.out.println(person.getName());\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        Person person = new Person();\n        System.out.println(\"Before getter\");\n        System.out.println(person.getName());\n    }\n}"
+      },
+      {
+        "name": "Person.java",
+        "code": "public class Person {\n\n    private String name = \"Luis\";\n\n    String getName() {\n        System.out.println(\"Inside getter\");\n        return name;\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m03_entradade_dados_memoria_debug",
@@ -390,11 +594,26 @@ export const javaProLessons: Lesson[] = [
       "else covers the remaining case.",
       "Guard clauses reject invalid input before saving."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        String name = \"Maya\";\n        int age = 20;\n        if (!name.isBlank() && age >= 18) {\n            System.out.println(\"Accepted\");\n        } else {\n            System.out.println(\"Rejected\");\n        }\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        String name = \"Maya\";\n        int age = 20;\n        if (!name.isBlank() && age >= 18) {\n            System.out.println(\"Accepted\");\n        } else {\n            System.out.println(\"Rejected\");\n        }\n    }\n}"
+      }
+    ],
     "task": "Set age to 16 and name to Maya. Apply the identical exercise rule.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "Rejected",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        String name = \"Maya\";\n        int age = 16;\n        if (!name.isBlank() && age >= 18) {\n            System.out.println(\"Accepted\");\n        } else {\n            System.out.println(\"Rejected\");\n        }\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        String name = \"Maya\";\n        int age = 16;\n        if (!name.isBlank() && age >= 18) {\n            System.out.println(\"Accepted\");\n        } else {\n            System.out.println(\"Rejected\");\n        }\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m04_estruturas_condicionais_e_tomada_de_decisao_no_java",
@@ -416,11 +635,38 @@ export const javaProLessons: Lesson[] = [
       "switch expressions return a value.",
       "Arrow cases do not fall through."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        enum Status {\n            NEW,\n            PAID,\n            SHIPPED,\n            CANCELLED,\n            REFUNDED,\n        }\n        Status status = Status.PAID;\n        String message = switch (status) {\n            case NEW -> \"Order created\";\n            case PAID -> \"Payment received\";\n            case SHIPPED -> \"Order shipped\";\n            case CANCELLED -> \"Order cancelled\";\n            case REFUNDED -> \"Order refunded\";\n        };\n        System.out.println(message);\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        Status status = Status.PAID;\n        String message = switch (status) {\n            case NEW -> \"Order created\";\n            case PAID -> \"Payment received\";\n            case SHIPPED -> \"Order shipped\";\n            case CANCELLED -> \"Order cancelled\";\n            case REFUNDED -> \"Order refunded\";\n        };\n        System.out.println(message);\n    }\n}"
+      },
+      {
+        "name": "Status.java",
+        "code": "public enum Status {\n    NEW,\n    PAID,\n    SHIPPED,\n    CANCELLED,\n    REFUNDED,\n}"
+      }
+    ],
     "task": "Use the same enum and switch, but set status to SHIPPED.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      },
+      {
+        "name": "Status.java",
+        "code": "// Define Status here."
+      }
+    ],
     "expected": "Order shipped",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        enum Status {\n            NEW,\n            PAID,\n            SHIPPED,\n            CANCELLED,\n            REFUNDED,\n        }\n        Status status = Status.SHIPPED;\n        String message = switch (status) {\n            case NEW -> \"Order created\";\n            case PAID -> \"Payment received\";\n            case SHIPPED -> \"Order shipped\";\n            case CANCELLED -> \"Order cancelled\";\n            case REFUNDED -> \"Order refunded\";\n        };\n        System.out.println(message);\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        Status status = Status.SHIPPED;\n        String message = switch (status) {\n            case NEW -> \"Order created\";\n            case PAID -> \"Payment received\";\n            case SHIPPED -> \"Order shipped\";\n            case CANCELLED -> \"Order cancelled\";\n            case REFUNDED -> \"Order refunded\";\n        };\n        System.out.println(message);\n    }\n}"
+      },
+      {
+        "name": "Status.java",
+        "code": "public enum Status {\n    NEW,\n    PAID,\n    SHIPPED,\n    CANCELLED,\n    REFUNDED,\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m04_estruturas_condicionais_e_tomada_de_decisao_no_java",
@@ -443,11 +689,26 @@ export const javaProLessons: Lesson[] = [
       "The modern pattern also declares the typed variable.",
       "The pattern does not match null."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        Object value = \"Java\";\n        if (value instanceof String text) {\n            System.out.println(text.toUpperCase());\n        }\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        Object value = \"Java\";\n        if (value instanceof String text) {\n            System.out.println(text.toUpperCase());\n        }\n    }\n}"
+      }
+    ],
     "task": "Set an Object to the String spring boot and print it in uppercase using instanceof pattern matching.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "SPRING BOOT",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        Object value = \"spring boot\";\n        if (value instanceof String text) {\n            System.out.println(text.toUpperCase());\n        }\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        Object value = \"spring boot\";\n        if (value instanceof String text) {\n            System.out.println(text.toUpperCase());\n        }\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m04_estruturas_condicionais_e_tomada_de_decisao_no_java",
@@ -468,11 +729,26 @@ export const javaProLessons: Lesson[] = [
       "The condition i < array.length prevents reading past the end.",
       "for-each avoids manual indexing."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        String[] products = { \"Notebook\", \"Mouse\", \"Keyboard\" };\n        for (int i = 0; i < products.length; i++) {\n            System.out.println(i + \": \" + products[i]);\n        }\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        String[] products = { \"Notebook\", \"Mouse\", \"Keyboard\" };\n        for (int i = 0; i < products.length; i++) {\n            System.out.println(i + \": \" + products[i]);\n        }\n    }\n}"
+      }
+    ],
     "task": "Use for-each to print Notebook, Mouse and Keyboard on separate lines.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "Notebook\nMouse\nKeyboard",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        String[] products = { \"Notebook\", \"Mouse\", \"Keyboard\" };\n        for (String product : products) {\n            System.out.println(product);\n        }\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        String[] products = { \"Notebook\", \"Mouse\", \"Keyboard\" };\n        for (String product : products) {\n            System.out.println(product);\n        }\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m05_estrutura_repeticao_for_e_while",
@@ -496,11 +772,26 @@ export const javaProLessons: Lesson[] = [
       "Consume invalid input before retrying.",
       "hasNextInt prevents a crash when input ends or a token is not an integer."
     ],
-    "example": "import java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        while (scanner.hasNextInt()) {\n            int grade = scanner.nextInt();\n            if (grade >= 0 && grade <= 10) {\n                System.out.println(\"Accepted: \" + grade);\n                break;\n            }\n            System.out.println(\"Invalid grade\");\n        }\n        scanner.close();\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        while (scanner.hasNextInt()) {\n            int grade = scanner.nextInt();\n            if (grade >= 0 && grade <= 10) {\n                System.out.println(\"Accepted: \" + grade);\n                break;\n            }\n            System.out.println(\"Invalid grade\");\n        }\n        scanner.close();\n    }\n}"
+      }
+    ],
     "task": "Read integer grades; reject anything outside 0–10 and print the first valid grade with Accepted: .",
-    "starter": "import java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "Invalid grade\nAccepted: 8",
-    "solution": "import java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        while (scanner.hasNextInt()) {\n            int grade = scanner.nextInt();\n            if (grade >= 0 && grade <= 10) {\n                System.out.println(\"Accepted: \" + grade);\n                break;\n            }\n            System.out.println(\"Invalid grade\");\n        }\n        scanner.close();\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        while (scanner.hasNextInt()) {\n            int grade = scanner.nextInt();\n            if (grade >= 0 && grade <= 10) {\n                System.out.println(\"Accepted: \" + grade);\n                break;\n            }\n            System.out.println(\"Invalid grade\");\n        }\n        scanner.close();\n    }\n}"
+      }
+    ],
     "input": "12\n8\n",
     "kind": "practice",
     "origin": {
@@ -523,11 +814,26 @@ export const javaProLessons: Lesson[] = [
       "Use switch for a fixed set of menu choices.",
       "Stop at zero or when the input ends."
     ],
-    "example": "import java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int option;\n        do {\n            if (!scanner.hasNextInt()) break;\n            option = scanner.nextInt();\n            switch (option) {\n                case 1 -> System.out.println(\"Create\");\n                case 2 -> System.out.println(\"List\");\n                case 3 -> System.out.println(\"Remove\");\n                case 0 -> System.out.println(\"Exit\");\n                default -> System.out.println(\"Invalid\");\n            }\n        } while (option != 0);\n        scanner.close();\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int option;\n        do {\n            if (!scanner.hasNextInt()) break;\n            option = scanner.nextInt();\n            switch (option) {\n                case 1 -> System.out.println(\"Create\");\n                case 2 -> System.out.println(\"List\");\n                case 3 -> System.out.println(\"Remove\");\n                case 0 -> System.out.println(\"Exit\");\n                default -> System.out.println(\"Invalid\");\n            }\n        } while (option != 0);\n        scanner.close();\n    }\n}"
+      }
+    ],
     "task": "Implement the menu with choices 1 Create, 2 List, 3 Remove, 0 Exit. Run with the supplied options.",
-    "starter": "import java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "Create\nList\nExit",
-    "solution": "import java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int option;\n        do {\n            if (!scanner.hasNextInt()) break;\n            option = scanner.nextInt();\n            switch (option) {\n                case 1 -> System.out.println(\"Create\");\n                case 2 -> System.out.println(\"List\");\n                case 3 -> System.out.println(\"Remove\");\n                case 0 -> System.out.println(\"Exit\");\n                default -> System.out.println(\"Invalid\");\n            }\n        } while (option != 0);\n        scanner.close();\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int option;\n        do {\n            if (!scanner.hasNextInt()) break;\n            option = scanner.nextInt();\n            switch (option) {\n                case 1 -> System.out.println(\"Create\");\n                case 2 -> System.out.println(\"List\");\n                case 3 -> System.out.println(\"Remove\");\n                case 0 -> System.out.println(\"Exit\");\n                default -> System.out.println(\"Invalid\");\n            }\n        } while (option != 0);\n        scanner.close();\n    }\n}"
+      }
+    ],
     "input": "1\n2\n0\n",
     "kind": "practice",
     "origin": {
@@ -549,11 +855,26 @@ export const javaProLessons: Lesson[] = [
       "Index 0 is the first slot.",
       "array.length is the capacity, not the count of manually entered values."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        int[] grades = new int[5];\n        grades[0] = 10;\n        grades[1] = 8;\n        System.out.println(\"Before: \" + grades[1]);\n        grades[1] = 3;\n        System.out.println(\"After: \" + grades[1]);\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        int[] grades = new int[5];\n        grades[0] = 10;\n        grades[1] = 8;\n        System.out.println(\"Before: \" + grades[1]);\n        grades[1] = 3;\n        System.out.println(\"After: \" + grades[1]);\n    }\n}"
+      }
+    ],
     "task": "Declare int[] grades = {10, 9, 7}. Print Before: 9, change index 1 to 6, then print After: 6.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "Before: 9\nAfter: 6",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        int[] grades = { 10, 9, 7 };\n        System.out.println(\"Before: \" + grades[1]);\n        grades[1] = 6;\n        System.out.println(\"After: \" + grades[1]);\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        int[] grades = { 10, 9, 7 };\n        System.out.println(\"Before: \" + grades[1]);\n        grades[1] = 6;\n        System.out.println(\"After: \" + grades[1]);\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m06_array_e_matrizes_bidimensionais",
@@ -578,11 +899,26 @@ export const javaProLessons: Lesson[] = [
       "Initialize maximum from the first element.",
       "For a fractional average, cast to double before division."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        int[] grades = { 100, 80, 50, 40 };\n        int sum = 0;\n        int above = 0;\n        for (int grade : grades) {\n            sum += grade;\n            if (grade > 50) above++;\n        }\n        System.out.println(\"Average: \" + (double) sum / grades.length);\n        System.out.println(\"Above 50: \" + above);\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        int[] grades = { 100, 80, 50, 40 };\n        int sum = 0;\n        int above = 0;\n        for (int grade : grades) {\n            sum += grade;\n            if (grade > 50) above++;\n        }\n        System.out.println(\"Average: \" + (double) sum / grades.length);\n        System.out.println(\"Above 50: \" + above);\n    }\n}"
+      }
+    ],
     "task": "Use grades {70, 60, 50, 40}. Print the average and count above 50 using the same labels.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "Average: 55.0\nAbove 50: 2",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        int[] grades = { 70, 60, 50, 40 };\n        int sum = 0;\n        int above = 0;\n        for (int grade : grades) {\n            sum += grade;\n            if (grade > 50) above++;\n        }\n        System.out.println(\"Average: \" + (double) sum / grades.length);\n        System.out.println(\"Above 50: \" + above);\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        int[] grades = { 70, 60, 50, 40 };\n        int sum = 0;\n        int above = 0;\n        for (int grade : grades) {\n            sum += grade;\n            if (grade > 50) above++;\n        }\n        System.out.println(\"Average: \" + (double) sum / grades.length);\n        System.out.println(\"Above 50: \" + above);\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m06_array_e_matrizes_bidimensionais",
@@ -606,11 +942,26 @@ export const javaProLessons: Lesson[] = [
       "matrix[row].length counts columns in that row.",
       "Use nested loops to visit and sum every cell."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        int[][] matrix = {\n            { 10, 20 },\n            { 30, 40 },\n        };\n        int sum = 0;\n        for (int row = 0; row < matrix.length; row++) {\n            for (int column = 0; column < matrix[row].length; column++) {\n                sum += matrix[row][column];\n            }\n        }\n        System.out.println(sum);\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        int[][] matrix = {\n            { 10, 20 },\n            { 30, 40 },\n        };\n        int sum = 0;\n        for (int row = 0; row < matrix.length; row++) {\n            for (int column = 0; column < matrix[row].length; column++) {\n                sum += matrix[row][column];\n            }\n        }\n        System.out.println(sum);\n    }\n}"
+      }
+    ],
     "task": "Sum all entries in {{1, 2, 3}, {4, 5, 6}} using nested loops.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "21",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        int[][] matrix = {\n            { 1, 2, 3 },\n            { 4, 5, 6 },\n        };\n        int sum = 0;\n        for (int row = 0; row < matrix.length; row++) {\n            for (int column = 0; column < matrix[row].length; column++) {\n                sum += matrix[row][column];\n            }\n        }\n        System.out.println(sum);\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        int[][] matrix = {\n            { 1, 2, 3 },\n            { 4, 5, 6 },\n        };\n        int sum = 0;\n        for (int row = 0; row < matrix.length; row++) {\n            for (int column = 0; column < matrix[row].length; column++) {\n                sum += matrix[row][column];\n            }\n        }\n        System.out.println(sum);\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m06_array_e_matrizes_bidimensionais",
@@ -633,11 +984,26 @@ export const javaProLessons: Lesson[] = [
       "Loop through rows then columns.",
       "Do not assume all values are positive."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        int[][] matrix = {\n            { 10, 30, 5 },\n            { 80, 500, 12 },\n        };\n        int min = matrix[0][0];\n        int max = matrix[0][0];\n        for (int[] row : matrix) {\n            for (int value : row) {\n                min = Math.min(min, value);\n                max = Math.max(max, value);\n            }\n        }\n        System.out.println(\"Min: \" + min);\n        System.out.println(\"Max: \" + max);\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        int[][] matrix = {\n            { 10, 30, 5 },\n            { 80, 500, 12 },\n        };\n        int min = matrix[0][0];\n        int max = matrix[0][0];\n        for (int[] row : matrix) {\n            for (int value : row) {\n                min = Math.min(min, value);\n                max = Math.max(max, value);\n            }\n        }\n        System.out.println(\"Min: \" + min);\n        System.out.println(\"Max: \" + max);\n    }\n}"
+      }
+    ],
     "task": "Find min and max in {{7, 9}, {-3, 12}} and print both with the same labels.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "Min: -3\nMax: 12",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        int[][] matrix = {\n            { 7, 9 },\n            { -3, 12 },\n        };\n        int min = matrix[0][0];\n        int max = matrix[0][0];\n        for (int[] row : matrix) {\n            for (int value : row) {\n                min = Math.min(min, value);\n                max = Math.max(max, value);\n            }\n        }\n        System.out.println(\"Min: \" + min);\n        System.out.println(\"Max: \" + max);\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        int[][] matrix = {\n            { 7, 9 },\n            { -3, 12 },\n        };\n        int min = matrix[0][0];\n        int max = matrix[0][0];\n        for (int[] row : matrix) {\n            for (int value : row) {\n                min = Math.min(min, value);\n                max = Math.max(max, value);\n            }\n        }\n        System.out.println(\"Min: \" + min);\n        System.out.println(\"Max: \" + max);\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m06_array_e_matrizes_bidimensionais",
@@ -658,11 +1024,26 @@ export const javaProLessons: Lesson[] = [
       "Count only the values included in the sum.",
       "Check the count before dividing."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        int[][] matrix = {\n            { 2, -5 },\n            { 3, 0 },\n        };\n        int sum = 0;\n        int count = 0;\n        for (int[] row : matrix) {\n            for (int value : row) {\n                if (value > 0) {\n                    sum += value;\n                    count++;\n                }\n            }\n        }\n        System.out.println(count == 0 ? 0.0 : (double) sum / count);\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        int[][] matrix = {\n            { 2, -5 },\n            { 3, 0 },\n        };\n        int sum = 0;\n        int count = 0;\n        for (int[] row : matrix) {\n            for (int value : row) {\n                if (value > 0) {\n                    sum += value;\n                    count++;\n                }\n            }\n        }\n        System.out.println(count == 0 ? 0.0 : (double) sum / count);\n    }\n}"
+      }
+    ],
     "task": "Calculate and print the average of positive values in {{4, -1}, {7, 0}}.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "5.5",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        int[][] matrix = {\n            { 4, -1 },\n            { 7, 0 },\n        };\n        int sum = 0;\n        int count = 0;\n        for (int[] row : matrix) {\n            for (int value : row) {\n                if (value > 0) {\n                    sum += value;\n                    count++;\n                }\n            }\n        }\n        System.out.println(count == 0 ? 0.0 : (double) sum / count);\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        int[][] matrix = {\n            { 4, -1 },\n            { 7, 0 },\n        };\n        int sum = 0;\n        int count = 0;\n        for (int[] row : matrix) {\n            for (int value : row) {\n                if (value > 0) {\n                    sum += value;\n                    count++;\n                }\n            }\n        }\n        System.out.println(count == 0 ? 0.0 : (double) sum / count);\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m06_array_e_matrizes_bidimensionais",
@@ -683,11 +1064,26 @@ export const javaProLessons: Lesson[] = [
       "The third column has index 2.",
       "Ensure the selected column exists in each row."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        int[][] matrix = {\n            { 1, 2, 3 },\n            { 4, 5, 6 },\n        };\n        int total = 0;\n        for (int[] row : matrix) {\n            total += row[2];\n        }\n        System.out.println(total);\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        int[][] matrix = {\n            { 1, 2, 3 },\n            { 4, 5, 6 },\n        };\n        int total = 0;\n        for (int[] row : matrix) {\n            total += row[2];\n        }\n        System.out.println(total);\n    }\n}"
+      }
+    ],
     "task": "Sum column index 1 in {{10, 20}, {30, 40}}.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "60",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        int[][] matrix = {\n            { 10, 20 },\n            { 30, 40 },\n        };\n        int total = 0;\n        for (int[] row : matrix) {\n            total += row[1];\n        }\n        System.out.println(total);\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        int[][] matrix = {\n            { 10, 20 },\n            { 30, 40 },\n        };\n        int total = 0;\n        for (int[] row : matrix) {\n            total += row[1];\n        }\n        System.out.println(total);\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m06_array_e_matrizes_bidimensionais",
@@ -702,23 +1098,101 @@ export const javaProLessons: Lesson[] = [
     "title": "Classes, objects and methods",
     "level": "Intermediate",
     "minutes": 15,
-    "explanation": "The Pessoa example creates an object with a name and age and calls its methods. A class is a blueprint; each instance has its own state.",
+    "explanation": "This project adapts the five files in your introduction to OOP source module. Main.java runs PersonExample.java, which creates a Person and calls its methods. BankAccount.java, BankAccountExample.java and DateUtil.java are the other related files. Click each file tab to see how a real Java project separates classes.",
     "bullets": [
-      "new creates an object.",
-      "A constructor initializes state.",
-      "A method defines behavior."
+      "Main.java is the entry point; PersonExample.java demonstrates the model.",
+      "Person.java holds the state, constructor, getters, setters and behavior.",
+      "Each public class belongs in its own file. You can switch Main.java to run the other demonstration."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        class Person {\n\n            String name;\n            int age;\n\n            Person(String name, int age) {\n                this.name = name;\n                this.age = age;\n            }\n\n            void introduce() {\n                System.out.println(name + \", \" + age);\n            }\n        }\n        Person person = new Person(\"Maya\", 25);\n        person.introduce();\n    }\n}",
-    "task": "Create a Person with name Luis and age 30. Implement introduce() and call it.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        PersonExample.run();\n        // Switch to BankAccountExample.run() to explore the other example.\n    }\n}"
+      },
+      {
+        "name": "Person.java",
+        "code": "public class Person {\n\n    private String name;\n    private int age;\n\n    public Person(String name, int age) {\n        this.name = name;\n        this.age = age;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void setName(String name) {\n        this.name = name;\n    }\n\n    public int getAge() {\n        return age;\n    }\n\n    public void setAge(int age) {\n        this.age = age;\n    }\n\n    public void introduce() {\n        System.out.println(name + \", \" + age);\n    }\n\n    public void eat() {\n        System.out.println(\"I am eating.\");\n    }\n}"
+      },
+      {
+        "name": "PersonExample.java",
+        "code": "public class PersonExample {\n\n    public static void run() {\n        Person person = new Person(\"Maya\", 25);\n        person.introduce();\n        person.eat();\n    }\n}"
+      },
+      {
+        "name": "BankAccount.java",
+        "code": "import java.time.LocalDate;\n\npublic class BankAccount {\n\n    private final String owner;\n    private String accountNumber;\n    private String branch;\n    private String checkDigit;\n    private String type;\n    private int balance;\n    private int limit;\n    private LocalDate openingDate;\n\n    public BankAccount(String owner) {\n        this.owner = owner;\n    }\n\n    public String getOwner() {\n        return owner;\n    }\n\n    public String getAccountNumber() {\n        return accountNumber;\n    }\n\n    public void setAccountNumber(String accountNumber) {\n        this.accountNumber = accountNumber;\n    }\n\n    public String getBranch() {\n        return branch;\n    }\n\n    public void setBranch(String branch) {\n        this.branch = branch;\n    }\n\n    public String getCheckDigit() {\n        return checkDigit;\n    }\n\n    public void setCheckDigit(String checkDigit) {\n        this.checkDigit = checkDigit;\n    }\n\n    public String getType() {\n        return type;\n    }\n\n    public void setType(String type) {\n        this.type = type;\n    }\n\n    public int getBalance() {\n        return balance;\n    }\n\n    public int getLimit() {\n        return limit;\n    }\n\n    public void setLimit(int limit) {\n        if (limit >= 0) this.limit = limit;\n    }\n\n    public LocalDate getOpeningDate() {\n        return openingDate;\n    }\n\n    public void setOpeningDate(LocalDate openingDate) {\n        this.openingDate = openingDate;\n    }\n\n    // Values are integer cents. No real transaction occurs.\n    public int deposit(int cents) {\n        if (cents > 0) balance = Math.addExact(balance, cents);\n        return balance;\n    }\n\n    public int withdraw(int cents) {\n        if (cents > 0 && cents <= balance) balance -= cents;\n        return balance;\n    }\n\n    public int transfer(String reference, int cents) {\n        if (reference == null || reference.isBlank()) return balance;\n        return withdraw(cents);\n    }\n}"
+      },
+      {
+        "name": "BankAccountExample.java",
+        "code": "import java.time.LocalDate;\n\npublic class BankAccountExample {\n\n    public static void run() {\n        BankAccount account = new BankAccount(\"Maya\");\n        account.setAccountNumber(\"DEMO-001\");\n        account.setBranch(\"0001\");\n        account.setCheckDigit(\"1\");\n        account.setLimit(500);\n        account.setType(\"Checking\");\n        account.setOpeningDate(LocalDate.of(2026, 1, 15));\n        account.deposit(10000);\n\n        System.out.println(\"Withdrawal balance: \" + account.withdraw(75));\n        System.out.println(\"Deposit balance: \" + account.deposit(95));\n        System.out.println(\"Transfer balance: \" + account.transfer(\"DEMO-REF\", 450));\n        System.out.println(\n            \"Opening date: \" + DateUtil.formatDate(account.getOpeningDate())\n        );\n    }\n}"
+      },
+      {
+        "name": "DateUtil.java",
+        "code": "import java.time.LocalDate;\nimport java.time.format.DateTimeFormatter;\n\npublic final class DateUtil {\n\n    private DateUtil() {}\n\n    public static String formatDate(LocalDate date) {\n        return date.format(DateTimeFormatter.ofPattern(\"dd/MM/yyyy\"));\n    }\n}"
+      }
+    ],
+    "task": "Complete Person.java with name, age, constructor and introduce(). In PersonExample.java, construct Luis, age 30, and call introduce(). Main.java runs your project.",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        PersonExample.run();\n        // Switch to BankAccountExample.run() to explore the other example.\n    }\n}"
+      },
+      {
+        "name": "Person.java",
+        "code": "public class Person {\n    // Define the name, age, constructor and introduce() method.\n}"
+      },
+      {
+        "name": "PersonExample.java",
+        "code": "public class PersonExample {\n\n    public static void run() {\n        // Create Luis, age 30, then call introduce().\n    }\n}"
+      },
+      {
+        "name": "BankAccount.java",
+        "code": "import java.time.LocalDate;\n\npublic class BankAccount {\n\n    private final String owner;\n    private String accountNumber;\n    private String branch;\n    private String checkDigit;\n    private String type;\n    private int balance;\n    private int limit;\n    private LocalDate openingDate;\n\n    public BankAccount(String owner) {\n        this.owner = owner;\n    }\n\n    public String getOwner() {\n        return owner;\n    }\n\n    public String getAccountNumber() {\n        return accountNumber;\n    }\n\n    public void setAccountNumber(String accountNumber) {\n        this.accountNumber = accountNumber;\n    }\n\n    public String getBranch() {\n        return branch;\n    }\n\n    public void setBranch(String branch) {\n        this.branch = branch;\n    }\n\n    public String getCheckDigit() {\n        return checkDigit;\n    }\n\n    public void setCheckDigit(String checkDigit) {\n        this.checkDigit = checkDigit;\n    }\n\n    public String getType() {\n        return type;\n    }\n\n    public void setType(String type) {\n        this.type = type;\n    }\n\n    public int getBalance() {\n        return balance;\n    }\n\n    public int getLimit() {\n        return limit;\n    }\n\n    public void setLimit(int limit) {\n        if (limit >= 0) this.limit = limit;\n    }\n\n    public LocalDate getOpeningDate() {\n        return openingDate;\n    }\n\n    public void setOpeningDate(LocalDate openingDate) {\n        this.openingDate = openingDate;\n    }\n\n    // Values are integer cents. No real transaction occurs.\n    public int deposit(int cents) {\n        if (cents > 0) balance = Math.addExact(balance, cents);\n        return balance;\n    }\n\n    public int withdraw(int cents) {\n        if (cents > 0 && cents <= balance) balance -= cents;\n        return balance;\n    }\n\n    public int transfer(String reference, int cents) {\n        if (reference == null || reference.isBlank()) return balance;\n        return withdraw(cents);\n    }\n}"
+      },
+      {
+        "name": "BankAccountExample.java",
+        "code": "import java.time.LocalDate;\n\npublic class BankAccountExample {\n\n    public static void run() {\n        BankAccount account = new BankAccount(\"Maya\");\n        account.setAccountNumber(\"DEMO-001\");\n        account.setBranch(\"0001\");\n        account.setCheckDigit(\"1\");\n        account.setLimit(500);\n        account.setType(\"Checking\");\n        account.setOpeningDate(LocalDate.of(2026, 1, 15));\n        account.deposit(10000);\n\n        System.out.println(\"Withdrawal balance: \" + account.withdraw(75));\n        System.out.println(\"Deposit balance: \" + account.deposit(95));\n        System.out.println(\"Transfer balance: \" + account.transfer(\"DEMO-REF\", 450));\n        System.out.println(\n            \"Opening date: \" + DateUtil.formatDate(account.getOpeningDate())\n        );\n    }\n}"
+      },
+      {
+        "name": "DateUtil.java",
+        "code": "import java.time.LocalDate;\nimport java.time.format.DateTimeFormatter;\n\npublic final class DateUtil {\n\n    private DateUtil() {}\n\n    public static String formatDate(LocalDate date) {\n        return date.format(DateTimeFormatter.ofPattern(\"dd/MM/yyyy\"));\n    }\n}"
+      }
+    ],
     "expected": "Luis, 30",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        class Person {\n\n            String name;\n            int age;\n\n            Person(String name, int age) {\n                this.name = name;\n                this.age = age;\n            }\n\n            void introduce() {\n                System.out.println(name + \", \" + age);\n            }\n        }\n        Person person = new Person(\"Luis\", 30);\n        person.introduce();\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        PersonExample.run();\n        // Switch to BankAccountExample.run() to explore the other example.\n    }\n}"
+      },
+      {
+        "name": "Person.java",
+        "code": "public class Person {\n\n    private String name;\n    private int age;\n\n    public Person(String name, int age) {\n        this.name = name;\n        this.age = age;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void setName(String name) {\n        this.name = name;\n    }\n\n    public int getAge() {\n        return age;\n    }\n\n    public void setAge(int age) {\n        this.age = age;\n    }\n\n    public void introduce() {\n        System.out.println(name + \", \" + age);\n    }\n\n    public void eat() {\n        System.out.println(\"I am eating.\");\n    }\n}"
+      },
+      {
+        "name": "PersonExample.java",
+        "code": "public class PersonExample {\n\n    public static void run() {\n        Person person = new Person(\"Luis\", 30);\n        person.introduce();\n    }\n}"
+      },
+      {
+        "name": "BankAccount.java",
+        "code": "import java.time.LocalDate;\n\npublic class BankAccount {\n\n    private final String owner;\n    private String accountNumber;\n    private String branch;\n    private String checkDigit;\n    private String type;\n    private int balance;\n    private int limit;\n    private LocalDate openingDate;\n\n    public BankAccount(String owner) {\n        this.owner = owner;\n    }\n\n    public String getOwner() {\n        return owner;\n    }\n\n    public String getAccountNumber() {\n        return accountNumber;\n    }\n\n    public void setAccountNumber(String accountNumber) {\n        this.accountNumber = accountNumber;\n    }\n\n    public String getBranch() {\n        return branch;\n    }\n\n    public void setBranch(String branch) {\n        this.branch = branch;\n    }\n\n    public String getCheckDigit() {\n        return checkDigit;\n    }\n\n    public void setCheckDigit(String checkDigit) {\n        this.checkDigit = checkDigit;\n    }\n\n    public String getType() {\n        return type;\n    }\n\n    public void setType(String type) {\n        this.type = type;\n    }\n\n    public int getBalance() {\n        return balance;\n    }\n\n    public int getLimit() {\n        return limit;\n    }\n\n    public void setLimit(int limit) {\n        if (limit >= 0) this.limit = limit;\n    }\n\n    public LocalDate getOpeningDate() {\n        return openingDate;\n    }\n\n    public void setOpeningDate(LocalDate openingDate) {\n        this.openingDate = openingDate;\n    }\n\n    // Values are integer cents. No real transaction occurs.\n    public int deposit(int cents) {\n        if (cents > 0) balance = Math.addExact(balance, cents);\n        return balance;\n    }\n\n    public int withdraw(int cents) {\n        if (cents > 0 && cents <= balance) balance -= cents;\n        return balance;\n    }\n\n    public int transfer(String reference, int cents) {\n        if (reference == null || reference.isBlank()) return balance;\n        return withdraw(cents);\n    }\n}"
+      },
+      {
+        "name": "BankAccountExample.java",
+        "code": "import java.time.LocalDate;\n\npublic class BankAccountExample {\n\n    public static void run() {\n        BankAccount account = new BankAccount(\"Maya\");\n        account.setAccountNumber(\"DEMO-001\");\n        account.setBranch(\"0001\");\n        account.setCheckDigit(\"1\");\n        account.setLimit(500);\n        account.setType(\"Checking\");\n        account.setOpeningDate(LocalDate.of(2026, 1, 15));\n        account.deposit(10000);\n\n        System.out.println(\"Withdrawal balance: \" + account.withdraw(75));\n        System.out.println(\"Deposit balance: \" + account.deposit(95));\n        System.out.println(\"Transfer balance: \" + account.transfer(\"DEMO-REF\", 450));\n        System.out.println(\n            \"Opening date: \" + DateUtil.formatDate(account.getOpeningDate())\n        );\n    }\n}"
+      },
+      {
+        "name": "DateUtil.java",
+        "code": "import java.time.LocalDate;\nimport java.time.format.DateTimeFormatter;\n\npublic final class DateUtil {\n\n    private DateUtil() {}\n\n    public static String formatDate(LocalDate date) {\n        return date.format(DateTimeFormatter.ofPattern(\"dd/MM/yyyy\"));\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m06_introducao_poo",
       "files": [
         "Pessoa.java",
-        "ex01.java"
+        "ex01.java",
+        "ContaBancaria.java",
+        "ex02.java",
+        "DateUtil.java"
       ]
     }
   },
@@ -728,23 +1202,101 @@ export const javaProLessons: Lesson[] = [
     "title": "Encapsulation: bank account simulation",
     "level": "Intermediate",
     "minutes": 15,
-    "explanation": "The bank account source models a customer and deposit/withdrawal behavior. A private balance protects state from direct modification. This exercise uses integer cents rather than floating-point money.",
+    "explanation": "The original bank-account example separates the model, a date utility and the code that uses them. In this project Main.java runs BankAccountExample.java. BankAccount.java owns the private balance and validates changes. DateUtil.java formats the opening date. Values are integer cents in this console simulation.",
     "bullets": [
-      "private fields can only be accessed inside their class.",
-      "A public method validates changes.",
-      "A final customer name cannot be reassigned."
+      "BankAccount.java encapsulates account information and transactions.",
+      "BankAccountExample.java creates and uses the account; DateUtil.java formats dates.",
+      "Deposit and withdrawal operate on integer cents; this is only a simulation."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        class Account {\n\n            private final String owner;\n            private int balance;\n\n            Account(String owner) {\n                this.owner = owner;\n            }\n\n            void deposit(int cents) {\n                if (cents > 0) balance += cents;\n            }\n\n            int getBalance() {\n                return balance;\n            }\n        }\n        Account account = new Account(\"Maya\");\n        account.deposit(5000);\n        account.deposit(-100);\n        System.out.println(account.getBalance());\n    }\n}",
-    "task": "Model a private balance and a deposit method. Deposit 2500, 1500 and -500. Print the resulting cents.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        BankAccountExample.run();\n        // Switch to PersonExample.run() to explore the other example.\n    }\n}"
+      },
+      {
+        "name": "Person.java",
+        "code": "public class Person {\n\n    private String name;\n    private int age;\n\n    public Person(String name, int age) {\n        this.name = name;\n        this.age = age;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void setName(String name) {\n        this.name = name;\n    }\n\n    public int getAge() {\n        return age;\n    }\n\n    public void setAge(int age) {\n        this.age = age;\n    }\n\n    public void introduce() {\n        System.out.println(name + \", \" + age);\n    }\n\n    public void eat() {\n        System.out.println(\"I am eating.\");\n    }\n}"
+      },
+      {
+        "name": "PersonExample.java",
+        "code": "public class PersonExample {\n\n    public static void run() {\n        Person person = new Person(\"Maya\", 25);\n        person.introduce();\n        person.eat();\n    }\n}"
+      },
+      {
+        "name": "BankAccount.java",
+        "code": "import java.time.LocalDate;\n\npublic class BankAccount {\n\n    private final String owner;\n    private String accountNumber;\n    private String branch;\n    private String checkDigit;\n    private String type;\n    private int balance;\n    private int limit;\n    private LocalDate openingDate;\n\n    public BankAccount(String owner) {\n        this.owner = owner;\n    }\n\n    public String getOwner() {\n        return owner;\n    }\n\n    public String getAccountNumber() {\n        return accountNumber;\n    }\n\n    public void setAccountNumber(String accountNumber) {\n        this.accountNumber = accountNumber;\n    }\n\n    public String getBranch() {\n        return branch;\n    }\n\n    public void setBranch(String branch) {\n        this.branch = branch;\n    }\n\n    public String getCheckDigit() {\n        return checkDigit;\n    }\n\n    public void setCheckDigit(String checkDigit) {\n        this.checkDigit = checkDigit;\n    }\n\n    public String getType() {\n        return type;\n    }\n\n    public void setType(String type) {\n        this.type = type;\n    }\n\n    public int getBalance() {\n        return balance;\n    }\n\n    public int getLimit() {\n        return limit;\n    }\n\n    public void setLimit(int limit) {\n        if (limit >= 0) this.limit = limit;\n    }\n\n    public LocalDate getOpeningDate() {\n        return openingDate;\n    }\n\n    public void setOpeningDate(LocalDate openingDate) {\n        this.openingDate = openingDate;\n    }\n\n    // Values are integer cents. No real transaction occurs.\n    public int deposit(int cents) {\n        if (cents > 0) balance = Math.addExact(balance, cents);\n        return balance;\n    }\n\n    public int withdraw(int cents) {\n        if (cents > 0 && cents <= balance) balance -= cents;\n        return balance;\n    }\n\n    public int transfer(String reference, int cents) {\n        if (reference == null || reference.isBlank()) return balance;\n        return withdraw(cents);\n    }\n}"
+      },
+      {
+        "name": "BankAccountExample.java",
+        "code": "import java.time.LocalDate;\n\npublic class BankAccountExample {\n\n    public static void run() {\n        BankAccount account = new BankAccount(\"Maya\");\n        account.setAccountNumber(\"DEMO-001\");\n        account.setBranch(\"0001\");\n        account.setCheckDigit(\"1\");\n        account.setLimit(500);\n        account.setType(\"Checking\");\n        account.setOpeningDate(LocalDate.of(2026, 1, 15));\n        account.deposit(10000);\n\n        System.out.println(\"Withdrawal balance: \" + account.withdraw(75));\n        System.out.println(\"Deposit balance: \" + account.deposit(95));\n        System.out.println(\"Transfer balance: \" + account.transfer(\"DEMO-REF\", 450));\n        System.out.println(\n            \"Opening date: \" + DateUtil.formatDate(account.getOpeningDate())\n        );\n    }\n}"
+      },
+      {
+        "name": "DateUtil.java",
+        "code": "import java.time.LocalDate;\nimport java.time.format.DateTimeFormatter;\n\npublic final class DateUtil {\n\n    private DateUtil() {}\n\n    public static String formatDate(LocalDate date) {\n        return date.format(DateTimeFormatter.ofPattern(\"dd/MM/yyyy\"));\n    }\n}"
+      }
+    ],
+    "task": "Complete BankAccount.java with a private balance, a deposit method rejecting nonpositive amounts, and a getter. In BankAccountExample.java, create an account and deposit 2500, 1500 and -500 cents. Print the balance.",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        BankAccountExample.run();\n        // Switch to PersonExample.run() to explore the other example.\n    }\n}"
+      },
+      {
+        "name": "Person.java",
+        "code": "public class Person {\n\n    private String name;\n    private int age;\n\n    public Person(String name, int age) {\n        this.name = name;\n        this.age = age;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void setName(String name) {\n        this.name = name;\n    }\n\n    public int getAge() {\n        return age;\n    }\n\n    public void setAge(int age) {\n        this.age = age;\n    }\n\n    public void introduce() {\n        System.out.println(name + \", \" + age);\n    }\n\n    public void eat() {\n        System.out.println(\"I am eating.\");\n    }\n}"
+      },
+      {
+        "name": "PersonExample.java",
+        "code": "public class PersonExample {\n\n    public static void run() {\n        Person person = new Person(\"Maya\", 25);\n        person.introduce();\n        person.eat();\n    }\n}"
+      },
+      {
+        "name": "BankAccount.java",
+        "code": "public class BankAccount {\n    // Define a private balance, deposit method and balance getter.\n}"
+      },
+      {
+        "name": "BankAccountExample.java",
+        "code": "public class BankAccountExample {\n\n    public static void run() {\n        // Create an account and apply the deposits in the challenge.\n    }\n}"
+      },
+      {
+        "name": "DateUtil.java",
+        "code": "import java.time.LocalDate;\nimport java.time.format.DateTimeFormatter;\n\npublic final class DateUtil {\n\n    private DateUtil() {}\n\n    public static String formatDate(LocalDate date) {\n        return date.format(DateTimeFormatter.ofPattern(\"dd/MM/yyyy\"));\n    }\n}"
+      }
+    ],
     "expected": "4000",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        class Account {\n\n            private int balance;\n\n            void deposit(int cents) {\n                if (cents > 0) balance += cents;\n            }\n\n            int getBalance() {\n                return balance;\n            }\n        }\n        Account account = new Account();\n        account.deposit(2500);\n        account.deposit(1500);\n        account.deposit(-500);\n        System.out.println(account.getBalance());\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        BankAccountExample.run();\n        // Switch to PersonExample.run() to explore the other example.\n    }\n}"
+      },
+      {
+        "name": "Person.java",
+        "code": "public class Person {\n\n    private String name;\n    private int age;\n\n    public Person(String name, int age) {\n        this.name = name;\n        this.age = age;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void setName(String name) {\n        this.name = name;\n    }\n\n    public int getAge() {\n        return age;\n    }\n\n    public void setAge(int age) {\n        this.age = age;\n    }\n\n    public void introduce() {\n        System.out.println(name + \", \" + age);\n    }\n\n    public void eat() {\n        System.out.println(\"I am eating.\");\n    }\n}"
+      },
+      {
+        "name": "PersonExample.java",
+        "code": "public class PersonExample {\n\n    public static void run() {\n        Person person = new Person(\"Maya\", 25);\n        person.introduce();\n        person.eat();\n    }\n}"
+      },
+      {
+        "name": "BankAccount.java",
+        "code": "import java.time.LocalDate;\n\npublic class BankAccount {\n\n    private final String owner;\n    private String accountNumber;\n    private String branch;\n    private String checkDigit;\n    private String type;\n    private int balance;\n    private int limit;\n    private LocalDate openingDate;\n\n    public BankAccount(String owner) {\n        this.owner = owner;\n    }\n\n    public String getOwner() {\n        return owner;\n    }\n\n    public String getAccountNumber() {\n        return accountNumber;\n    }\n\n    public void setAccountNumber(String accountNumber) {\n        this.accountNumber = accountNumber;\n    }\n\n    public String getBranch() {\n        return branch;\n    }\n\n    public void setBranch(String branch) {\n        this.branch = branch;\n    }\n\n    public String getCheckDigit() {\n        return checkDigit;\n    }\n\n    public void setCheckDigit(String checkDigit) {\n        this.checkDigit = checkDigit;\n    }\n\n    public String getType() {\n        return type;\n    }\n\n    public void setType(String type) {\n        this.type = type;\n    }\n\n    public int getBalance() {\n        return balance;\n    }\n\n    public int getLimit() {\n        return limit;\n    }\n\n    public void setLimit(int limit) {\n        if (limit >= 0) this.limit = limit;\n    }\n\n    public LocalDate getOpeningDate() {\n        return openingDate;\n    }\n\n    public void setOpeningDate(LocalDate openingDate) {\n        this.openingDate = openingDate;\n    }\n\n    // Values are integer cents. No real transaction occurs.\n    public int deposit(int cents) {\n        if (cents > 0) balance = Math.addExact(balance, cents);\n        return balance;\n    }\n\n    public int withdraw(int cents) {\n        if (cents > 0 && cents <= balance) balance -= cents;\n        return balance;\n    }\n\n    public int transfer(String reference, int cents) {\n        if (reference == null || reference.isBlank()) return balance;\n        return withdraw(cents);\n    }\n}"
+      },
+      {
+        "name": "BankAccountExample.java",
+        "code": "public class BankAccountExample {\n\n    public static void run() {\n        BankAccount account = new BankAccount(\"Maya\");\n        account.deposit(2500);\n        account.deposit(1500);\n        account.deposit(-500);\n        System.out.println(account.getBalance());\n    }\n}"
+      },
+      {
+        "name": "DateUtil.java",
+        "code": "import java.time.LocalDate;\nimport java.time.format.DateTimeFormatter;\n\npublic final class DateUtil {\n\n    private DateUtil() {}\n\n    public static String formatDate(LocalDate date) {\n        return date.format(DateTimeFormatter.ofPattern(\"dd/MM/yyyy\"));\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m06_introducao_poo",
       "files": [
+        "Pessoa.java",
+        "ex01.java",
         "ContaBancaria.java",
-        "ex02.java"
+        "ex02.java",
+        "DateUtil.java"
       ]
     }
   },
@@ -760,11 +1312,50 @@ export const javaProLessons: Lesson[] = [
       "super initializes parent state.",
       "Private fields remain encapsulated in the parent."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        class Person {\n\n            private final String name;\n\n            Person(String name) {\n                this.name = name;\n            }\n\n            String getName() {\n                return name;\n            }\n        }\n        class Employee extends Person {\n\n            Employee(String name) {\n                super(name);\n            }\n        }\n        Employee employee = new Employee(\"Maya\");\n        System.out.println(employee.getName());\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        Employee employee = new Employee(\"Maya\");\n        System.out.println(employee.getName());\n    }\n}"
+      },
+      {
+        "name": "Person.java",
+        "code": "public class Person {\n\n    private final String name;\n\n    Person(String name) {\n        this.name = name;\n    }\n\n    String getName() {\n        return name;\n    }\n}"
+      },
+      {
+        "name": "Employee.java",
+        "code": "public class Employee extends Person {\n\n    Employee(String name) {\n        super(name);\n    }\n}"
+      }
+    ],
     "task": "Create a Person parent and a Student child. Construct a Student named Luis and print the inherited name.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      },
+      {
+        "name": "Person.java",
+        "code": "// Define Person here."
+      },
+      {
+        "name": "Student.java",
+        "code": "// Define Student here."
+      }
+    ],
     "expected": "Luis",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        class Person {\n\n            private final String name;\n\n            Person(String name) {\n                this.name = name;\n            }\n\n            String getName() {\n                return name;\n            }\n        }\n        class Student extends Person {\n\n            Student(String name) {\n                super(name);\n            }\n        }\n        Student student = new Student(\"Luis\");\n        System.out.println(student.getName());\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        Student student = new Student(\"Luis\");\n        System.out.println(student.getName());\n    }\n}"
+      },
+      {
+        "name": "Person.java",
+        "code": "public class Person {\n\n    private final String name;\n\n    Person(String name) {\n        this.name = name;\n    }\n\n    String getName() {\n        return name;\n    }\n}"
+      },
+      {
+        "name": "Student.java",
+        "code": "public class Student extends Person {\n\n    Student(String name) {\n        super(name);\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m08_heranca",
@@ -787,11 +1378,50 @@ export const javaProLessons: Lesson[] = [
       "@Override lets the compiler check an overriding signature.",
       "A parent reference can hold a subclass instance."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        class Notification {\n\n            void send() {\n                System.out.println(\"Notification\");\n            }\n        }\n        class EmailNotification extends Notification {\n\n            @Override\n            void send() {\n                System.out.println(\"Email sent\");\n            }\n        }\n        Notification notification = new EmailNotification();\n        notification.send();\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        Notification notification = new EmailNotification();\n        notification.send();\n    }\n}"
+      },
+      {
+        "name": "Notification.java",
+        "code": "public class Notification {\n\n    void send() {\n        System.out.println(\"Notification\");\n    }\n}"
+      },
+      {
+        "name": "EmailNotification.java",
+        "code": "public class EmailNotification extends Notification {\n\n    @Override\n    void send() {\n        System.out.println(\"Email sent\");\n    }\n}"
+      }
+    ],
     "task": "Create Notification and SmsNotification. Override send() to print SMS sent. Call through a Notification reference.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      },
+      {
+        "name": "Notification.java",
+        "code": "// Define Notification here."
+      },
+      {
+        "name": "SmsNotification.java",
+        "code": "// Define SmsNotification here."
+      }
+    ],
     "expected": "SMS sent",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        class Notification {\n\n            void send() {\n                System.out.println(\"Notification\");\n            }\n        }\n        class SmsNotification extends Notification {\n\n            @Override\n            void send() {\n                System.out.println(\"SMS sent\");\n            }\n        }\n        Notification notification = new SmsNotification();\n        notification.send();\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        Notification notification = new SmsNotification();\n        notification.send();\n    }\n}"
+      },
+      {
+        "name": "Notification.java",
+        "code": "public class Notification {\n\n    void send() {\n        System.out.println(\"Notification\");\n    }\n}"
+      },
+      {
+        "name": "SmsNotification.java",
+        "code": "public class SmsNotification extends Notification {\n\n    @Override\n    void send() {\n        System.out.println(\"SMS sent\");\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m08_heranca",
@@ -815,11 +1445,50 @@ export const javaProLessons: Lesson[] = [
       "Abstract methods define behavior without a body.",
       "Subclasses implement the missing behavior."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        abstract class Payment {\n\n            protected final int cents;\n\n            Payment(int cents) {\n                this.cents = cents;\n            }\n\n            abstract void pay();\n\n            void receipt() {\n                System.out.println(\"Receipt: \" + cents);\n            }\n        }\n        class Pix extends Payment {\n\n            Pix(int cents) {\n                super(cents);\n            }\n\n            @Override\n            void pay() {\n                System.out.println(\"Pix\");\n            }\n        }\n        Payment payment = new Pix(5000);\n        payment.pay();\n        payment.receipt();\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        Payment payment = new Pix(5000);\n        payment.pay();\n        payment.receipt();\n    }\n}"
+      },
+      {
+        "name": "Payment.java",
+        "code": "public abstract class Payment {\n\n    protected final int cents;\n\n    Payment(int cents) {\n        this.cents = cents;\n    }\n\n    abstract void pay();\n\n    void receipt() {\n        System.out.println(\"Receipt: \" + cents);\n    }\n}"
+      },
+      {
+        "name": "Pix.java",
+        "code": "public class Pix extends Payment {\n\n    Pix(int cents) {\n        super(cents);\n    }\n\n    @Override\n    void pay() {\n        System.out.println(\"Pix\");\n    }\n}"
+      }
+    ],
     "task": "Implement a Card subclass with pay() printing Card, and call receipt() for 2500 cents.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      },
+      {
+        "name": "Payment.java",
+        "code": "// Define Payment here."
+      },
+      {
+        "name": "Card.java",
+        "code": "// Define Card here."
+      }
+    ],
     "expected": "Card\nReceipt: 2500",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        abstract class Payment {\n\n            protected final int cents;\n\n            Payment(int cents) {\n                this.cents = cents;\n            }\n\n            abstract void pay();\n\n            void receipt() {\n                System.out.println(\"Receipt: \" + cents);\n            }\n        }\n        class Card extends Payment {\n\n            Card(int cents) {\n                super(cents);\n            }\n\n            @Override\n            void pay() {\n                System.out.println(\"Card\");\n            }\n        }\n        Payment payment = new Card(2500);\n        payment.pay();\n        payment.receipt();\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        Payment payment = new Card(2500);\n        payment.pay();\n        payment.receipt();\n    }\n}"
+      },
+      {
+        "name": "Payment.java",
+        "code": "public abstract class Payment {\n\n    protected final int cents;\n\n    Payment(int cents) {\n        this.cents = cents;\n    }\n\n    abstract void pay();\n\n    void receipt() {\n        System.out.println(\"Receipt: \" + cents);\n    }\n}"
+      },
+      {
+        "name": "Card.java",
+        "code": "public class Card extends Payment {\n\n    Card(int cents) {\n        super(cents);\n    }\n\n    @Override\n    void pay() {\n        System.out.println(\"Card\");\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m09_abstracao",
@@ -843,11 +1512,50 @@ export const javaProLessons: Lesson[] = [
       "A template method can implement shared workflow.",
       "A subclass supplies the payment-specific step."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        abstract class Payment {\n\n            final void execute(int cents) {\n                if (cents <= 0) {\n                    System.out.println(\"Invalid amount\");\n                    return;\n                }\n                pay(cents);\n                System.out.println(\"Receipt\");\n            }\n\n            abstract void pay(int cents);\n        }\n        class Pix extends Payment {\n\n            void pay(int cents) {\n                System.out.println(\"Pix: \" + cents);\n            }\n        }\n        new Pix().execute(1000);\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        new Pix().execute(1000);\n    }\n}"
+      },
+      {
+        "name": "Payment.java",
+        "code": "public abstract class Payment {\n\n    final void execute(int cents) {\n        if (cents <= 0) {\n            System.out.println(\"Invalid amount\");\n            return;\n        }\n        pay(cents);\n        System.out.println(\"Receipt\");\n    }\n\n    abstract void pay(int cents);\n}"
+      },
+      {
+        "name": "Pix.java",
+        "code": "public class Pix extends Payment {\n\n    void pay(int cents) {\n        System.out.println(\"Pix: \" + cents);\n    }\n}"
+      }
+    ],
     "task": "Implement the same workflow for a Card subclass. Execute with 0 cents so only Invalid amount is printed.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      },
+      {
+        "name": "Payment.java",
+        "code": "// Define Payment here."
+      },
+      {
+        "name": "Card.java",
+        "code": "// Define Card here."
+      }
+    ],
     "expected": "Invalid amount",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        abstract class Payment {\n\n            final void execute(int cents) {\n                if (cents <= 0) {\n                    System.out.println(\"Invalid amount\");\n                    return;\n                }\n                pay(cents);\n                System.out.println(\"Receipt\");\n            }\n\n            abstract void pay(int cents);\n        }\n        class Card extends Payment {\n\n            void pay(int cents) {\n                System.out.println(\"Card: \" + cents);\n            }\n        }\n        new Card().execute(0);\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        new Card().execute(0);\n    }\n}"
+      },
+      {
+        "name": "Payment.java",
+        "code": "public abstract class Payment {\n\n    final void execute(int cents) {\n        if (cents <= 0) {\n            System.out.println(\"Invalid amount\");\n            return;\n        }\n        pay(cents);\n        System.out.println(\"Receipt\");\n    }\n\n    abstract void pay(int cents);\n}"
+      },
+      {
+        "name": "Card.java",
+        "code": "public class Card extends Payment {\n\n    void pay(int cents) {\n        System.out.println(\"Card: \" + cents);\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m09_abstracao",
@@ -869,11 +1577,50 @@ export const javaProLessons: Lesson[] = [
       "implements connects a class to an interface.",
       "Callers can depend on the interface instead of a concrete class."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        interface Payment {\n            boolean isValid(int cents);\n            void pay(int cents);\n        }\n        class Pix implements Payment {\n\n            public boolean isValid(int cents) {\n                return cents > 0;\n            }\n\n            public void pay(int cents) {\n                System.out.println(\"Pix: \" + cents);\n            }\n        }\n        Payment payment = new Pix();\n        if (payment.isValid(1000)) payment.pay(1000);\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        Payment payment = new Pix();\n        if (payment.isValid(1000)) payment.pay(1000);\n    }\n}"
+      },
+      {
+        "name": "Payment.java",
+        "code": "public interface Payment {\n    boolean isValid(int cents);\n    void pay(int cents);\n}"
+      },
+      {
+        "name": "Pix.java",
+        "code": "public class Pix implements Payment {\n\n    public boolean isValid(int cents) {\n        return cents > 0;\n    }\n\n    public void pay(int cents) {\n        System.out.println(\"Pix: \" + cents);\n    }\n}"
+      }
+    ],
     "task": "Define Payment and Card; implement validation and print Card: 3000 for the valid amount.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      },
+      {
+        "name": "Payment.java",
+        "code": "// Define Payment here."
+      },
+      {
+        "name": "Card.java",
+        "code": "// Define Card here."
+      }
+    ],
     "expected": "Card: 3000",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        interface Payment {\n            boolean isValid(int cents);\n            void pay(int cents);\n        }\n        class Card implements Payment {\n\n            public boolean isValid(int cents) {\n                return cents > 0;\n            }\n\n            public void pay(int cents) {\n                System.out.println(\"Card: \" + cents);\n            }\n        }\n        Payment payment = new Card();\n        if (payment.isValid(3000)) payment.pay(3000);\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        Payment payment = new Card();\n        if (payment.isValid(3000)) payment.pay(3000);\n    }\n}"
+      },
+      {
+        "name": "Payment.java",
+        "code": "public interface Payment {\n    boolean isValid(int cents);\n    void pay(int cents);\n}"
+      },
+      {
+        "name": "Card.java",
+        "code": "public class Card implements Payment {\n\n    public boolean isValid(int cents) {\n        return cents > 0;\n    }\n\n    public void pay(int cents) {\n        System.out.println(\"Card: \" + cents);\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m10_interface",
@@ -896,11 +1643,62 @@ export const javaProLessons: Lesson[] = [
       "Different implementations can be passed to the same method.",
       "This makes unit testing with substitute implementations easier."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        interface Payment {\n            void pay(int amount);\n        }\n        class Service {\n\n            void execute(Payment payment, int amount) {\n                if (amount > 0) payment.pay(amount);\n            }\n        }\n        class Pix implements Payment {\n\n            public void pay(int amount) {\n                System.out.println(\"Pix: \" + amount);\n            }\n        }\n        new Service().execute(new Pix(), 100);\n    }\n}",
-    "task": "Create a Boleto implementation, pass it to Service.execute with 200, and print Boleto: 200.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
-    "expected": "Boleto: 200",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        interface Payment {\n            void pay(int amount);\n        }\n        class Service {\n\n            void execute(Payment payment, int amount) {\n                if (amount > 0) payment.pay(amount);\n            }\n        }\n        class Boleto implements Payment {\n\n            public void pay(int amount) {\n                System.out.println(\"Boleto: \" + amount);\n            }\n        }\n        new Service().execute(new Boleto(), 200);\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        new Service().execute(new Pix(), 100);\n    }\n}"
+      },
+      {
+        "name": "Payment.java",
+        "code": "public interface Payment {\n    void pay(int amount);\n}"
+      },
+      {
+        "name": "Service.java",
+        "code": "public class Service {\n\n    void execute(Payment payment, int amount) {\n        if (amount > 0) payment.pay(amount);\n    }\n}"
+      },
+      {
+        "name": "Pix.java",
+        "code": "public class Pix implements Payment {\n\n    public void pay(int amount) {\n        System.out.println(\"Pix: \" + amount);\n    }\n}"
+      }
+    ],
+    "task": "Create a BankSlip implementation, pass it to Service.execute with 200, and print Bank slip: 200.",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      },
+      {
+        "name": "Payment.java",
+        "code": "// Define Payment here."
+      },
+      {
+        "name": "Service.java",
+        "code": "// Define Service here."
+      },
+      {
+        "name": "BankSlip.java",
+        "code": "// Define BankSlip here."
+      }
+    ],
+    "expected": "Bank slip: 200",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        new Service().execute(new BankSlip(), 200);\n    }\n}"
+      },
+      {
+        "name": "Payment.java",
+        "code": "public interface Payment {\n    void pay(int amount);\n}"
+      },
+      {
+        "name": "Service.java",
+        "code": "public class Service {\n\n    void execute(Payment payment, int amount) {\n        if (amount > 0) payment.pay(amount);\n    }\n}"
+      },
+      {
+        "name": "BankSlip.java",
+        "code": "public class BankSlip implements Payment {\n\n    public void pay(int amount) {\n        System.out.println(\"Bank slip: \" + amount);\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m10_interface",
@@ -922,11 +1720,62 @@ export const javaProLessons: Lesson[] = [
       "A collection can contain multiple implementations.",
       "The caller uses the shared method rather than type-specific if statements."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        interface Payment {\n            void pay();\n        }\n        class Pix implements Payment {\n\n            public void pay() {\n                System.out.println(\"Pix\");\n            }\n        }\n        class Card implements Payment {\n\n            public void pay() {\n                System.out.println(\"Card\");\n            }\n        }\n        Payment[] payments = { new Pix(), new Card() };\n        for (Payment payment : payments) payment.pay();\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        Payment[] payments = { new Pix(), new Card() };\n        for (Payment payment : payments) payment.pay();\n    }\n}"
+      },
+      {
+        "name": "Payment.java",
+        "code": "public interface Payment {\n    void pay();\n}"
+      },
+      {
+        "name": "Pix.java",
+        "code": "public class Pix implements Payment {\n\n    public void pay() {\n        System.out.println(\"Pix\");\n    }\n}"
+      },
+      {
+        "name": "Card.java",
+        "code": "public class Card implements Payment {\n\n    public void pay() {\n        System.out.println(\"Card\");\n    }\n}"
+      }
+    ],
     "task": "Implement Email and SMS classes sharing a Message interface. Iterate through an array of Message and print Email then SMS.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      },
+      {
+        "name": "Message.java",
+        "code": "// Define Message here."
+      },
+      {
+        "name": "Email.java",
+        "code": "// Define Email here."
+      },
+      {
+        "name": "Sms.java",
+        "code": "// Define Sms here."
+      }
+    ],
     "expected": "Email\nSMS",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        interface Message {\n            void send();\n        }\n        class Email implements Message {\n\n            public void send() {\n                System.out.println(\"Email\");\n            }\n        }\n        class Sms implements Message {\n\n            public void send() {\n                System.out.println(\"SMS\");\n            }\n        }\n        Message[] messages = { new Email(), new Sms() };\n        for (Message message : messages) message.send();\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        Message[] messages = { new Email(), new Sms() };\n        for (Message message : messages) message.send();\n    }\n}"
+      },
+      {
+        "name": "Message.java",
+        "code": "public interface Message {\n    void send();\n}"
+      },
+      {
+        "name": "Email.java",
+        "code": "public class Email implements Message {\n\n    public void send() {\n        System.out.println(\"Email\");\n    }\n}"
+      },
+      {
+        "name": "Sms.java",
+        "code": "public class Sms implements Message {\n\n    public void send() {\n        System.out.println(\"SMS\");\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m11_polimorfismo_mais",
@@ -950,11 +1799,38 @@ export const javaProLessons: Lesson[] = [
       "Call name() and age(), not getName().",
       "Records are shallowly immutable; mutable objects inside them can still change."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        record User(String name, int age) {}\n        User user = new User(\"Maya\", 25);\n        System.out.println(user.name());\n        System.out.println(user.age());\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        User user = new User(\"Maya\", 25);\n        System.out.println(user.name());\n        System.out.println(user.age());\n    }\n}"
+      },
+      {
+        "name": "User.java",
+        "code": "public record User(String name, int age) {}"
+      }
+    ],
     "task": "Create a record Product with String name and int stock. Construct Mouse with 12 in stock and print each component.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      },
+      {
+        "name": "Product.java",
+        "code": "// Define Product here."
+      }
+    ],
     "expected": "Mouse\n12",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        record Product(String name, int stock) {}\n        Product product = new Product(\"Mouse\", 12);\n        System.out.println(product.name());\n        System.out.println(product.stock());\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        Product product = new Product(\"Mouse\", 12);\n        System.out.println(product.name());\n        System.out.println(product.stock());\n    }\n}"
+      },
+      {
+        "name": "Product.java",
+        "code": "public record Product(String name, int stock) {}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m11_polimorfismo_mais",
@@ -976,11 +1852,38 @@ export const javaProLessons: Lesson[] = [
       "Implement all abstract methods.",
       "You can assign it to an interface variable."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        interface Action {\n            void execute();\n        }\n        Action action = new Action() {\n            @Override\n            public void execute() {\n                System.out.println(\"Action executed\");\n            }\n        };\n        action.execute();\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        Action action = new Action() {\n            @Override\n            public void execute() {\n                System.out.println(\"Action executed\");\n            }\n        };\n        action.execute();\n    }\n}"
+      },
+      {
+        "name": "Action.java",
+        "code": "public interface Action {\n    void execute();\n}"
+      }
+    ],
     "task": "Create an anonymous Action that prints Saved and invoke execute().",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      },
+      {
+        "name": "Action.java",
+        "code": "// Define Action here."
+      }
+    ],
     "expected": "Saved",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        interface Action {\n            void execute();\n        }\n        Action action = new Action() {\n            @Override\n            public void execute() {\n                System.out.println(\"Saved\");\n            }\n        };\n        action.execute();\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        Action action = new Action() {\n            @Override\n            public void execute() {\n                System.out.println(\"Saved\");\n            }\n        };\n        action.execute();\n    }\n}"
+      },
+      {
+        "name": "Action.java",
+        "code": "public interface Action {\n    void execute();\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m11_polimorfismo_mais",
@@ -1001,11 +1904,38 @@ export const javaProLessons: Lesson[] = [
       "add appends an object; get accesses its index.",
       "size returns the current element count."
     ],
-    "example": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        record Student(String name, int age) {}\n        List<Student> students = new ArrayList<>();\n        students.add(new Student(\"Maya\", 20));\n        students.add(new Student(\"Luis\", 30));\n        for (Student student : students) {\n            System.out.println(student.name());\n        }\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        List<Student> students = new ArrayList<>();\n        students.add(new Student(\"Maya\", 20));\n        students.add(new Student(\"Luis\", 30));\n        for (Student student : students) {\n            System.out.println(student.name());\n        }\n    }\n}"
+      },
+      {
+        "name": "Student.java",
+        "code": "public record Student(String name, int age) {}"
+      }
+    ],
     "task": "Add Ana, age 18 and Jules, age 21 to a List<Student>. Print their names in order.",
-    "starter": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      },
+      {
+        "name": "Student.java",
+        "code": "// Define Student here."
+      }
+    ],
     "expected": "Ana\nJules",
-    "solution": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        record Student(String name, int age) {}\n        List<Student> students = new ArrayList<>();\n        students.add(new Student(\"Ana\", 18));\n        students.add(new Student(\"Jules\", 21));\n        for (Student student : students) {\n            System.out.println(student.name());\n        }\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        List<Student> students = new ArrayList<>();\n        students.add(new Student(\"Ana\", 18));\n        students.add(new Student(\"Jules\", 21));\n        for (Student student : students) {\n            System.out.println(student.name());\n        }\n    }\n}"
+      },
+      {
+        "name": "Student.java",
+        "code": "public record Student(String name, int age) {}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m12_lista_collection",
@@ -1028,11 +1958,26 @@ export const javaProLessons: Lesson[] = [
       "Map keys are unique.",
       "Do not rely on HashMap or HashSet iteration order."
     ],
-    "example": "import java.util.*;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        Set<String> names = new HashSet<>();\n        names.add(\"Maya\");\n        names.add(\"Maya\");\n        System.out.println(names.size());\n        Map<String, String> students = new HashMap<>();\n        students.put(\"A01\", \"Maya\");\n        System.out.println(students.get(\"A01\"));\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.*;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        Set<String> names = new HashSet<>();\n        names.add(\"Maya\");\n        names.add(\"Maya\");\n        System.out.println(names.size());\n        Map<String, String> students = new HashMap<>();\n        students.put(\"A01\", \"Maya\");\n        System.out.println(students.get(\"A01\"));\n    }\n}"
+      }
+    ],
     "task": "Store Luis using key S02 and print the value found under S02.",
-    "starter": "import java.util.*;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.*;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "Luis",
-    "solution": "import java.util.*;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        Map<String, String> students = new HashMap<>();\n        students.put(\"S02\", \"Luis\");\n        System.out.println(students.get(\"S02\"));\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.*;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        Map<String, String> students = new HashMap<>();\n        students.put(\"S02\", \"Luis\");\n        System.out.println(students.get(\"S02\"));\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m12_lista_collection",
@@ -1055,11 +2000,38 @@ export const javaProLessons: Lesson[] = [
       "Comparator.comparing extracts a sort key.",
       "thenComparing adds a tie-breaker."
     ],
-    "example": "import java.util.*;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        record Student(String name, int age) {}\n        List<Student> students = new ArrayList<>(\n            List.of(\n                new Student(\"Maya\", 30),\n                new Student(\"ana\", 25),\n                new Student(\"Maya\", 20)\n            )\n        );\n        students.sort(\n            Comparator.comparing(\n                Student::name,\n                String.CASE_INSENSITIVE_ORDER\n            ).thenComparingInt(Student::age)\n        );\n        for (Student student : students)\n            System.out.println(student.name() + \": \" + student.age());\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.*;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        List<Student> students = new ArrayList<>(\n            List.of(\n                new Student(\"Maya\", 30),\n                new Student(\"ana\", 25),\n                new Student(\"Maya\", 20)\n            )\n        );\n        students.sort(\n            Comparator.comparing(\n                Student::name,\n                String.CASE_INSENSITIVE_ORDER\n            ).thenComparingInt(Student::age)\n        );\n        for (Student student : students)\n            System.out.println(student.name() + \": \" + student.age());\n    }\n}"
+      },
+      {
+        "name": "Student.java",
+        "code": "public record Student(String name, int age) {}"
+      }
+    ],
     "task": "Sort Luis age 32, Ana age 20, Luis age 18 using the same comparator.",
-    "starter": "import java.util.*;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.*;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      },
+      {
+        "name": "Student.java",
+        "code": "// Define Student here."
+      }
+    ],
     "expected": "Ana: 20\nLuis: 18\nLuis: 32",
-    "solution": "import java.util.*;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        record Student(String name, int age) {}\n        List<Student> students = new ArrayList<>(\n            List.of(\n                new Student(\"Luis\", 32),\n                new Student(\"Ana\", 20),\n                new Student(\"Luis\", 18)\n            )\n        );\n        students.sort(\n            Comparator.comparing(\n                Student::name,\n                String.CASE_INSENSITIVE_ORDER\n            ).thenComparingInt(Student::age)\n        );\n        for (Student student : students)\n            System.out.println(student.name() + \": \" + student.age());\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.*;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        List<Student> students = new ArrayList<>(\n            List.of(\n                new Student(\"Luis\", 32),\n                new Student(\"Ana\", 20),\n                new Student(\"Luis\", 18)\n            )\n        );\n        students.sort(\n            Comparator.comparing(\n                Student::name,\n                String.CASE_INSENSITIVE_ORDER\n            ).thenComparingInt(Student::age)\n        );\n        for (Student student : students)\n            System.out.println(student.name() + \": \" + student.age());\n    }\n}"
+      },
+      {
+        "name": "Student.java",
+        "code": "public record Student(String name, int age) {}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m12_lista_collection",
@@ -1080,11 +2052,50 @@ export const javaProLessons: Lesson[] = [
       "put saves or replaces; get finds; remove deletes.",
       "The same implementation can store different domain types."
     ],
-    "example": "import java.util.*;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        interface Crud<T, ID> {\n            void save(ID id, T value);\n            T find(ID id);\n            void delete(ID id);\n        }\n        class Repository<T, ID> implements Crud<T, ID> {\n\n            private final Map<ID, T> data = new HashMap<>();\n\n            public void save(ID id, T value) {\n                data.put(id, value);\n            }\n\n            public T find(ID id) {\n                return data.get(id);\n            }\n\n            public void delete(ID id) {\n                data.remove(id);\n            }\n        }\n        Crud<String, Integer> repo = new Repository<>();\n        repo.save(1, \"Notebook\");\n        System.out.println(repo.find(1));\n        repo.delete(1);\n        System.out.println(repo.find(1));\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.*;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        Crud<String, Integer> repo = new Repository<>();\n        repo.save(1, \"Notebook\");\n        System.out.println(repo.find(1));\n        repo.delete(1);\n        System.out.println(repo.find(1));\n    }\n}"
+      },
+      {
+        "name": "Crud.java",
+        "code": "public interface Crud<T, ID> {\n    void save(ID id, T value);\n    T find(ID id);\n    void delete(ID id);\n}"
+      },
+      {
+        "name": "Repository.java",
+        "code": "import java.util.*;\n\npublic class Repository<T, ID> implements Crud<T, ID> {\n\n    private final Map<ID, T> data = new HashMap<>();\n\n    public void save(ID id, T value) {\n        data.put(id, value);\n    }\n\n    public T find(ID id) {\n        return data.get(id);\n    }\n\n    public void delete(ID id) {\n        data.remove(id);\n    }\n}"
+      }
+    ],
     "task": "Implement Crud with generic value and ID types. Save Mouse under id 2, print it, delete it, then print the lookup again.",
-    "starter": "import java.util.*;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.*;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      },
+      {
+        "name": "Crud.java",
+        "code": "// Define Crud here."
+      },
+      {
+        "name": "Repository.java",
+        "code": "// Define Repository here."
+      }
+    ],
     "expected": "Mouse\nnull",
-    "solution": "import java.util.*;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        interface Crud<T, ID> {\n            void save(ID id, T value);\n            T find(ID id);\n            void delete(ID id);\n        }\n        class Repository<T, ID> implements Crud<T, ID> {\n\n            private final Map<ID, T> data = new HashMap<>();\n\n            public void save(ID id, T value) {\n                data.put(id, value);\n            }\n\n            public T find(ID id) {\n                return data.get(id);\n            }\n\n            public void delete(ID id) {\n                data.remove(id);\n            }\n        }\n        Crud<String, Integer> repo = new Repository<>();\n        repo.save(2, \"Mouse\");\n        System.out.println(repo.find(2));\n        repo.delete(2);\n        System.out.println(repo.find(2));\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.*;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        Crud<String, Integer> repo = new Repository<>();\n        repo.save(2, \"Mouse\");\n        System.out.println(repo.find(2));\n        repo.delete(2);\n        System.out.println(repo.find(2));\n    }\n}"
+      },
+      {
+        "name": "Crud.java",
+        "code": "public interface Crud<T, ID> {\n    void save(ID id, T value);\n    T find(ID id);\n    void delete(ID id);\n}"
+      },
+      {
+        "name": "Repository.java",
+        "code": "import java.util.*;\n\npublic class Repository<T, ID> implements Crud<T, ID> {\n\n    private final Map<ID, T> data = new HashMap<>();\n\n    public void save(ID id, T value) {\n        data.put(id, value);\n    }\n\n    public T find(ID id) {\n        return data.get(id);\n    }\n\n    public void delete(ID id) {\n        data.remove(id);\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m12_lista_collection",
@@ -1107,11 +2118,38 @@ export const javaProLessons: Lesson[] = [
       "map transforms each element.",
       "Collectors.joining produces one delimited String."
     ],
-    "example": "import java.util.List;\nimport java.util.stream.Collectors;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        record Product(String name, String category) {}\n        List<Product> products = List.of(\n            new Product(\"Notebook\", \"Tech\"),\n            new Product(\"Mouse\", \"Tech\")\n        );\n        String names = products\n            .stream()\n            .map(Product::name)\n            .collect(Collectors.joining(\", \"));\n        System.out.println(names);\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.List;\nimport java.util.stream.Collectors;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        List<Product> products = List.of(\n            new Product(\"Notebook\", \"Tech\"),\n            new Product(\"Mouse\", \"Tech\")\n        );\n        String names = products\n            .stream()\n            .map(Product::name)\n            .collect(Collectors.joining(\", \"));\n        System.out.println(names);\n    }\n}"
+      },
+      {
+        "name": "Product.java",
+        "code": "public record Product(String name, String category) {}"
+      }
+    ],
     "task": "Create products Keyboard and Monitor, both Tech. Use map and joining to print their names.",
-    "starter": "import java.util.List;\nimport java.util.stream.Collectors;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.List;\nimport java.util.stream.Collectors;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      },
+      {
+        "name": "Product.java",
+        "code": "// Define Product here."
+      }
+    ],
     "expected": "Keyboard, Monitor",
-    "solution": "import java.util.List;\nimport java.util.stream.Collectors;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        record Product(String name, String category) {}\n        List<Product> products = List.of(\n            new Product(\"Keyboard\", \"Tech\"),\n            new Product(\"Monitor\", \"Tech\")\n        );\n        String names = products\n            .stream()\n            .map(Product::name)\n            .collect(Collectors.joining(\", \"));\n        System.out.println(names);\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.List;\nimport java.util.stream.Collectors;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        List<Product> products = List.of(\n            new Product(\"Keyboard\", \"Tech\"),\n            new Product(\"Monitor\", \"Tech\")\n        );\n        String names = products\n            .stream()\n            .map(Product::name)\n            .collect(Collectors.joining(\", \"));\n        System.out.println(names);\n    }\n}"
+      },
+      {
+        "name": "Product.java",
+        "code": "public record Product(String name, String category) {}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m13_stream_collection",
@@ -1133,11 +2171,26 @@ export const javaProLessons: Lesson[] = [
       "mapToDouble creates a numeric stream.",
       "sum and average are terminal operations."
     ],
-    "example": "import java.util.List;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        List<Double> prices = List.of(12.5, 20.25, 7.25);\n        double total = prices.stream().mapToDouble(Double::doubleValue).sum();\n        System.out.println(total);\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.List;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        List<Double> prices = List.of(12.5, 20.25, 7.25);\n        double total = prices.stream().mapToDouble(Double::doubleValue).sum();\n        System.out.println(total);\n    }\n}"
+      }
+    ],
     "task": "Sum 10.5, 15.25 and 4.25 with a numeric stream.",
-    "starter": "import java.util.List;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.List;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "30.0",
-    "solution": "import java.util.List;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        List<Double> prices = List.of(10.5, 15.25, 4.25);\n        double total = prices.stream().mapToDouble(Double::doubleValue).sum();\n        System.out.println(total);\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.List;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        List<Double> prices = List.of(10.5, 15.25, 4.25);\n        double total = prices.stream().mapToDouble(Double::doubleValue).sum();\n        System.out.println(total);\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m13_stream_collection",
@@ -1159,11 +2212,38 @@ export const javaProLessons: Lesson[] = [
       "The result maps each key to a List of matching elements.",
       "Print a specific group's size instead of relying on map order."
     ],
-    "example": "import java.util.*;\nimport java.util.stream.Collectors;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        record Product(String name, String category) {}\n        List<Product> products = List.of(\n            new Product(\"Mouse\", \"Tech\"),\n            new Product(\"Monitor\", \"Tech\"),\n            new Product(\"Desk\", \"Furniture\")\n        );\n        Map<String, List<Product>> groups = products\n            .stream()\n            .collect(Collectors.groupingBy(Product::category));\n        System.out.println(groups.get(\"Tech\").size());\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.*;\nimport java.util.stream.Collectors;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        List<Product> products = List.of(\n            new Product(\"Mouse\", \"Tech\"),\n            new Product(\"Monitor\", \"Tech\"),\n            new Product(\"Desk\", \"Furniture\")\n        );\n        Map<String, List<Product>> groups = products\n            .stream()\n            .collect(Collectors.groupingBy(Product::category));\n        System.out.println(groups.get(\"Tech\").size());\n    }\n}"
+      },
+      {
+        "name": "Product.java",
+        "code": "public record Product(String name, String category) {}"
+      }
+    ],
     "task": "Group Pen and Paper under Office and Chair under Furniture. Print the number of Office products.",
-    "starter": "import java.util.*;\nimport java.util.stream.Collectors;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.*;\nimport java.util.stream.Collectors;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      },
+      {
+        "name": "Product.java",
+        "code": "// Define Product here."
+      }
+    ],
     "expected": "2",
-    "solution": "import java.util.*;\nimport java.util.stream.Collectors;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        record Product(String name, String category) {}\n        List<Product> products = List.of(\n            new Product(\"Pen\", \"Office\"),\n            new Product(\"Paper\", \"Office\"),\n            new Product(\"Chair\", \"Furniture\")\n        );\n        Map<String, List<Product>> groups = products\n            .stream()\n            .collect(Collectors.groupingBy(Product::category));\n        System.out.println(groups.get(\"Office\").size());\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.*;\nimport java.util.stream.Collectors;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        List<Product> products = List.of(\n            new Product(\"Pen\", \"Office\"),\n            new Product(\"Paper\", \"Office\"),\n            new Product(\"Chair\", \"Furniture\")\n        );\n        Map<String, List<Product>> groups = products\n            .stream()\n            .collect(Collectors.groupingBy(Product::category));\n        System.out.println(groups.get(\"Office\").size());\n    }\n}"
+      },
+      {
+        "name": "Product.java",
+        "code": "public record Product(String name, String category) {}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m13_stream_collection",
@@ -1185,11 +2265,26 @@ export const javaProLessons: Lesson[] = [
       "flatMap(List::stream) produces individual elements.",
       "toList collects the flattened sequence."
     ],
-    "example": "import java.util.List;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        List<List<Integer>> nested = List.of(\n            List.of(1, 2, 3),\n            List.of(4, 5, 6),\n            List.of(7, 8, 9)\n        );\n        List<Integer> flattened = nested.stream().flatMap(List::stream).toList();\n        System.out.println(flattened);\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.List;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        List<List<Integer>> nested = List.of(\n            List.of(1, 2, 3),\n            List.of(4, 5, 6),\n            List.of(7, 8, 9)\n        );\n        List<Integer> flattened = nested.stream().flatMap(List::stream).toList();\n        System.out.println(flattened);\n    }\n}"
+      }
+    ],
     "task": "Flatten [[10, 20], [30, 40]] and print the list.",
-    "starter": "import java.util.List;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.List;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "[10, 20, 30, 40]",
-    "solution": "import java.util.List;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        List<List<Integer>> nested = List.of(List.of(10, 20), List.of(30, 40));\n        List<Integer> flattened = nested.stream().flatMap(List::stream).toList();\n        System.out.println(flattened);\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.List;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        List<List<Integer>> nested = List.of(List.of(10, 20), List.of(30, 40));\n        List<Integer> flattened = nested.stream().flatMap(List::stream).toList();\n        System.out.println(flattened);\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m13_stream_collection",
@@ -1210,11 +2305,26 @@ export const javaProLessons: Lesson[] = [
       "Integer division by zero throws ArithmeticException.",
       "Catch the specific exception and provide a useful error message."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        try {\n            int value = Integer.parseInt(\"44x\");\n            System.out.println(100 / value);\n        } catch (NumberFormatException error) {\n            System.out.println(\"Invalid number\");\n        } catch (ArithmeticException error) {\n            System.out.println(\"Division by zero\");\n        }\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        try {\n            int value = Integer.parseInt(\"44x\");\n            System.out.println(100 / value);\n        } catch (NumberFormatException error) {\n            System.out.println(\"Invalid number\");\n        } catch (ArithmeticException error) {\n            System.out.println(\"Division by zero\");\n        }\n    }\n}"
+      }
+    ],
     "task": "Use a try/catch to parse the string \"0\" and divide 100 by it. Print Division by zero.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "Division by zero",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        try {\n            int value = Integer.parseInt(\"0\");\n            System.out.println(100 / value);\n        } catch (NumberFormatException error) {\n            System.out.println(\"Invalid number\");\n        } catch (ArithmeticException error) {\n            System.out.println(\"Division by zero\");\n        }\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        try {\n            int value = Integer.parseInt(\"0\");\n            System.out.println(100 / value);\n        } catch (NumberFormatException error) {\n            System.out.println(\"Invalid number\");\n        } catch (ArithmeticException error) {\n            System.out.println(\"Division by zero\");\n        }\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m14_exceções_exception",
@@ -1237,11 +2347,50 @@ export const javaProLessons: Lesson[] = [
       "A method declares checked exceptions with throws.",
       "Validate the amount before changing balance."
     ],
-    "example": "public class Main {\n\n    public static void main(String[] args) {\n        class InsufficientBalanceException extends Exception {}\n        class Account {\n\n            private int balance = 500;\n\n            void withdraw(int amount) throws InsufficientBalanceException {\n                if (\n                    amount <= 0 || amount > balance\n                ) throw new InsufficientBalanceException();\n                balance -= amount;\n            }\n\n            int getBalance() {\n                return balance;\n            }\n        }\n        Account account = new Account();\n        try {\n            account.withdraw(400);\n        } catch (InsufficientBalanceException error) {\n            System.out.println(\"Withdrawal rejected\");\n        }\n        System.out.println(account.getBalance());\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        Account account = new Account();\n        try {\n            account.withdraw(400);\n        } catch (InsufficientBalanceException error) {\n            System.out.println(\"Withdrawal rejected\");\n        }\n        System.out.println(account.getBalance());\n    }\n}"
+      },
+      {
+        "name": "InsufficientBalanceException.java",
+        "code": "public class InsufficientBalanceException extends Exception {}"
+      },
+      {
+        "name": "Account.java",
+        "code": "public class Account {\n\n    private int balance = 500;\n\n    void withdraw(int amount) throws InsufficientBalanceException {\n        if (amount <= 0 || amount > balance) throw new InsufficientBalanceException();\n        balance -= amount;\n    }\n\n    int getBalance() {\n        return balance;\n    }\n}"
+      }
+    ],
     "task": "Start with balance 500 and attempt to withdraw 600. Print Withdrawal rejected, then the unchanged balance.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      },
+      {
+        "name": "InsufficientBalanceException.java",
+        "code": "// Define InsufficientBalanceException here."
+      },
+      {
+        "name": "Account.java",
+        "code": "// Define Account here."
+      }
+    ],
     "expected": "Withdrawal rejected\n500",
-    "solution": "public class Main {\n\n    public static void main(String[] args) {\n        class InsufficientBalanceException extends Exception {}\n        class Account {\n\n            private int balance = 500;\n\n            void withdraw(int amount) throws InsufficientBalanceException {\n                if (\n                    amount <= 0 || amount > balance\n                ) throw new InsufficientBalanceException();\n                balance -= amount;\n            }\n\n            int getBalance() {\n                return balance;\n            }\n        }\n        Account account = new Account();\n        try {\n            account.withdraw(600);\n        } catch (InsufficientBalanceException error) {\n            System.out.println(\"Withdrawal rejected\");\n        }\n        System.out.println(account.getBalance());\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        Account account = new Account();\n        try {\n            account.withdraw(600);\n        } catch (InsufficientBalanceException error) {\n            System.out.println(\"Withdrawal rejected\");\n        }\n        System.out.println(account.getBalance());\n    }\n}"
+      },
+      {
+        "name": "InsufficientBalanceException.java",
+        "code": "public class InsufficientBalanceException extends Exception {}"
+      },
+      {
+        "name": "Account.java",
+        "code": "public class Account {\n\n    private int balance = 500;\n\n    void withdraw(int amount) throws InsufficientBalanceException {\n        if (amount <= 0 || amount > balance) throw new InsufficientBalanceException();\n        balance -= amount;\n    }\n\n    int getBalance() {\n        return balance;\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m14_exceções_exception",
@@ -1264,11 +2413,26 @@ export const javaProLessons: Lesson[] = [
       "finally is used when cleanup must be attempted after try/catch.",
       "Do not attempt to close a null resource."
     ],
-    "example": "import java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        try (Scanner scanner = new Scanner(\"Java\")) {\n            System.out.println(scanner.nextLine());\n        } finally {\n            System.out.println(\"Finished\");\n        }\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        try (Scanner scanner = new Scanner(\"Java\")) {\n            System.out.println(scanner.nextLine());\n        } finally {\n            System.out.println(\"Finished\");\n        }\n    }\n}"
+      }
+    ],
     "task": "Use try-with-resources to read the text Spring Boot from a Scanner; print Finished in finally.",
-    "starter": "import java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      }
+    ],
     "expected": "Spring Boot\nFinished",
-    "solution": "import java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        try (Scanner scanner = new Scanner(\"Spring Boot\")) {\n            System.out.println(scanner.nextLine());\n        } finally {\n            System.out.println(\"Finished\");\n        }\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "import java.util.Scanner;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        try (Scanner scanner = new Scanner(\"Spring Boot\")) {\n            System.out.println(scanner.nextLine());\n        } finally {\n            System.out.println(\"Finished\");\n        }\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m14_exceções_exception",
@@ -1290,11 +2454,38 @@ export const javaProLessons: Lesson[] = [
       "getDeclaredFields returns fields declared on the class.",
       "Sort reflected names if output order matters."
     ],
-    "example": "import java.lang.reflect.Field;\nimport java.util.Arrays;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        class User {\n\n            private String name;\n            private int age;\n        }\n        Arrays.stream(User.class.getDeclaredFields())\n            .map(Field::getName)\n            .sorted()\n            .forEach(System.out::println);\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "import java.lang.reflect.Field;\nimport java.util.Arrays;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        Arrays.stream(User.class.getDeclaredFields())\n            .map(Field::getName)\n            .sorted()\n            .forEach(System.out::println);\n    }\n}"
+      },
+      {
+        "name": "User.java",
+        "code": "public class User {\n\n    private String name;\n    private int age;\n}"
+      }
+    ],
     "task": "Create a Product class with private name and stock fields. Use reflection to print the field names sorted alphabetically.",
-    "starter": "import java.lang.reflect.Field;\nimport java.util.Arrays;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "import java.lang.reflect.Field;\nimport java.util.Arrays;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      },
+      {
+        "name": "Product.java",
+        "code": "// Define Product here."
+      }
+    ],
     "expected": "name\nstock",
-    "solution": "import java.lang.reflect.Field;\nimport java.util.Arrays;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        class Product {\n\n            private String name;\n            private int stock;\n        }\n        Arrays.stream(Product.class.getDeclaredFields())\n            .map(Field::getName)\n            .sorted()\n            .forEach(System.out::println);\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "import java.lang.reflect.Field;\nimport java.util.Arrays;\n\npublic class Main {\n\n    public static void main(String[] args) {\n        Arrays.stream(Product.class.getDeclaredFields())\n            .map(Field::getName)\n            .sorted()\n            .forEach(System.out::println);\n    }\n}"
+      },
+      {
+        "name": "Product.java",
+        "code": "public class Product {\n\n    private String name;\n    private int stock;\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m15_reflection",
@@ -1316,11 +2507,50 @@ export const javaProLessons: Lesson[] = [
       "@Target(METHOD) restricts where it can appear.",
       "Invoke only known, explicitly allowed methods; never invoke arbitrary user-selected methods."
     ],
-    "example": "import java.lang.annotation.*;\nimport java.lang.reflect.Method;\n\n@Retention(RetentionPolicy.RUNTIME)\n@Target(ElementType.METHOD)\n@interface Execute {}\n\nclass User {\n\n    @Execute\n    public void greet() {\n        System.out.println(\"Hello\");\n    }\n\n    public void hidden() {\n        System.out.println(\"Not selected\");\n    }\n}\n\npublic class Main {\n\n    public static void main(String[] args) throws Exception {\n        User user = new User();\n        for (Method method : User.class.getDeclaredMethods()) {\n            if (method.isAnnotationPresent(Execute.class)) {\n                method.invoke(user);\n            }\n        }\n    }\n}",
+    "example": [
+      {
+        "name": "Main.java",
+        "code": "import java.lang.reflect.Method;\n\npublic class Main {\n\n    public static void main(String[] args) throws Exception {\n        User user = new User();\n        for (Method method : User.class.getDeclaredMethods()) {\n            if (method.isAnnotationPresent(Execute.class)) {\n                method.invoke(user);\n            }\n        }\n    }\n}"
+      },
+      {
+        "name": "Execute.java",
+        "code": "import java.lang.annotation.*;\n\n@Retention(RetentionPolicy.RUNTIME)\n@Target(ElementType.METHOD)\npublic @interface Execute {}"
+      },
+      {
+        "name": "User.java",
+        "code": "public class User {\n\n    @Execute\n    public void greet() {\n        System.out.println(\"Hello\");\n    }\n\n    public void hidden() {\n        System.out.println(\"Not selected\");\n    }\n}"
+      }
+    ],
     "task": "Define the Execute annotation and a Job class with one annotated method that prints Running job. Invoke only annotated methods.",
-    "starter": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}",
+    "starter": [
+      {
+        "name": "Main.java",
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
+      },
+      {
+        "name": "Execute.java",
+        "code": "// Define Execute here."
+      },
+      {
+        "name": "Job.java",
+        "code": "// Define Job here."
+      }
+    ],
     "expected": "Running job",
-    "solution": "import java.lang.annotation.*;\nimport java.lang.reflect.Method;\n\n@Retention(RetentionPolicy.RUNTIME)\n@Target(ElementType.METHOD)\n@interface Execute {}\n\nclass Job {\n\n    @Execute\n    public void run() {\n        System.out.println(\"Running job\");\n    }\n\n    public void skip() {\n        System.out.println(\"Not selected\");\n    }\n}\n\npublic class Main {\n\n    public static void main(String[] args) throws Exception {\n        Job job = new Job();\n        for (Method method : Job.class.getDeclaredMethods()) {\n            if (method.isAnnotationPresent(Execute.class)) {\n                method.invoke(job);\n            }\n        }\n    }\n}",
+    "solution": [
+      {
+        "name": "Main.java",
+        "code": "import java.lang.reflect.Method;\n\npublic class Main {\n\n    public static void main(String[] args) throws Exception {\n        Job job = new Job();\n        for (Method method : Job.class.getDeclaredMethods()) {\n            if (method.isAnnotationPresent(Execute.class)) {\n                method.invoke(job);\n            }\n        }\n    }\n}"
+      },
+      {
+        "name": "Execute.java",
+        "code": "import java.lang.annotation.*;\n\n@Retention(RetentionPolicy.RUNTIME)\n@Target(ElementType.METHOD)\npublic @interface Execute {}"
+      },
+      {
+        "name": "Job.java",
+        "code": "public class Job {\n\n    @Execute\n    public void run() {\n        System.out.println(\"Running job\");\n    }\n\n    public void skip() {\n        System.out.println(\"Not selected\");\n    }\n}"
+      }
+    ],
     "kind": "practice",
     "origin": {
       "package": "m15_reflection",

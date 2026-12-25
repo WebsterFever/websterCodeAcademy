@@ -1,5 +1,6 @@
 import {javaProLessons} from './javapro';
-export type Lesson = {id:string; module:string; title:string; level:'Beginner'|'Intermediate'|'Advanced'; minutes:number; explanation:string; bullets:string[]; example:string; task:string; starter:string; expected:string; solution:string; input?:string; kind:'practice'|'guided'; origin:{package:string;files:string[]};};
+import type {JavaFile} from './project';
+export type Lesson = {id:string; module:string; title:string; level:'Beginner'|'Intermediate'|'Advanced'; minutes:number; explanation:string; bullets:string[]; example:JavaFile[]; task:string; starter:JavaFile[]; expected:string; solution:JavaFile[]; input?:string; kind:'practice'|'guided'; origin:{package:string;files:string[]};};
 // The entire published course is the 15 ordered JavaPro modules.
 export const lessons: Lesson[] = javaProLessons;
 export const modules = [...new Set(lessons.map(x=>x.module))].map(name=>({name,lessons:lessons.filter(l=>l.module===name)}));

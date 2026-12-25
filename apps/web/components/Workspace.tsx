@@ -1,18 +1,197 @@
 'use client';
-import dynamic from 'next/dynamic';import Link from 'next/link';import {useEffect,useState,useRef} from 'react';import {java} from '@codemirror/lang-java';import {oneDark} from '@codemirror/theme-one-dark';import {lessons,modules,Lesson} from '@/lib/course';import {request} from '@/lib/client';import CodeSample from '@/components/CodeSample';import {useAcademyTheme} from '@/lib/theme';
+
+import dynamic from 'next/dynamic';
+import Link from 'next/link';
+import {useEffect,useId,useRef,useState} from 'react';
+import {java} from '@codemirror/lang-java';
+import {oneDark} from '@codemirror/theme-one-dark';
+import {lessons,modules,type Lesson} from '@/lib/course';
+import {request} from '@/lib/client';
+import {MAX_FILES,validJavaFilename,validateProject,type JavaFile} from '@/lib/project';
+import {useAcademyTheme} from '@/lib/theme';
+import CodeSample from '@/components/CodeSample';
+import FileTabs from '@/components/FileTabs';
+
 const Editor=dynamic(()=>import('@uiw/react-codemirror'),{ssr:false,loading:()=> <div className="editor-loading">Opening editor…</div>});
 const extensions=[java()];
+const clone=(files:JavaFile[])=>files.map(file=>({...file}));
+
 export default function Workspace({lesson}:{lesson:Lesson}){
- const {theme}=useAcademyTheme();
- const [completed,setCompleted]=useState<string[]>([]),[signedIn,setSignedIn]=useState(false),[code,setCode]=useState(lesson.starter),[input,setInput]=useState(lesson.input||''),[output,setOutput]=useState('Run your code to see the output here.'),[running,setRunning]=useState(false),[runStatus,setRunStatus]=useState(''),[showSolution,setShowSolution]=useState(false),[mobileNav,setMobileNav]=useState(false),[error,setError]=useState('');const inFlight=useRef(false);
- const index=lessons.findIndex(l=>l.id===lesson.id);
- useEffect(()=>{try{const value=localStorage.getItem('academy-draft:'+lesson.id);if(value!==null)setCode(value);}catch{}request('progress').then(d=>{setCompleted(d.completed);setSignedIn(true);}).catch(()=>{});},[lesson.id]);
- function updateCode(v:string){setCode(v);try{localStorage.setItem('academy-draft:'+lesson.id,v);}catch{}}
- async function mark(){setError('');try{const data=await request('progress','POST',{lessonId:lesson.id});setCompleted(data.completed);}catch(e){setError((e as Error).message);}}
- async function run(check=false){if(inFlight.current)return;inFlight.current=true;setRunning(true);setError('');setRunStatus('Running Java…');setOutput('Compiling Main.java…');try{
- const payload={code,input:check?(lesson.input||''):input,lessonId:lesson.id};const r=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json','x-academy':'1'},body:JSON.stringify(payload)});const d=await r.json().catch(()=>null);if(!r.ok||!d)throw Error(d?.message||'Compiler service unavailable. Check the frontend terminal and the Java runner configuration.');
- setOutput([d.stdout,d.stderr].filter(Boolean).join('\n')||'(No output)');setRunStatus(d.status==='success'?(d.passed?'✓ Exercise passed!':'Process finished · exit code 0'):d.status==='compile_error'?'Compilation error':d.status==='timeout'?'Time limit exceeded':'Runtime error');
- if(d.passed&&d.progressSaved)setCompleted(previous=>Array.from(new Set([...previous,lesson.id])));if(check&&!d.passed&&d.status==='success')setError('Output does not match the expected result. Review your code and try again.');if(d.passed&&!d.progressSaved)setError('Code passed, but progress could not be saved.');
- }catch(e){setOutput((e as Error).message);setRunStatus('Execution unavailable');}finally{setRunning(false);inFlight.current=false;}}
- return <main className="workspace"><div className="mobile-nav-controls"><button type="button" className="mobile-menu secondary" onClick={()=>setMobileNav(!mobileNav)} aria-expanded={mobileNav} aria-controls="java-course-sidebar">{mobileNav?"✕ Hide course contents":"☰ Course contents"}</button><span>{modules.length} modules</span></div><aside id="java-course-sidebar" className={'sidebar '+(mobileNav?'open':'')}><div className="sidebar-head"><span className="eyebrow">YOUR LEARNING PATH</span><h2>☕ Java Tutorial</h2><div className="progress-line"><span>{completed.filter(x=>lessons.some(l=>l.id===x)).length} / {lessons.length} completed</span><span>{Math.round(completed.filter(x=>lessons.some(l=>l.id===x)).length/lessons.length*100)}%</span></div><div className="progress-track"><i style={{width:Math.round(completed.filter(x=>lessons.some(l=>l.id===x)).length/lessons.length*100)+'%'}}/></div></div><div className="side-links">{modules.map(m=><details key={m.name} open={m.name===lesson.module||undefined}><summary>{m.name}</summary>{m.lessons.map(l=><Link key={l.id} className={l.id===lesson.id?'selected':''} href={'/learn/'+l.id} onClick={()=>setMobileNav(false)}><span className={completed.includes(l.id)?'done':''}>{completed.includes(l.id)?'✓':'○'}</span>{l.title}</Link>)}</details>)}</div><Link className="all-courses" href="/courses">← All course modules</Link></aside><section className="lesson" aria-labelledby="lesson-title" tabIndex={0}><div className="breadcrumb"><Link href="/courses">Java</Link> / {lesson.module.slice(5)} / Lesson {index+1}</div><div className="lesson-top"><span className="badge">{lesson.level}</span><span className="muted-text">◷ {lesson.minutes} min</span></div><h1 id="lesson-title">{lesson.title}</h1>{lesson.origin&&<p className="curriculum-note">Java foundations · Module {lesson.module.slice(0,2)}</p>}<p className="lead">{lesson.explanation}</p><h2>Key concepts</h2><ul className="concepts">{lesson.bullets.map(b=><li key={b}>{b}</li>)}</ul><div className="example"><div className="example-head"><span>EXAMPLE · {lesson.kind==='practice'?'Java':'Local project'}</span>{lesson.kind==='practice'&&<button onClick={()=>{updateCode(lesson.example);document.getElementById('practice')?.scrollIntoView({behavior:'smooth'});}} className="text-button">Try example →</button>}</div><CodeSample code={lesson.example} language="java" label={lesson.kind==="practice"?"Main.java":"Project example"}/></div><div className="exercise-card"><span className="eyebrow">{lesson.kind==='practice'?'YOUR CHALLENGE':'GUIDED PROJECT'}</span><h2>{lesson.kind==='practice'?'Put it into practice':'Practice on your computer'}</h2><p>{lesson.task}</p>{lesson.kind==='practice'?<><p className="expected-label">Expected console output</p><pre className="expected">{lesson.expected}</pre><button className="text-button" onClick={()=>setShowSolution(!showSolution)}>{showSolution?'Hide solution':'Show solution'}</button>{showSolution&&<div className="solution-wrap"><CodeSample code={lesson.solution} label="Solution · Main.java"/></div>}</>:<button className="primary small" onClick={mark}>{completed.includes(lesson.id)?'✓ Completed':'Mark as complete'}</button>}</div>{error&&<p role="alert" className="error">{error}</p>}<div className="lesson-nav">{index>0?<Link className="secondary" href={'/learn/'+lessons[index-1].id}>← Previous</Link>:<span/>}{index<lessons.length-1&&<Link className="primary" href={'/learn/'+lessons[index+1].id}>Next lesson →</Link>}</div></section>{lesson.kind==='practice'?<section id="practice" className="ide" aria-label="Java coding IDE"><div className="ide-header"><div><span className="live">● JAVA 21</span><h2>Code playground</h2></div><button className="secondary small" onClick={()=>{updateCode(lesson.starter);setInput(lesson.input||'');setOutput('Editor reset.');setRunStatus('');}}>↺ Reset</button></div><div className="ide-tabs"><span>📄 Main.java</span><span className="muted-text">Java</span></div><div onKeyDown={e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();void run();}}} className="editor-area"><Editor value={code} theme={theme==="dark"?oneDark:"light"} extensions={extensions} onChange={updateCode} height="360px" basicSetup={{lineNumbers:true,foldGutter:true,highlightActiveLine:true,autocompletion:true,bracketMatching:true,closeBrackets:true}} aria-label="Java source code"/></div><div className="run-controls"><button className="run" disabled={running} onClick={()=>run()}>{running?'◌ Running…':'▶ Run code'}</button><button className="check" disabled={running} onClick={()=>run(true)}>✓ Check exercise</button><span>Ctrl / ⌘ + Enter</span></div>{!signedIn&&<div className="signin-notice"><Link href="/login">Sign in</Link> to run your Java code and save progress. You can read lessons for free.</div>}<label className="stdin-label">STANDARD INPUT <span>(optional)</span><textarea value={input} onChange={e=>setInput(e.target.value)} rows={2} maxLength={4000} placeholder="Enter any input your program reads…"/></label><div className="console-title"><span>TERMINAL / OUTPUT</span><button onClick={()=>{setOutput('');setRunStatus('');}} className="text-button">Clear</button></div><pre className="console" aria-live="polite">{output}</pre><div className="console-status" role="status">{runStatus||'Ready'}{completed.includes(lesson.id)&&<span> · Lesson completed</span>}</div></section>:<aside className="guided"><span className="eyebrow">LOCAL DEVELOPMENT</span><h2>Real-world practice</h2><p>This topic needs a multi-file project, external dependencies, or a network connection. Practice in Eclipse or IntelliJ with the instructions in this lesson.</p><Link className="secondary" href="/learn/hello-java">Open Java playground</Link></aside>}</main>
+    const {theme}=useAcademyTheme();
+    const tabPrefix=useId();
+    const [completed,setCompleted]=useState<string[]>([]);
+    const [signedIn,setSignedIn]=useState(false);
+    const [files,setFiles]=useState<JavaFile[]>(()=>clone(lesson.starter));
+    const filesRef=useRef(files);
+    const [active,setActive]=useState('Main.java');
+    const [input,setInput]=useState(lesson.input||'');
+    const [output,setOutput]=useState('Run your project to see the output here.');
+    const [running,setRunning]=useState(false);
+    const [runStatus,setRunStatus]=useState('');
+    const [showSolution,setShowSolution]=useState(false);
+    const [mobileNav,setMobileNav]=useState(false);
+    const [error,setError]=useState('');
+    const [newFileOpen,setNewFileOpen]=useState(false);
+    const [newFilename,setNewFilename]=useState('');
+    const [fileError,setFileError]=useState('');
+    const inFlight=useRef(false);
+    const index=lessons.findIndex(l=>l.id===lesson.id);
+    const count=completed.filter(x=>lessons.some(l=>l.id===x)).length;
+    const percent=Math.round(count/lessons.length*100);
+    const activeIndex=Math.max(0,files.findIndex(file=>file.name===active));
+    const current=files[activeIndex];
+    const storageKey='academy-project-draft:v2:'+lesson.id;
+
+    useEffect(()=>{
+        try{
+            const saved=localStorage.getItem(storageKey);
+            if(saved){
+                const parsed=JSON.parse(saved) as {files:unknown;active?:unknown};
+                const previous=validateProject(parsed.files);
+                filesRef.current=previous;
+                setFiles(previous);
+                setActive(typeof parsed.active==='string'&&previous.some(f=>f.name===parsed.active)?parsed.active:'Main.java');
+            }else{
+                // Older single-file drafts remain intact and are restored without
+                // adding duplicate class definitions. Reset loads the new starter project.
+                const legacy=localStorage.getItem('academy-draft:'+lesson.id);
+                if(legacy!==null){
+                    const previous=[{name:'Main.java',code:legacy}];
+                    filesRef.current=previous;
+                    setFiles(previous);
+                    setOutput('Previous Main.java draft restored. Reset or Try example to open the multi-file project.');
+                }
+            }
+        }catch{}
+        request('progress').then(d=>{setCompleted(d.completed);setSignedIn(true);}).catch(()=>{});
+    },[lesson.id,storageKey]);
+
+    function persist(next:JavaFile[],selected:string){
+        filesRef.current=next;
+        setFiles(next);
+        setActive(selected);
+        try{localStorage.setItem(storageKey,JSON.stringify({files:next,active:selected}));}catch{}
+    }
+
+    function selectFile(name:string){persist(filesRef.current,name);}
+    function updateCode(name:string,value:string){
+        persist(filesRef.current.map(file=>file.name===name?{...file,code:value}:file),name);
+    }
+
+    function loadProject(project:JavaFile[],message:string){
+        persist(clone(project),'Main.java');
+        setInput(lesson.input||'');
+        setOutput(message);
+        setRunStatus('');
+        setError('');
+        setFileError('');
+        setNewFileOpen(false);
+    }
+
+    function addFile(event:React.FormEvent<HTMLFormElement>){
+        event.preventDefault();
+        let name=newFilename.trim();
+        if(!name.endsWith('.java')) name+='.java';
+        if(!validJavaFilename(name)){
+            setFileError('Use a Java class name, for example Product.java.');return;
+        }
+        if(filesRef.current.length>=MAX_FILES){setFileError('This project already has 12 files.');return;}
+        if(filesRef.current.some(file=>file.name.toLowerCase()===name.toLowerCase())){setFileError('That file already exists.');return;}
+        persist([...filesRef.current,{name,code:`public class ${name.slice(0,-5)} {\n    // Write your code here.\n}\n`}],name);
+        setNewFilename('');
+        setNewFileOpen(false);
+        setFileError('');
+    }
+
+    function removeFile(){
+        if(current.name==='Main.java')return;
+        if(!window.confirm('Remove '+current.name+' from this project?'))return;
+        persist(filesRef.current.filter(file=>file.name!==current.name),'Main.java');
+        setFileError('');
+    }
+
+    async function run(check=false){
+        if(inFlight.current)return;
+        let project:JavaFile[];
+        try{project=validateProject(filesRef.current);}
+        catch(e){setError((e as Error).message);return;}
+        inFlight.current=true;
+        setRunning(true);
+        setError('');
+        setRunStatus('Running Java…');
+        setOutput(`Compiling ${project.length} Java file${project.length===1?'':'s'}…\nRunning Main.java`);
+        try{
+            const payload={files:project,input:check?(lesson.input||''):input,lessonId:lesson.id};
+            const r=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json','x-academy':'1'},body:JSON.stringify(payload)});
+            const d=await r.json().catch(()=>null);
+            if(!r.ok||!d)throw Error(d?.message||'Compiler service unavailable. Try again shortly.');
+            setOutput([d.stdout,d.stderr].filter(Boolean).join('\n')||'(No output)');
+            setRunStatus(d.status==='success'?(d.passed?'✓ Exercise passed!':'Process finished · exit code 0'):d.status==='compile_error'?'Compilation error':d.status==='timeout'?'Time limit exceeded':'Runtime error');
+            if(d.passed&&d.progressSaved)setCompleted(previous=>Array.from(new Set([...previous,lesson.id])));
+            if(check&&!d.passed&&d.status==='success')setError('Output does not match the expected result. Review your code and try again.');
+            if(d.passed&&!d.progressSaved)setError('Code passed, but progress could not be saved.');
+        }catch(e){setOutput((e as Error).message);setRunStatus('Execution unavailable');}
+        finally{setRunning(false);inFlight.current=false;}
+    }
+
+    return <main className="workspace">
+        <div className="mobile-nav-controls">
+            <button type="button" className="mobile-menu secondary" onClick={()=>setMobileNav(!mobileNav)} aria-expanded={mobileNav} aria-controls="java-course-sidebar">{mobileNav?"✕ Hide course contents":"☰ Course contents"}</button>
+            <span>{modules.length} modules</span>
+        </div>
+        <aside id="java-course-sidebar" className={'sidebar '+(mobileNav?'open':'')}>
+            <div className="sidebar-head"><span className="eyebrow">YOUR LEARNING PATH</span><h2>☕ Java Tutorial</h2>
+                <div className="progress-line"><span>{count} / {lessons.length} completed</span><span>{percent}%</span></div>
+                <div className="progress-track"><i style={{width:percent+'%'}}/></div>
+            </div>
+            <div className="side-links">{modules.map(m=><details key={m.name} open={m.name===lesson.module||undefined}><summary>{m.name}</summary>
+                {m.lessons.map(l=><Link key={l.id} className={l.id===lesson.id?'selected':''} href={'/learn/'+l.id} onClick={()=>setMobileNav(false)}><span className={completed.includes(l.id)?'done':''}>{completed.includes(l.id)?'✓':'○'}</span>{l.title}</Link>)}
+            </details>)}</div><Link className="all-courses" href="/courses">← All course modules</Link>
+        </aside>
+        <section className="lesson" aria-labelledby="lesson-title" tabIndex={0}>
+            <div className="breadcrumb"><Link href="/courses">Java</Link> / {lesson.module.slice(5)} / Lesson {index+1}</div>
+            <div className="lesson-top"><span className="badge">{lesson.level}</span><span className="muted-text">◷ {lesson.minutes} min</span></div>
+            <h1 id="lesson-title">{lesson.title}</h1>
+            <p className="curriculum-note">Java foundations · Module {lesson.module.slice(0,2)}</p>
+            <p className="lead">{lesson.explanation}</p>
+            <h2>Key concepts</h2><ul className="concepts">{lesson.bullets.map(b=><li key={b}>{b}</li>)}</ul>
+            <div className="example">
+                <div className="example-head"><span>EXAMPLE PROJECT · {lesson.example.length} {lesson.example.length===1?'FILE':'FILES'}</span>
+                    <button onClick={()=>{loadProject(lesson.example,'Example project loaded. Select a file tab, then run the project.');document.getElementById('practice')?.scrollIntoView({behavior:'smooth'});}} className="text-button">Try example →</button>
+                </div>
+                <p className="project-hint">Select a file tab to study its code. Scroll the tabs horizontally to see every file. Main.java is the entry point.</p>
+                <CodeSample files={lesson.example}/>
+            </div>
+            <div className="exercise-card"><span className="eyebrow">YOUR CHALLENGE</span><h2>Put it into practice</h2>
+                <p>{lesson.task}</p><p className="expected-label">Expected console output</p><pre className="expected">{lesson.expected}</pre>
+                <button className="text-button" onClick={()=>setShowSolution(!showSolution)}>{showSolution?'Hide solution':'Show solution'}</button>
+                {showSolution&&<div className="solution-wrap"><CodeSample files={lesson.solution} label="Solution project"/></div>}
+            </div>
+            <div className="lesson-nav">
+                {index>0?<Link className="secondary" href={'/learn/'+lessons[index-1].id}>← Previous</Link>:<span/>}
+                {index<lessons.length-1&&<Link className="primary" href={'/learn/'+lessons[index+1].id}>Next lesson →</Link>}
+            </div>
+        </section>
+        <section id="practice" className="ide" aria-label="Java coding IDE">
+            <div className="ide-header"><div><span className="live">● JAVA 21</span><h2>Code playground</h2></div>
+                <button className="secondary small" onClick={()=>loadProject(lesson.starter,'Project reset.')}>↺ Reset</button>
+            </div>
+            <div className="ide-project-toolbar">
+                <FileTabs files={files} active={current.name} onSelect={selectFile} prefix={tabPrefix} label="Editable Java project files"/>
+                <button type="button" className="new-file-button" aria-expanded={newFileOpen} onClick={()=>{setNewFileOpen(!newFileOpen);setFileError('');}} title="Add Java file">+ File</button>
+            </div>
+            {newFileOpen&&<form className="new-file-form" onSubmit={addFile}><label htmlFor="new-java-file">New Java file</label><input id="new-java-file" value={newFilename} onChange={e=>setNewFilename(e.target.value)} placeholder="Person.java" maxLength={69}/><button type="submit" className="secondary small">Add</button></form>}
+            {fileError&&<p className="file-error" role="alert">{fileError}</p>}
+            <div className="project-status"><span>{files.length} {files.length===1?'file':'files'} · Runs Main.java</span>{current.name!=='Main.java'&&<button type="button" className="text-button remove-file" onClick={removeFile}>Remove {current.name}</button>}</div>
+            <div id={tabPrefix+'-panel'} role="tabpanel" aria-labelledby={tabPrefix+'-tab-'+activeIndex} onKeyDown={e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();void run();}}} className="editor-area">
+                <Editor key={current.name} value={current.code} theme={theme==="dark"?oneDark:"light"} extensions={extensions} onChange={value=>updateCode(current.name,value)} height="360px" basicSetup={{lineNumbers:true,foldGutter:true,highlightActiveLine:true,autocompletion:true,bracketMatching:true,closeBrackets:true}} aria-label={current.name+' source code'}/>
+            </div>
+            <div className="run-controls"><button className="run" disabled={running} onClick={()=>run()}>{running?'◌ Running…':'▶ Run project'}</button><button className="check" disabled={running} onClick={()=>run(true)}>✓ Check exercise</button><span>Ctrl / ⌘ + Enter</span></div>
+            {!signedIn&&<div className="signin-notice"><Link href="/login">Sign in</Link> to run your Java project and save progress. You can read lessons for free.</div>}
+            <label className="stdin-label">STANDARD INPUT <span>(optional)</span><textarea value={input} onChange={e=>setInput(e.target.value)} rows={2} maxLength={4000} placeholder="Enter any input your program reads…"/></label>
+            {error&&<p role="alert" className="error">{error}</p>}
+            <div className="console-title"><span>TERMINAL / OUTPUT</span><button onClick={()=>{setOutput('');setRunStatus('');}} className="text-button">Clear</button></div>
+            <pre className="console" aria-live="polite">{output}</pre><div className="console-status" role="status">{runStatus||'Ready'}{completed.includes(lesson.id)&&<span> · Lesson completed</span>}</div>
+        </section>
+    </main>;
 }

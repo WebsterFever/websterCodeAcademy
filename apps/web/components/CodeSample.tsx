@@ -1,6 +1,8 @@
 'use client';
 
-import {useMemo,useState} from 'react';
+import {useId,useMemo,useState} from 'react';
+import type {JavaFile} from '@/lib/project';
+import FileTabs from './FileTabs';
 import {javaLanguage} from '@codemirror/lang-java';
 import {highlightTree,classHighlighter} from '@lezer/highlight';
 
@@ -29,8 +31,12 @@ function colorize(code:string,language:'java'|'text'):Fragment[][] {
     return lines;
 }
 
-export default function CodeSample({code,language='java',label='Main.java'}:{code:string;language?:'java'|'text';label?:string}){
-    const lines=useMemo(()=>colorize(code.trimEnd(),language),[code,language]);
+export default function CodeSample({files,label='Example project'}:{files:JavaFile[];label?:string}){
+    const prefix=useId();
+    const [active,setActive]=useState(files[0].name);
+    const index=Math.max(0,files.findIndex(file=>file.name===active));
+    const {code,name}=files[index];
+    const lines=useMemo(()=>colorize(code.trimEnd(),'java'),[code]);
     const [feedback,setFeedback]=useState('');
     async function copy(){
         try{
@@ -41,12 +47,12 @@ export default function CodeSample({code,language='java',label='Main.java'}:{cod
         }
     }
     return <div className="code-sample">
-        <div className="code-toolbar">
-            <span><i aria-hidden="true"/> {label}</span>
-            <button className="code-copy" type="button" onClick={copy} aria-label={'Copy '+label}>▣ {feedback||'Copy code'}</button>
+        <div className="code-toolbar project-toolbar">
+            <FileTabs files={files} active={name} prefix={prefix} label={label+' files'} onSelect={name=>{setActive(name);setFeedback('');}}/>
+            <button className="code-copy" type="button" onClick={copy} aria-label={'Copy '+name}>▣ {feedback||'Copy code'}</button>
             <span className="sr-only" aria-live="polite">{feedback}</span>
         </div>
-        <pre className="code-pre" tabIndex={0} aria-label={label+' code block'}><code>
+        <pre id={prefix+'-panel'} role="tabpanel" aria-labelledby={prefix+'-tab-'+index} className="code-pre" tabIndex={0}><code>
             {lines.map((line,index)=><span className="code-line" key={index}><span className="code-line-number" aria-hidden="true">{index+1}</span><span className="code-line-text">{line.map((part,i)=><span key={i} className={part.style}>{part.text}</span>)}</span></span>)}
         </code></pre>
     </div>;

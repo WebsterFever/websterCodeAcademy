@@ -28,13 +28,13 @@ npm run dev
 
 Open http://localhost:3000. The API runs at http://localhost:4000/health. The install scripts create an ignored local .env from .env.example only if one does not already exist. Never commit credentials.
 
-To enable **real Java** locally without a Vercel account, start Docker Desktop, run `docker pull eclipse-temurin:21-jdk`, set `RUNNER_MODE=docker` in apps/web/.env and restart the Next development server. Register a practice account. Open Java Tutorial, write Main.java, click Run code. Standard input is entered before execution. This local Docker mode is for your workstation only; production deliberately rejects it.
+To enable **real Java** locally without a Vercel account, start Docker Desktop, run `docker pull eclipse-temurin:21-jdk`, set `RUNNER_MODE=docker` in apps/web/.env and restart the Next development server. Register a practice account. Open Java Tutorial, open or write the Java files, click Run project. Standard input is entered before execution. This local Docker mode is for your workstation only; production deliberately rejects it.
 
 ## What is included
 - The entire course follows only the 15 actual JavaPro packages in order, with 48 runnable lessons.
-- 48 hands-on single-file exercises, professionally formatted Java examples and solutions with Eclipse-inspired syntax highlighting, line numbers, copy buttons, expected output and explanations. Light and dark themes persist locally.
-- Browser editor with Java syntax highlighting, line numbers, bracket matching, indentation, autocomplete and Ctrl/Cmd+Enter, plus input/output terminal, compiler/runtime errors, reset and exercise checks.
-- Register, login and logout, saved progress per user in PostgreSQL; local code drafts stay in the browser.
+- 48 hands-on Java project exercises, professionally formatted Java examples and solutions with Eclipse-inspired syntax highlighting, line numbers, copy buttons, expected output and explanations. Light and dark themes persist locally.
+- Browser project editor with separate English-named Java file tabs, adding/removing files, Java syntax highlighting, line numbers, bracket matching, indentation, autocomplete and Ctrl/Cmd+Enter, plus input/output terminal, compiler/runtime errors, reset and exercise checks.
+- Register, login and logout, saved progress per user in PostgreSQL; local multi-file code drafts stay in the browser; older single-file drafts are restored without losing work.
 - Responsive landing page, course navigation and study workspace. Only Java is available.
 - The curriculum in `apps/web/lib/javapro.ts` is based on reviewed source files in `projeto-java-prod/src/main/java` (source revision `ccc4091036f25e59f5234264ab68b0026e62aad5`). Every lesson maps to real source filenames through internal origin metadata. Modules 6 and 7 correspond to the two M06 source packages. Examples are adapted into standalone, original explanations and exercises; the learner studies directly inside the Academy, without links to the source repository. The 48 JavaPro lesson IDs are unchanged. Other coursework has been removed from the Academy; existing database rows and browser drafts are left intact.
 
@@ -61,7 +61,7 @@ npm run prepare:java
 ```
 The script installs OpenJDK 21 into a temporary isolated VM and prints JAVA_SNAPSHOT_ID. Set this value in Vercel project environment variables, then redeploy; also set it in local .env when running in Sandbox mode. Snapshots expire according to Vercel retention policy; recreate when needed. Confirm Sandbox access and budget first. Do not expose a Vercel personal access token in frontend code or logs. In Vercel Functions, SDK authentication uses OIDC. If preparing outside Vercel without OIDC, provide the three server/local-only credentials from .env.example.
 
-Each Run starts a fresh nonpersistent microVM with deny-all network, no secrets, one vCPU, a 40-second VM lifetime, 12-second compile and 8-second process limits, restricted file output, bounded response size, and shutdown in finally. Code runs outside the Next/Nest host. No arbitrary program is executed on the application/database server. The quota is charged before starting a VM, even for failed executions. In local Docker mode the same Java command is run in a network-disabled temporary container with resource limits.
+Each Run starts a fresh nonpersistent microVM with deny-all network, no secrets, one vCPU, a 40-second VM lifetime, 12-second compile and 8-second process limits, restricted file output, bounded response size, validated source filenames passed as separate command arguments, and shutdown in finally. Code runs outside the Next/Nest host. No arbitrary program is executed on the application/database server. The quota is charged before starting a VM, even for failed executions. In local Docker mode the same Java command is run in a network-disabled temporary container with resource limits.
 
 ## Data model
 - academy_users (UUID, email unique, password hash)
@@ -81,11 +81,11 @@ npm run build
 cd ../api
 npm run build
 ```
-The output check is a learning aid, not a secure certification/grading system. The editor supports one Java source file, not every IDE feature or a full Maven/Spring runtime. Before commercial launch: configure the real runner and test its isolation and timeouts, review cost limits, add email verification/password recovery, distributed abuse protection, database backup/migrations, accessibility and privacy review. Billing, paid subscriptions and admin course management are not implemented yet.
+The output check is a learning aid, not a secure certification/grading system. The editor supports up to 12 Java files (16 KB per file, 32 KB total source) with clickable file tabs. The compiler compiles all files together and runs Main.java. Files use the default package; Maven and external dependencies are not supported. Before commercial launch: configure the real runner and test its isolation and timeouts, review cost limits, add email verification/password recovery, distributed abuse protection, database backup/migrations, accessibility and privacy review. Billing, paid subscriptions and admin course management are not implemented yet.
 
 ## Verification of the first release
 - Frontend TypeScript production build and NestJS TypeScript build passed.
-- Eight course and runner-input tests passed, including ordered coverage of all 15 JavaPro packages and absence of learner-facing repository links. All 48 new examples and all 48 new solutions compiled and ran on Java 21; solutions matched expected console output. No supplementary courses or projects are published.
+- Ten course and runner-input tests passed, including ordered coverage of all 15 JavaPro packages, the OOP six-file project and rejection of unsafe filenames. All 48 examples, 48 starter projects and 48 solutions compiled and ran on Java 21; solutions matched expected console output. Desktop and mobile editor tabs, file creation, copy, project submission and saved drafts were tested. No supplementary courses or projects are published.
 - Isolated PostgreSQL integration: registration, duplicate email, login, session authorization, user-specific progress, quota enforcement and logout passed; browser signup/navigation/editor checks passed at desktop and mobile widths.
 - [Live development beta](https://webster-code-academy.vercel.app/) is deployed on Vercel. Dedicated NestJS and PostgreSQL services are running on Railway; database connectivity was verified with the API health endpoint. The database has no public TCP proxy.
 - An end-to-end cloud verification on December 25, 2026 passed: account registration, authenticated session, actual Java 21 compilation and execution, expected output validation, persisted lesson progress, compilation errors, logout and revoked session. The Java snapshot uses a separate short-lived network-disabled sandbox.
