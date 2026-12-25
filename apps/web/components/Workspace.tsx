@@ -12,7 +12,7 @@ import {MAX_FILES,validJavaFilename,validateProject,type JavaFile} from '@/lib/p
 import {useAcademyTheme} from '@/lib/theme';
 import CodeSample from '@/components/CodeSample';
 import FileTabs from '@/components/FileTabs';
-import CourseTrackGroup from '@/components/CourseTrackGroup';
+import CourseSidebar from '@/components/CourseSidebar';
 import {useLocale} from '@/components/LocaleProvider';
 import {displayMessage,knownError,type DisplayMessage,type MessageKey} from '@/lib/i18n';
 
@@ -35,8 +35,7 @@ function ExpandControl({label,expanded,onClick,showText=false}:{label:string;exp
 
 export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTrack[]}){
     const {t}=useLocale();
-    const modules=tracks.flatMap(track=>track.modules);
-    const lessons=modules.flatMap(m=>m.lessons);
+    const lessons=tracks.flatMap(track=>track.modules.flatMap(m=>m.lessons));
     const {theme}=useAcademyTheme();
     const tabPrefix=useId();
     const [completed,setCompleted]=useState<string[]>([]);
@@ -48,7 +47,6 @@ export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTr
     const [running,setRunning]=useState(false);
     const [runStatus,setRunStatus]=useState<MessageKey|''>('');
     const [showSolution,setShowSolution]=useState(false);
-    const [mobileNav,setMobileNav]=useState(false);
     const [error,setError]=useState<DisplayMessage>('');
     const [newFileOpen,setNewFileOpen]=useState(false);
     const [newFilename,setNewFilename]=useState('');
@@ -63,8 +61,6 @@ export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTr
     const [ideFocus,setIdeFocus]=useState<IdeFocus>('inline');
     const expanded=ideFocus!=='inline';
     const index=lessons.findIndex(l=>l.id===lesson.id);
-    const count=completed.filter(x=>lessons.some(l=>l.id===x)).length;
-    const percent=Math.round(count/lessons.length*100);
     const activeIndex=Math.max(0,files.findIndex(file=>file.name===active));
     const current=files[activeIndex];
     const storageKey='academy-project-draft:v2:'+lesson.id;
@@ -221,22 +217,7 @@ export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTr
     }
 
     return <main className="workspace">
-        <div className="mobile-nav-controls">
-            <button type="button" className="mobile-menu secondary" onClick={()=>setMobileNav(!mobileNav)} aria-expanded={mobileNav} aria-controls="java-course-sidebar">{mobileNav?"✕ "+t('hideCourseContents'):"☰ "+t('courseContents')}</button>
-            <span>{t('moduleCount',{count:modules.length})}</span>
-        </div>
-        <aside id="java-course-sidebar" className={'sidebar '+(mobileNav?'open':'')}>
-            <div className="sidebar-head"><span className="eyebrow">{t('yourLearningPath')}</span><h2>☕ {t('javaTutorial')}</h2>
-                <div className="progress-line"><span>{t('completedProgress',{completed:count,total:lessons.length})}</span><span>{percent}%</span></div>
-                <div className="progress-track"><i style={{width:percent+'%'}}/></div>
-            </div>
-            <div className="side-links">{tracks.map(track=><CourseTrackGroup key={track.id} id={track.id} title={t(track.titleKey)}
-                details={t('moduleLessonCounts',{modules:track.modules.length,lessons:track.modules.reduce((n,m)=>n+m.lessons.length,0)})} variant="sidebar">
-                {track.modules.map(m=><details key={m.name} className="course-module" open={m.name===lesson.module||undefined}><summary>{m.name}</summary>
-                    {m.lessons.map(l=><Link key={l.id} className={l.id===lesson.id?'selected':''} href={'/learn/'+l.id} onClick={()=>setMobileNav(false)}><span className={completed.includes(l.id)?'done':''}>{completed.includes(l.id)?'✓':'○'}</span>{l.title}</Link>)}
-                </details>)}
-            </CourseTrackGroup>)}</div><Link className="all-courses" href="/courses">← {t('allCourseModules')}</Link>
-        </aside>
+        <CourseSidebar tracks={tracks} completed={completed} selectedLesson={lesson.id}/>
         <section className="lesson" aria-labelledby="lesson-title" tabIndex={0}>
             <div className="breadcrumb"><Link href="/courses">Java</Link> / {lesson.module.slice(5)} / {t('lessonNumber',{number:index+1})}</div>
             <div className="lesson-top"><span className="badge">{t(lesson.level==='Beginner'?'beginner':lesson.level==='Intermediate'?'intermediate':'advanced')}</span><span className="muted-text">◷ {t('minutes',{count:lesson.minutes})}</span></div>

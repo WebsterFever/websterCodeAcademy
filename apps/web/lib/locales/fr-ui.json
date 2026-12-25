@@ -178,5 +178,8 @@
   "expandPanel": "Agrandir : {panel}",
   "restorePanel": "Réduire : {panel}",
   "codeEditor": "Éditeur de code",
-  "javaFundamentals": "Fondamentaux de Java"
+  "javaFundamentals": "Fondamentaux de Java",
+  "chooseLessonTitle": "Choisissez une leçon pour commencer",
+  "chooseLessonDescription": "Ouvrez les Fondamentaux de Java, puis choisissez un module et une leçon. Le cours et l’éditeur de code apparaîtront une fois la leçon choisie.",
+  "noLessonSelected": "Aucune leçon sélectionnée"
 }

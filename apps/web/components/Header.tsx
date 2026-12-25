@@ -21,8 +21,8 @@ export default function Header(){
    </Link>
    <nav aria-label="Main navigation">
     <Link href="/courses" prefetch={false}>{t('headerCurriculum')}</Link>
-    <Link href="/learn/hello-java" prefetch={false}>{t('headerLearn')}</Link>
-    <Link href="/learn/hello-java#practice" prefetch={false}>{t('headerPractice')}</Link>
+    <Link href="/learn" prefetch={false}>{t('headerLearn')}</Link>
+    <Link href={pathname.startsWith("/learn/")?pathname+"#practice":"/learn"} prefetch={false}>{t('headerPractice')}</Link>
    </nav>
    <div className="header-actions"><LanguageSelector/><ThemeToggle/>{user?<><span className="user-name">{user.name}</span><button onClick={logout} className="secondary">{t('signOut')}</button></>:<Link className="primary small" href="/login">{t('signIn')}</Link>}</div>
   </header>

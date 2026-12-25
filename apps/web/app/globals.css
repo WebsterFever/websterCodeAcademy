@@ -517,3 +517,14 @@ html[data-theme="dark"] .course-track>.course-track-summary:hover{background:#29
 html[data-theme="dark"] .course-track-icon{background:#254c49;color:#a2f0d6}
 html[data-theme="dark"] .course-track-chevron{color:#79e2c4}
 @media(max-width:650px){.course-track-sidebar .course-track-summary{padding:16px 14px}.course-track-sidebar .course-track-info strong{font-size:16px}.course-track-sidebar .course-track-content{margin-left:12px}.course-track-catalog>.course-track-summary{padding:15px 12px}.course-track-catalog .course-track-info strong{font-size:18px}.course-track-catalog>.course-track-content{padding:0 10px 10px}}
+
+/* A signed-in learner sees the course menu and a neutral empty state until
+   selecting a specific lesson; there is no editor or lesson data on this route. */
+.course-start .course-selection-panel{grid-column:2/-1;display:grid;place-items:center;background:var(--light);min-width:0}
+.course-selection-card{text-align:center;max-width:510px;padding:30px 22px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.course-selection-icon{width:78px;height:78px;border-radius:18px;display:grid;place-items:center;color:var(--accent-dark);background:#e1f0ea;border:1px solid #cde1d8}
+.course-selection-card h1{font-size:clamp(25px,3vw,38px);line-height:1.15;letter-spacing:-.8px;margin:0;text-wrap:balance}
+.course-selection-card p{font-size:15px;line-height:1.7;color:var(--muted);margin:0;text-wrap:balance}
+html[data-theme="dark"] .course-start .course-selection-panel{background:#141f2f}
+html[data-theme="dark"] .course-selection-icon{color:#9fe9d2;background:#23443f;border-color:#3d6b62}
+@media(max-width:650px){.course-start .course-selection-panel{min-height:270px;padding:10px}.course-selection-card{padding:23px 10px;gap:10px}.course-selection-icon{width:60px;height:60px}.course-selection-icon svg{width:32px;height:32px}.course-selection-card h1{font-size:25px}.course-selection-card p{font-size:14px}}
