@@ -184,11 +184,14 @@ export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTr
         setFileError('');
     }
 
-    function removeFile(){
-        if(current.name==='Main.java')return;
-        if(!window.confirm(t('confirmRemove',{name:current.name})))return;
-        persist(filesRef.current.filter(file=>file.name!==current.name),'Main.java');
+    function removeFile(name:string){
+        if(name==='Main.java'||!filesRef.current.some(file=>file.name===name))return;
+        if(!window.confirm(t('confirmRemove',{name})))return;
+        const remaining=filesRef.current.filter(file=>file.name!==name);
+        const selected=current.name===name?'Main.java':current.name;
+        persist(remaining,selected);
         setFileError('');
+        requestAnimationFrame(()=>document.getElementById(tabPrefix+'-tab-'+remaining.findIndex(file=>file.name===selected))?.focus({preventScroll:true}));
     }
 
     async function run(check=false){
@@ -259,11 +262,11 @@ export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTr
                     </div>
                     {newFileOpen&&<form className="new-file-form" onSubmit={addFile}><label htmlFor="new-java-file">{t('newJavaFile')}</label><input id="new-java-file" value={newFilename} onChange={e=>setNewFilename(e.target.value)} placeholder="Person.java" maxLength={69}/><button type="submit" className="secondary small">{t('add')}</button></form>}
                     {fileError&&<p className="file-error" role="alert">{t(fileError)}</p>}
-                    <FileTabs files={files} active={current.name} onSelect={selectFile} prefix={tabPrefix} label={t('editableProjectFiles')}/>
+                    <FileTabs files={files} active={current.name} onSelect={selectFile} prefix={tabPrefix} label={t('editableProjectFiles')} onRemove={removeFile}/>
                 </div>
                 <div className="ide-file-editor">
-                    <div className="project-status"><span>{current.name} · {t(files.length===1?'fileCountOne':'fileCount',{count:files.length})}</span><div className="ide-panel-actions">{current.name!=='Main.java'&&<button type="button" className="text-button remove-file" onClick={removeFile}>{t('removeFile')}</button>}{panelButton('editor','codeEditor')}</div></div>
-                    <div id={tabPrefix+'-panel'} role="tabpanel" aria-labelledby={tabPrefix+'-tab-'+activeIndex} onKeyDown={e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();void run();}}} className="editor-area">
+                    <div className="project-status"><span>{current.name} · {t(files.length===1?'fileCountOne':'fileCount',{count:files.length})}</span><div className="ide-panel-actions">{panelButton('editor','codeEditor')}</div></div>
+                    <div id={tabPrefix+'-panel'} role="region" aria-labelledby={tabPrefix+'-tab-'+activeIndex} onKeyDown={e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();void run();}}} className="editor-area">
                         <Editor key={current.name} value={current.code} theme={theme==="dark"?oneDark:"light"} extensions={extensions} onChange={value=>updateCode(current.name,value)} height={ideFocus==='editor'?'max(300px,65dvh)':ideFocus==='ide'?'clamp(360px,52dvh,760px)':'360px'} basicSetup={{lineNumbers:true,foldGutter:true,highlightActiveLine:true,autocompletion:true,bracketMatching:true,closeBrackets:true}} aria-label={t('sourceCode',{name:current.name})}/>
                     </div>
                 </div>

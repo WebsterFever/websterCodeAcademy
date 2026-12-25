@@ -181,5 +181,7 @@
   "javaFundamentals": "Fondamenti di Java",
   "chooseLessonTitle": "Scegli una lezione per iniziare",
   "chooseLessonDescription": "Apri Fondamenti di Java, poi scegli un modulo e una lezione. La spiegazione e l’editor di codice appariranno solo dopo aver scelto una lezione.",
-  "noLessonSelected": "Nessuna lezione selezionata"
+  "noLessonSelected": "Nessuna lezione selezionata",
+  "deleteFileNamed": "Elimina {name}",
+  "requiredEntryFile": "Main.java è necessario per eseguire il progetto."
 }

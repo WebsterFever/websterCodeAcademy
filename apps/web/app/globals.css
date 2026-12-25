@@ -528,3 +528,19 @@ html[data-theme="dark"] .course-track-chevron{color:#79e2c4}
 html[data-theme="dark"] .course-start .course-selection-panel{background:#141f2f}
 html[data-theme="dark"] .course-selection-icon{color:#9fe9d2;background:#23443f;border-color:#3d6b62}
 @media(max-width:650px){.course-start .course-selection-panel{min-height:270px;padding:10px}.course-selection-card{padding:23px 10px;gap:10px}.course-selection-icon{width:60px;height:60px}.course-selection-icon svg{width:32px;height:32px}.course-selection-card h1{font-size:25px}.course-selection-card p{font-size:14px}}
+
+/* Delete actions belong to the editable explorer, not the narrow editor
+   status bar. Each supplemental file has its own independent trash button. */
+.editable-file-row{display:flex;align-items:stretch;min-width:0;border-bottom:1px solid #d9e3ec}
+.ide-file-explorer .editable-file-row .file-tab{width:auto;min-width:0;flex:1 1 0;border-bottom:0;padding-right:3px}
+.editable-file-row.active{background:#fff}
+.file-delete-button,.file-lock{display:flex;align-items:center;justify-content:center;width:34px;min-width:34px;min-height:35px;flex-shrink:0;padding:4px;border:0;background:transparent;color:#aa2938}
+.file-delete-button:hover{background:#fbe6e8;color:#861424}
+.file-delete-button:focus-visible{outline-offset:-3px}
+.file-lock{color:#647b8e}
+html[data-theme="dark"] .editable-file-row{border-bottom-color:#415570}
+html[data-theme="dark"] .editable-file-row.active{background:#152133}
+html[data-theme="dark"] .file-delete-button{color:#ff9ca5}
+html[data-theme="dark"] .file-delete-button:hover{background:#52313c;color:#ffd4d7}
+html[data-theme="dark"] .file-lock{color:#90a7bc}
+@media(max-width:650px){.file-delete-button,.file-lock{width:44px;min-width:44px;min-height:42px}}
