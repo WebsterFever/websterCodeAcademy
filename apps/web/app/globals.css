@@ -400,3 +400,17 @@ html[data-theme="dark"] .landing-feature-icon{background:#244b49;color:#89e5cb}
 .landing-unlock{padding:10px 16px;font-size:13px}
 .stage-access{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--landing-border);padding:15px 0;margin-top:auto;color:var(--muted);font-size:12px;font-weight:700}
 @media(max-width:420px){.landing-locked-project{padding:24px 17px;min-height:300px}.landing-locked-project h2{font-size:26px}}
+
+/* Persisted language selector for every public and protected page. */
+.language-picker{display:flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:8px;padding:4px 7px;background:var(--light);color:var(--ink);min-width:0}
+.language-globe{display:grid;place-items:center;flex-shrink:0;color:var(--accent-dark)}
+.language-picker select{font-size:12px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:4px 0;max-width:99px;min-width:0;cursor:pointer;appearance:auto}
+.language-picker option{background:#fff;color:#203449}
+html[data-theme="dark"] .language-picker{background:#26374a;border-color:#53667d;color:#e5edf6}
+html[data-theme="dark"] .language-picker option{background:#213144;color:#e5edf6}
+@media(max-width:1150px){.header nav{gap:14px;font-size:13px}.header .user-name{display:none}}
+@media(max-width:830px){.header nav{display:none}}
+@media(max-width:650px){.header{height:auto;min-height:64px;padding:8px 11px;gap:6px;flex-wrap:wrap}.header-actions{gap:5px;flex-shrink:0;margin-left:auto}.language-picker{padding:4px 5px}.language-picker select{max-width:50px;font-size:11px}.language-globe{display:none}.header .primary.small,.header .secondary{font-size:11px;padding:7px 8px}.jtj-brand{font-size:15px;gap:6px}.jtj-brand .brand-sub{font-size:7px;letter-spacing:.7px}.jtj-mark{width:35px;height:35px}.header .theme-toggle{width:34px;height:34px}}
+
+.language-picker{position:relative}.language-short{display:none}.language-picker select{max-width:135px}
+@media(max-width:650px){.language-picker{min-width:50px;height:34px;box-sizing:border-box;justify-content:center}.language-short{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:800}.language-picker select{position:absolute;inset:0;width:100%;max-width:none;height:100%;margin:0;opacity:0;cursor:pointer}.language-picker:focus-within{outline:2px solid var(--accent);outline-offset:2px}}

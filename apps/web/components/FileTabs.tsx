@@ -1,6 +1,7 @@
 'use client';
 
 import {useEffect,useRef} from 'react';
+import {useLocale} from './LocaleProvider';
 import type {JavaFile} from '@/lib/project';
 
 export default function FileTabs({files,active,onSelect,prefix,label}:{
@@ -10,6 +11,7 @@ export default function FileTabs({files,active,onSelect,prefix,label}:{
     prefix:string;
     label:string;
 }){
+    const {t}=useLocale();
     const list=useRef<HTMLDivElement>(null);
     useEffect(()=>{
         const bar=list.current;
@@ -20,7 +22,7 @@ export default function FileTabs({files,active,onSelect,prefix,label}:{
         if(tab.top<bounds.top)bar.scrollTop-=bounds.top-tab.top;
         if(tab.bottom>bounds.bottom)bar.scrollTop+=tab.bottom-bounds.bottom;
     },[active,files.length]);
-    return <div className="project-file-explorer"><div className="project-explorer-heading"><span aria-hidden="true">▾</span> PROJECT FILES <span className="project-explorer-count">{files.length}</span></div><div ref={list} className="project-file-tabs" role="tablist" aria-orientation="vertical" aria-label={label}>
+    return <div className="project-file-explorer"><div className="project-explorer-heading"><span aria-hidden="true">▾</span> {t('projectFiles')} <span className="project-explorer-count">{files.length}</span></div><div ref={list} className="project-file-tabs" role="tablist" aria-orientation="vertical" aria-label={label}>
         {files.map((file,index)=><button key={file.name}
             type="button"
             id={prefix+'-tab-'+index}

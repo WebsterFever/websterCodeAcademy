@@ -3,6 +3,8 @@
 import {useEffect,useId,useMemo,useRef,useState} from 'react';
 import type {JavaFile} from '@/lib/project';
 import FileTabs from './FileTabs';
+import {useLocale} from './LocaleProvider';
+import type {MessageKey} from '@/lib/i18n';
 import {javaLanguage} from '@codemirror/lang-java';
 import {highlightTree,classHighlighter} from '@lezer/highlight';
 
@@ -31,13 +33,15 @@ function colorize(code:string,language:'java'|'text'):Fragment[][] {
     return lines;
 }
 
-export default function CodeSample({files,label='Example project'}:{files:JavaFile[];label?:string}){
+export default function CodeSample({files,label}:{files:JavaFile[];label?:string}){
+    const {t}=useLocale();
+    const projectLabel=label||t('exampleProjectLabel');
     const prefix=useId();
     const [active,setActive]=useState(files[0].name);
     const index=Math.max(0,files.findIndex(file=>file.name===active));
     const {code,name}=files[index];
     const lines=useMemo(()=>colorize(code.trimEnd(),'java'),[code]);
-    const [feedback,setFeedback]=useState('');
+    const [feedback,setFeedback]=useState<MessageKey|''>('');
     const [expanded,setExpanded]=useState(false);
     const dialogRef=useRef<HTMLDialogElement>(null);
     const expandRef=useRef<HTMLButtonElement>(null);
@@ -51,9 +55,9 @@ export default function CodeSample({files,label='Example project'}:{files:JavaFi
     async function copy(){
         try{
             await navigator.clipboard.writeText(code);
-            setFeedback('Copied!');
+            setFeedback('copied');
         }catch{
-            setFeedback('Select and copy the code.');
+            setFeedback('copyFallback');
         }
     }
     function close(){
@@ -69,22 +73,22 @@ export default function CodeSample({files,label='Example project'}:{files:JavaFi
         </code></pre>;
     }
     function copyButton(){
-        return <button className="code-copy" type="button" onClick={copy} aria-label={'Copy '+name}>▣ {feedback||'Copy code'}</button>;
+        return <button className="code-copy" type="button" onClick={copy} aria-label={t('copyFile',{name})}>▣ {feedback?t(feedback):t('copyCode')}</button>;
     }
     return <div className="code-sample">
         <div className="code-toolbar project-toolbar project-actions">
             <span className="active-file-label"><i aria-hidden="true"/>{name}</span>
             <div className="code-action-buttons">
                 {copyButton()}
-                <button ref={expandRef} className="code-copy expand-code" type="button" onClick={()=>setExpanded(true)} aria-label="Expand code viewer" aria-haspopup="dialog" aria-expanded={expanded} aria-controls={prefix+'-dialog'}>
-                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg> Expand
+                <button ref={expandRef} className="code-copy expand-code" type="button" onClick={()=>setExpanded(true)} aria-label={t('expandViewer')} aria-haspopup="dialog" aria-expanded={expanded} aria-controls={prefix+'-dialog'}>
+                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg> {t('expand')}
                 </button>
             </div>
-            {!expanded&&<span className="sr-only" aria-live="polite">{feedback}</span>}
+            {!expanded&&<span className="sr-only" aria-live="polite">{feedback?t(feedback):''}</span>}
         </div>
         <div className="project-preview-layout">
             <div className="project-tab-bar">
-                <FileTabs files={files} active={name} prefix={prefix} label={label+' files'} onSelect={selectFile}/>
+                <FileTabs files={files} active={name} prefix={prefix} label={t('sampleFiles',{label:projectLabel})} onSelect={selectFile}/>
             </div>
             {renderCode(prefix)}
         </div>
@@ -92,16 +96,16 @@ export default function CodeSample({files,label='Example project'}:{files:JavaFi
         <dialog ref={dialogRef} id={prefix+'-dialog'} className="project-code-dialog code-sample" aria-labelledby={prefix+'-dialog-title'} onClose={onClose}>
             {expanded&&<>
                 <div className="code-toolbar project-toolbar project-actions">
-                    <div className="expanded-code-title"><strong id={prefix+'-dialog-title'}>{label}</strong><span>{name}</span></div>
+                    <div className="expanded-code-title"><strong id={prefix+'-dialog-title'}>{projectLabel}</strong><span>{name}</span></div>
                     <div className="code-action-buttons">
                         {copyButton()}
-                        <button className="code-copy close-code" type="button" onClick={close} aria-label="Close expanded code viewer">✕ Close</button>
+                        <button className="code-copy close-code" type="button" onClick={close} aria-label={t('closeViewer')}>✕ {t('close')}</button>
                     </div>
-                    <span className="sr-only" aria-live="polite">{feedback}</span>
+                    <span className="sr-only" aria-live="polite">{feedback?t(feedback):''}</span>
                 </div>
                 <div className="expanded-project-layout">
                     <div className="project-tab-bar">
-                        <FileTabs files={files} active={name} prefix={prefix+'-expanded'} label={label+' files in expanded viewer'} onSelect={selectFile}/>
+                        <FileTabs files={files} active={name} prefix={prefix+'-expanded'} label={t('expandedSampleFiles',{label:projectLabel})} onSelect={selectFile}/>
                     </div>
                     <div className="expanded-code-body">{renderCode(prefix+'-expanded')}</div>
                 </div>

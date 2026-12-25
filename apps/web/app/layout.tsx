@@ -1,5 +1,17 @@
 import type {Metadata} from 'next';
 import './globals.css';
 import Header from '@/components/Header';
-export const metadata:Metadata={title:{default:'Java to Junior | Java from Zero to Junior Developer',template:'%s | Java to Junior'},description:'Begin your Java development path with 15 Core Java modules, hands-on projects, a real Java 21 compiler and an interactive project IDE.'};
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:"try{document.documentElement.dataset.theme=localStorage.getItem('academy-theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}"}} /></head><body><Header/>{children}</body></html>;}
+import LocaleProvider from '@/components/LocaleProvider';
+import {readUI} from '@/lib/i18n-server';
+
+export async function generateMetadata():Promise<Metadata>{
+    const {t,locale}=await readUI();
+    return {title:{default:'Java to Junior | '+t('heroTitle1')+' '+t('heroTitle2'),template:'%s | Java to Junior'},description:t('heroDescription'),openGraph:{locale,title:'Java to Junior',description:t('heroDescription')}};
+}
+export default async function RootLayout({children}:{children:React.ReactNode}){
+    const {locale,messages}=await readUI();
+    return <html lang={locale} data-scroll-behavior="smooth" suppressHydrationWarning>
+        <head><script dangerouslySetInnerHTML={{__html:"try{document.documentElement.dataset.theme=localStorage.getItem('academy-theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}"}} /></head>
+        <body><LocaleProvider locale={locale} messages={messages}><Header/>{children}</LocaleProvider></body>
+    </html>;
+}

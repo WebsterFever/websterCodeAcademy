@@ -5,23 +5,26 @@ import {useEffect,useState} from 'react';
 import {request} from '@/lib/client';
 import ThemeToggle from '@/components/ThemeToggle';
 import BrandMark from '@/components/BrandMark';
+import LanguageSelector from '@/components/LanguageSelector';
+import {useLocale} from '@/components/LocaleProvider';
 
 export default function Header(){
  const [user,setUser]=useState<{name:string}|null>(null);
  const pathname=usePathname();
+ const {t}=useLocale();
  useEffect(()=>{request('auth/me').then(setUser).catch(()=>setUser(null));},[]);
  async function logout(){try{await request('auth/logout','POST',{});}finally{location.href='/';}}
  return <>
   <header className="header">
    <Link href="/" className="brand jtj-brand" aria-label="Java to Junior home">
-    <BrandMark/><span>Java<span className="brand-to"> to </span>Junior<span className="brand-sub">JAVA DEVELOPMENT</span></span>
+    <BrandMark/><span>Java<span className="brand-to"> to </span>Junior<span className="brand-sub">{t('brandSubtitle')}</span></span>
    </Link>
    <nav aria-label="Main navigation">
-    <Link href="/courses" prefetch={false}>Curriculum</Link>
-    <Link href="/learn/hello-java" prefetch={false}>Learn Java</Link>
-    <Link href="/learn/hello-java#practice" prefetch={false}>Practice IDE</Link>
+    <Link href="/courses" prefetch={false}>{t('headerCurriculum')}</Link>
+    <Link href="/learn/hello-java" prefetch={false}>{t('headerLearn')}</Link>
+    <Link href="/learn/hello-java#practice" prefetch={false}>{t('headerPractice')}</Link>
    </nav>
-   <div className="header-actions"><ThemeToggle/>{user?<><span className="user-name">{user.name}</span><button onClick={logout} className="secondary">Sign out</button></>:<Link className="primary small" href="/login">Sign in</Link>}</div>
+   <div className="header-actions"><LanguageSelector/><ThemeToggle/>{user?<><span className="user-name">{user.name}</span><button onClick={logout} className="secondary">{t('signOut')}</button></>:<Link className="primary small" href="/login">{t('signIn')}</Link>}</div>
   </header>
   {pathname!=='/'&&<div className="languages"><span className="language active">☕ JAVA</span></div>}
  </>;

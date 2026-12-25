@@ -1,0 +1,501 @@
+{
+  "modules": [
+    "Clases y código limpio",
+    "Variables, tipos y operadores",
+    "Entrada, memoria y depuración",
+    "Estructuras condicionales y decisiones",
+    "Bucles for y while",
+    "Arreglos y matrices bidimensionales",
+    "Introducción a la POO",
+    "Herencia",
+    "Abstracción",
+    "Interfaces",
+    "Polimorfismo",
+    "Listas y colecciones",
+    "Streams de colecciones",
+    "Excepciones",
+    "Reflexión"
+  ],
+  "lessons": {
+    "hello-java": {
+      "title": "El método main y la salida de consola",
+      "explanation": "Toda aplicación Java independiente comienza con main. System.out.println escribe una línea en la consola. En Eclipse, una clase puede llamarse ClasseMain1; en este IDE del navegador, la clase de entrada debe llamarse Main.",
+      "bullets": [
+        "public class Main identifica la clase de entrada.",
+        "static permite ejecutar main sin crear un objeto.",
+        "println imprime y pasa a la siguiente línea."
+      ],
+      "task": "Imprime exactamente Hello, Webster!"
+    },
+    "jp-clean-code": {
+      "title": "Código limpio y nombres",
+      "explanation": "Los ejercicios originales utilizan una cantidad de existencias y una suma para explicar las convenciones de nombres. Nombra las clases y los métodos según su propósito; las constantes se nombran en mayúsculas.",
+      "bullets": [
+        "Usa PascalCase para nombres de clases y camelCase para variables y métodos.",
+        "Las constantes static final no se pueden reasignar.",
+        "Los espacios alrededor de los operadores facilitan la lectura."
+      ],
+      "task": "Crea stockQuantity = 25 y addedQuantity = 15. Imprime Stock: 40."
+    },
+    "jp-arithmetic": {
+      "title": "Aritmética en un programa Java",
+      "explanation": "El ejemplo aritmético opera con dos números e imprime la suma, multiplicación, resta y división. Los paréntesis son importantes al unir una etiqueta con un cálculo.",
+      "bullets": [
+        "+ suma, * multiplica, - resta y / divide.",
+        "double admite resultados decimales.",
+        "Usa paréntesis para evaluar operaciones aritméticas antes de concatenar cadenas."
+      ],
+      "task": "Usa 60 y 20 como valores double. Imprime la suma y la división con las mismas etiquetas."
+    },
+    "jp-types": {
+      "title": "Tipos primitivos y clases envoltorio",
+      "explanation": "Java tiene ocho tipos primitivos. Una clase envoltorio como Integer representa un int como objeto, de modo que puede guardarse en una List. Java convierte automáticamente entre valores primitivos y sus envoltorios compatibles (boxing y unboxing).",
+      "bullets": [
+        "int, long, byte y short almacenan números enteros; float y double almacenan valores de punto flotante.",
+        "boolean almacena true o false; char almacena una unidad de código UTF-16.",
+        "Un envoltorio puede ser null; hacer unboxing de null produce una excepción."
+      ],
+      "task": "Convierte el int primitivo 42 en un Integer mediante boxing, luego haz unboxing e imprímelo."
+    },
+    "jp-var": {
+      "title": "Inferencia de tipos locales con var",
+      "explanation": "El ejemplo original compara Integer con var age, Float con var y Double con var. var pide al compilador que deduzca el tipo de una variable local a partir de su valor inicial. No convierte Java en un lenguaje de tipado dinámico.",
+      "bullets": [
+        "var age = 38 deduce int, no Integer.",
+        "Usa 38F para float; 38.0 es double.",
+        "var requiere un valor inicial y no puede declarar campos de instancia."
+      ],
+      "task": "Declara var total = 12.5 e imprime total multiplicado por 2."
+    },
+    "jp-casting": {
+      "title": "Conversión implícita y explícita",
+      "explanation": "Convertir un tipo numérico pequeño a uno compatible de mayor capacidad suele ser automático. La conversión a uno más pequeño requiere un cast y puede perder precisión.",
+      "bullets": [
+        "Pasar de int a long es una ampliación.",
+        "Convertir de double a int descarta la parte decimal.",
+        "+= modifica el valor de una variable."
+      ],
+      "task": "Convierte 45.75 a int. Imprime el valor entero, luego suma 5 e imprime nuevamente."
+    },
+    "jp-boolean": {
+      "title": "Operadores lógicos y relacionales",
+      "explanation": "Las comparaciones producen valores booleanos. Usa AND, OR y NOT para combinar reglas. Los paréntesis hacen explícito el orden de las operaciones.",
+      "bullets": [
+        "&& requiere que ambas condiciones se cumplan; || requiere al menos una.",
+        "! niega un booleano.",
+        "Comparaciones como >= y == producen true o false."
+      ],
+      "task": "Con age igual a 17 y registered igual a true, imprime si age >= 18 AND registered."
+    },
+    "jp-string": {
+      "title": "Conversión de String y valores predeterminados",
+      "explanation": "El ejercicio de String llama a valueOf para convertir un número en texto; el ejercicio de valores predeterminados presenta valores iniciales típicos. Los campos y las posiciones de un arreglo reciben valores predeterminados automáticamente, pero las variables locales necesitan inicialización explícita.",
+      "bullets": [
+        "String.valueOf es un método estático.",
+        "Un arreglo int nuevo contiene ceros; los campos boolean tienen false por defecto.",
+        "Los campos de referencia tienen null por defecto."
+      ],
+      "task": "Convierte el número 125 en un String e imprímelo seguido del primer valor de un arreglo int nuevo."
+    },
+    "jp-scanner": {
+      "title": "Leer datos con Scanner",
+      "explanation": "La lección de Scanner lee un nombre, una edad y un salario. La entrada estándar en este IDE funciona como escribir en la consola de Eclipse: introduce cada valor en el cuadro de entrada y ejecuta.",
+      "bullets": [
+        "nextLine lee una línea completa.",
+        "nextInt lee un valor entero.",
+        "Usa Locale.US para que la entrada decimal sea predecible en estos ejercicios."
+      ],
+      "task": "Lee el nombre, la edad y el salario proporcionados. Imprímelos separados por comas."
+    },
+    "jp-reference": {
+      "title": "Valores y referencias a objetos",
+      "explanation": "Copiar un int copia su valor. Asignar una variable de objeto copia su referencia, así que dos variables pueden apuntar al mismo objeto. Java siempre pasa valores, incluidos los valores de referencias.",
+      "bullets": [
+        "Los cambios en una copia de un primitivo no modifican el original.",
+        "Dos referencias a un mismo objeto ven los mismos cambios en sus campos.",
+        "new crea un objeto independiente."
+      ],
+      "task": "Crea un Person con el nombre Ana. Copia su referencia, cambia el nombre a Luis mediante la segunda referencia e imprime el nombre de la primera."
+    },
+    "jp-mutable": {
+      "title": "Mutabilidad e inmutabilidad",
+      "explanation": "String.concat devuelve un String nuevo sin modificar el original. StringBuilder.append modifica el mismo objeto constructor, lo que resulta práctico para componer texto.",
+      "bullets": [
+        "Asigna el resultado de una operación de String para conservarlo.",
+        "StringBuilder es mutable.",
+        "toString devuelve el String construido."
+      ],
+      "task": "Construye e imprime Java, JDBC, Hibernate con StringBuilder."
+    },
+    "jp-debug": {
+      "title": "Depuración y seguimiento de llamadas a métodos",
+      "explanation": "El ejemplo original llama a un getter de Person mientras se avanza paso a paso por la ejecución en Eclipse. Una llamada a un método crea un marco en la pila de ejecución; la JVM administra los objetos. Inspeccionar las variables ayuda a entender qué ocurre realmente. El IDE del navegador ejecuta código y muestra la salida de consola; utiliza Eclipse para los puntos de interrupción.",
+      "bullets": [
+        "En Eclipse, F5 entra en un método, F6 avanza sin entrar, F7 sale del método y F8 reanuda la ejecución.",
+        "Una referencia local puede apuntar a un objeto administrado por la JVM.",
+        "El recolector de basura puede liberar objetos inaccesibles; asignar null a una referencia no garantiza la recolección, y System.gc solo la solicita."
+      ],
+      "task": "Crea un Person con un getter que imprima Inside getter y devuelva Luis. Imprime Before getter antes de llamar al getter."
+    },
+    "jp-conditions": {
+      "title": "If, else y condiciones de negocio",
+      "explanation": "Los ejercicios originales utilizan la edad y los campos obligatorios para decidir si una operación está permitida. Comprueba cada condición antes de entrar en la rama de éxito.",
+      "bullets": [
+        "if se ejecuta solo si la condición es true.",
+        "else cubre el caso restante.",
+        "Las cláusulas de guarda rechazan datos inválidos antes de guardar."
+      ],
+      "task": "Asigna 16 a age y Maya a name. Aplica la misma regla del ejercicio."
+    },
+    "jp-switch": {
+      "title": "Expresiones switch y estado del pedido",
+      "explanation": "El ejemplo original asocia estados de pedidos como nuevo, pagado, enviado, cancelado y reembolsado con mensajes fáciles de leer. Un enum hace explícitos los estados posibles.",
+      "bullets": [
+        "enum representa un conjunto fijo de opciones.",
+        "Las expresiones switch devuelven un valor.",
+        "Los casos con flecha no pasan automáticamente al siguiente caso."
+      ],
+      "task": "Usa el mismo enum y switch, pero asigna SHIPPED a status."
+    },
+    "jp-instanceof": {
+      "title": "Comprobación de tipos y coincidencia de patrones",
+      "explanation": "El ejercicio instanceof compara la comprobación tradicional de tipos y la conversión explícita con la variable de patrón de Java moderno. Una variable de patrón está disponible donde la coincidencia tiene éxito.",
+      "bullets": [
+        "Comprueba el tipo en tiempo de ejecución antes de hacer un cast.",
+        "El patrón moderno también declara la variable tipada.",
+        "El patrón no coincide con null."
+      ],
+      "task": "Asigna a un Object el String spring boot e imprímelo en mayúsculas usando la coincidencia de patrones de instanceof."
+    },
+    "jp-for-loop": {
+      "title": "Bucle for con índice y for-each",
+      "explanation": "El ejemplo original enumera una computadora portátil, un ratón y un teclado usando bucles for con índice y for mejorado. Usa un índice cuando importa la posición; usa for-each para recorrer cada elemento directamente.",
+      "bullets": [
+        "Los índices comienzan en cero.",
+        "La condición i < array.length evita leer más allá del final.",
+        "for-each evita gestionar los índices manualmente."
+      ],
+      "task": "Usa for-each para imprimir Notebook, Mouse y Keyboard en líneas separadas."
+    },
+    "jp-while": {
+      "title": "Validar calificaciones usando while",
+      "explanation": "El ejemplo original repite la entrada de notas hasta leer un número válido entre 0 y 10 y emplea -1 como valor centinela en otro ejercicio. Un centinela señala el fin de los datos de entrada, no una nota válida.",
+      "bullets": [
+        "while comprueba su condición antes de cada iteración.",
+        "Consume la entrada inválida antes de volver a intentarlo.",
+        "hasNextInt evita un error cuando termina la entrada o un valor no es un entero."
+      ],
+      "task": "Lee notas enteras; rechaza todo lo que esté fuera del rango 0–10 e imprime la primera nota válida con Accepted: ."
+    },
+    "jp-do-while": {
+      "title": "Menús de consola con do-while",
+      "explanation": "El menú original contiene las opciones crear, listar, eliminar y salir. do-while ejecuta el bloque al menos una vez, y la opción 0 detiene el menú.",
+      "bullets": [
+        "Lee las opciones mediante Scanner.",
+        "Usa switch para un conjunto fijo de opciones del menú.",
+        "Detente al llegar a cero o cuando termine la entrada."
+      ],
+      "task": "Implementa el menú con las opciones 1 Create, 2 List, 3 Remove, 0 Exit. Ejecuta con las opciones proporcionadas."
+    },
+    "jp-array-basics": {
+      "title": "Declarar, acceder y modificar arreglos",
+      "explanation": "El ejemplo original declara arreglos de números y nombres, asigna una capacidad fija para las notas y modifica una nota existente por índice. Los arreglos almacenan una cantidad fija de valores de un solo tipo.",
+      "bullets": [
+        "new int[5] crea cinco posiciones, inicialmente con cero.",
+        "El índice 0 es la primera posición.",
+        "array.length es la capacidad, no la cantidad de valores introducidos manualmente."
+      ],
+      "task": "Declara int[] grades = {10, 9, 7}. Imprime Before: 9, cambia el índice 1 a 6 y luego imprime After: 6."
+    },
+    "jp-array-aggregate": {
+      "title": "Leer y agregar valores de un arreglo",
+      "explanation": "El ejemplo original lee valores con Scanner y calcula una suma, máximo, promedio, cantidad por encima de un límite y una búsqueda. Estas son operaciones básicas que volverás a utilizar con colecciones.",
+      "bullets": [
+        "Usa un acumulador para sumar todos los valores.",
+        "Inicializa el máximo con el primer elemento.",
+        "Para un promedio con decimales, convierte a double antes de dividir."
+      ],
+      "task": "Usa grades {70, 60, 50, 40}. Imprime el promedio y la cantidad por encima de 50 con las mismas etiquetas."
+    },
+    "jp-matrix-basics": {
+      "title": "Filas, columnas y recorrido de matrices",
+      "explanation": "El ejemplo de matrices asigna tres filas y cuatro columnas, luego visita las celdas con bucles anidados y calcula totales. Cada fila es un arreglo en Java.",
+      "bullets": [
+        "matrix.length cuenta las filas.",
+        "matrix[row].length cuenta las columnas de esa fila.",
+        "Usa bucles anidados para visitar y sumar cada celda."
+      ],
+      "task": "Suma todos los valores de {{1, 2, 3}, {4, 5, 6}} mediante bucles anidados."
+    },
+    "jp-matrix-extrema": {
+      "title": "Arreglos bidimensionales: mínimo y máximo",
+      "explanation": "El ejercicio de matrices examina cada celda para encontrar los valores más pequeño y más grande. Un arreglo bidimensional contiene filas de arreglos, y un bucle anidado recorre cada celda.",
+      "bullets": [
+        "Usa matrix[0][0] como primer mínimo y máximo en una matriz no vacía.",
+        "Recorre las filas y luego las columnas.",
+        "No supongas que todos los valores son positivos."
+      ],
+      "task": "Encuentra el mínimo y el máximo en {{7, 9}, {-3, 12}} e imprime ambos con las mismas etiquetas."
+    },
+    "jp-matrix-average": {
+      "title": "Suma y promedio de celdas positivas",
+      "explanation": "El ejercicio de valores positivos usa una suma y un contador para calcular un promedio. Convierte un operando a double para que la división no trunque el resultado.",
+      "bullets": [
+        "Omite los valores que no sean positivos.",
+        "Cuenta solo los valores incluidos en la suma.",
+        "Comprueba el contador antes de dividir."
+      ],
+      "task": "Calcula e imprime el promedio de los valores positivos en {{4, -1}, {7, 0}}."
+    },
+    "jp-matrix-column": {
+      "title": "Sumar una columna de una matriz",
+      "explanation": "Un índice de fila selecciona una fila, y un segundo índice selecciona una columna. El ejemplo original suma una columna determinada, lo que resulta útil para agregar una categoría en todas las filas.",
+      "bullets": [
+        "Los índices de columna empiezan en cero.",
+        "La tercera columna tiene el índice 2.",
+        "Asegúrate de que la columna seleccionada exista en cada fila."
+      ],
+      "task": "Suma la columna de índice 1 en {{10, 20}, {30, 40}}."
+    },
+    "jp-objects": {
+      "title": "Clases, objetos y métodos",
+      "explanation": "Este proyecto adapta los cinco archivos de tu módulo original de introducción a la POO. Main.java ejecuta PersonExample.java, que crea un Person y llama a sus métodos. BankAccount.java, BankAccountExample.java y DateUtil.java son los demás archivos relacionados. Haz clic en cada pestaña de archivo para ver cómo un proyecto Java real separa las clases.",
+      "bullets": [
+        "Main.java es el punto de entrada; PersonExample.java muestra el modelo.",
+        "Person.java contiene el estado, el constructor, los getters, los setters y el comportamiento.",
+        "Cada clase pública pertenece a su propio archivo. Puedes modificar Main.java para ejecutar la otra demostración."
+      ],
+      "task": "Completa Person.java con name, age, el constructor e introduce(). En PersonExample.java, crea a Luis, de 30 años, y llama a introduce(). Main.java ejecuta tu proyecto."
+    },
+    "jp-account": {
+      "title": "Encapsulación: simulación de una cuenta bancaria",
+      "explanation": "El ejemplo original de cuenta bancaria separa el modelo, una utilidad de fechas y el código que los utiliza. En este proyecto Main.java ejecuta BankAccountExample.java. BankAccount.java contiene el saldo privado y valida los cambios. DateUtil.java da formato a la fecha de apertura. Los valores son centavos enteros en esta simulación de consola.",
+      "bullets": [
+        "BankAccount.java encapsula la información de la cuenta y las transacciones.",
+        "BankAccountExample.java crea y utiliza la cuenta; DateUtil.java da formato a las fechas.",
+        "Los depósitos y retiros operan con centavos enteros; esto es solo una simulación."
+      ],
+      "task": "Completa BankAccount.java con un balance privado, un método deposit que rechace cantidades no positivas y un getter. En BankAccountExample.java, crea una cuenta y deposita 2500, 1500 y -500 centavos. Imprime el saldo."
+    },
+    "jp-inheritance": {
+      "title": "Herencia con persona y empleado",
+      "explanation": "El módulo de herencia demuestra una clase padre y subclases de empleado y gerente. extends reutiliza el comportamiento accesible; super llama al constructor de la clase padre.",
+      "bullets": [
+        "Usa la herencia para una relación real de «es un».",
+        "super inicializa el estado de la clase padre.",
+        "Los campos privados permanecen encapsulados en la clase padre."
+      ],
+      "task": "Crea una clase padre Person y una clase hija Student. Crea un Student llamado Luis e imprime el nombre heredado."
+    },
+    "jp-override": {
+      "title": "Sobrescribir el comportamiento de una notificación",
+      "explanation": "El ejemplo de notificación comparte el comportamiento común en una clase padre, mientras las subclases de correo y SMS ofrecen su propia implementación. Esto es solo una simulación de consola; no envía mensajes reales.",
+      "bullets": [
+        "extends hereda el comportamiento base.",
+        "@Override permite al compilador comprobar la firma del método sobrescrito.",
+        "Una referencia de la clase padre puede contener una instancia de una subclase."
+      ],
+      "task": "Crea Notification y SmsNotification. Sobrescribe send() para imprimir SMS sent. Llámalo mediante una referencia Notification."
+    },
+    "jp-abstract-payment": {
+      "title": "Clases abstractas y métodos obligatorios",
+      "explanation": "El módulo de abstracción modela una clase base de pago que comparte el comportamiento de validación y recibo, pero requiere que las subclases implementen cómo se realiza el pago. El ejemplo es una simulación, no una integración de pagos.",
+      "bullets": [
+        "Una clase abstracta no se puede instanciar directamente.",
+        "Los métodos abstractos definen un comportamiento sin cuerpo.",
+        "Las subclases implementan el comportamiento faltante."
+      ],
+      "task": "Implementa una subclase Card con pay() que imprima Card y llama a receipt() para 2500 centavos."
+    },
+    "jp-payment-workflow": {
+      "title": "Validación compartida y flujo de pago",
+      "explanation": "El flujo bancario del ejemplo original valida el importe antes de ejecutar el pago y generar un recibo. Centralizar este orden evita comportamientos inconsistentes entre implementaciones.",
+      "bullets": [
+        "Valida primero; no proceses importes inválidos.",
+        "Un método plantilla puede implementar un flujo de trabajo compartido.",
+        "Una subclase proporciona el paso específico del pago."
+      ],
+      "task": "Implementa el mismo flujo para una subclase Card. Ejecútalo con 0 centavos para que solo se imprima Invalid amount."
+    },
+    "jp-interface": {
+      "title": "Interfaces como contratos",
+      "explanation": "El módulo de interfaces define un contrato de pago con métodos de validación, ejecución y recibo. Las clases implementan el mismo contrato, incluso cuando sus comportamientos son diferentes.",
+      "bullets": [
+        "Una interfaz especifica los métodos que una clase promete proporcionar.",
+        "implements conecta una clase con una interfaz.",
+        "Quien llama al método puede depender de la interfaz en lugar de una clase concreta."
+      ],
+      "task": "Define Payment y Card; implementa la validación e imprime Card: 3000 para el importe válido."
+    },
+    "jp-interface-service": {
+      "title": "Programar un servicio usando una interfaz",
+      "explanation": "En el ejemplo original, el servicio bancario recibe una interfaz de pago y llama a la validación, el procesamiento y el recibo. El servicio no necesita saber qué clase de pago recibió.",
+      "bullets": [
+        "La interfaz es la dependencia.",
+        "Se pueden pasar distintas implementaciones al mismo método.",
+        "Esto facilita las pruebas unitarias con implementaciones sustitutas."
+      ],
+      "task": "Crea una implementación BankSlip, pásala a Service.execute con 200 e imprime Bank slip: 200."
+    },
+    "jp-polymorphism": {
+      "title": "Polimorfismo con múltiples implementaciones",
+      "explanation": "El polimorfismo permite que una referencia de interfaz o de clase padre apunte a distintas implementaciones concretas. Java elige el método sobrescrito en tiempo de ejecución.",
+      "bullets": [
+        "Una referencia Payment puede contener Pix o Card.",
+        "Una colección puede contener múltiples implementaciones.",
+        "Quien llama al método usa el método compartido en lugar de condicionales if específicos para cada tipo."
+      ],
+      "task": "Implementa las clases Email y SMS que comparten una interfaz Message. Recorre un arreglo de Message e imprime Email y luego SMS."
+    },
+    "jp-record": {
+      "title": "Records para objetos de datos simples",
+      "explanation": "El ejemplo record define un contenedor de datos inmutable para el nombre y la edad de un usuario. Java proporciona un constructor, métodos de acceso a los componentes, equals, hashCode y toString.",
+      "bullets": [
+        "record User(String name, int age) declara dos componentes.",
+        "Llama a name() y age(), no a getName().",
+        "Los records son superficialmente inmutables; los objetos mutables que contienen todavía pueden cambiar."
+      ],
+      "task": "Crea un record Product con String name e int stock. Construye Mouse con 12 unidades en stock e imprime cada componente."
+    },
+    "jp-anonymous": {
+      "title": "Implementación anónima",
+      "explanation": "El ejercicio de clase anónima ilustra cómo implementar una interfaz sin declarar una clase con nombre separado. Úsala para un comportamiento breve y puntual; una clase con nombre es más clara para una lógica extensa.",
+      "bullets": [
+        "new InterfaceName() { ... } crea una implementación anónima.",
+        "Implementa todos los métodos abstractos.",
+        "Puedes asignarla a una variable de interfaz."
+      ],
+      "task": "Crea una Action anónima que imprima Saved e invoca execute()."
+    },
+    "jp-list": {
+      "title": "Lista de objetos de estudiantes",
+      "explanation": "El ejemplo de colecciones almacena objetos Aluno en un ArrayList, agrega elementos, los recorre y busca a un estudiante. List conserva el orden de inserción y acepta duplicados.",
+      "bullets": [
+        "List<T> restringe el tipo de los elementos.",
+        "add agrega un objeto al final; get accede a su índice.",
+        "size devuelve la cantidad actual de elementos."
+      ],
+      "task": "Agrega a Ana, de 18 años, y Jules, de 21 años, a una List<Student>. Imprime sus nombres en orden."
+    },
+    "jp-set-map": {
+      "title": "Elementos únicos y búsqueda de estudiantes",
+      "explanation": "Un Set elimina elementos duplicados iguales. Un Map asocia una clave con un valor, como la búsqueda de estudiantes por matrícula del ejemplo original. Un nuevo put con la misma clave reemplaza su valor.",
+      "bullets": [
+        "HashSet garantiza la unicidad usando equals y hashCode.",
+        "Las claves de Map son únicas.",
+        "No dependas del orden de recorrido de HashMap o HashSet."
+      ],
+      "task": "Guarda Luis usando la clave S02 e imprime el valor encontrado mediante S02."
+    },
+    "jp-sort-list": {
+      "title": "Ordenar objetos por nombre y edad",
+      "explanation": "El ejemplo original ordena objetos de estudiantes usando Comparator, comparando los nombres sin distinguir mayúsculas de minúsculas y luego las edades. Un comparador define el orden sin modificar el objeto de dominio.",
+      "bullets": [
+        "List.sort ordena la propia lista.",
+        "Comparator.comparing extrae la clave de ordenamiento.",
+        "thenComparing añade un criterio de desempate."
+      ],
+      "task": "Ordena a Luis, de 32 años, Ana, de 20 años, y Luis, de 18 años, usando el mismo comparador."
+    },
+    "jp-generic-crud": {
+      "title": "CRUD genérico con un Map",
+      "explanation": "El ejemplo original define una interfaz CRUD genérica y una implementación basada en Map para distintos tipos de dominio y de ID. Es un pequeño equivalente en memoria de las operaciones de un repositorio.",
+      "bullets": [
+        "T representa el tipo de objeto almacenado; ID representa el tipo de clave.",
+        "put guarda o reemplaza; get encuentra; remove elimina.",
+        "La misma implementación puede almacenar distintos tipos de dominio."
+      ],
+      "task": "Implementa Crud con tipos genéricos de valor e ID. Guarda Mouse bajo el id 2, imprímelo, elimínalo y luego imprime el resultado de la búsqueda nuevamente."
+    },
+    "jp-stream-map": {
+      "title": "Transformar objetos usando map y collect",
+      "explanation": "El ejemplo de streams de productos transforma una colección de productos en nombres y los une en una cadena. Un stream describe una secuencia de operaciones en lugar de modificar la lista original.",
+      "bullets": [
+        "stream crea una secuencia de operaciones.",
+        "map transforma cada elemento.",
+        "Collectors.joining genera un String con separadores."
+      ],
+      "task": "Crea los productos Keyboard y Monitor, ambos de Tech. Usa map y joining para imprimir sus nombres."
+    },
+    "jp-stream-sum": {
+      "title": "Agregación numérica con streams",
+      "explanation": "El ejemplo original agrega valores numéricos de productos. mapToDouble conserva los valores fraccionarios, mientras que convertir a int los trunca; para dinero real usa BigDecimal o centavos enteros.",
+      "bullets": [
+        "filter selecciona los elementos que cumplen una condición.",
+        "mapToDouble crea un stream numérico.",
+        "sum y average son operaciones terminales."
+      ],
+      "task": "Suma 10.5, 15.25 y 4.25 con un stream numérico."
+    },
+    "jp-grouping": {
+      "title": "Agrupar productos por categoría",
+      "explanation": "El ejemplo de agrupamiento construye un Map de una categoría a los productos de esa categoría. groupingBy es útil para informes porque organiza registros mediante una propiedad compartida.",
+      "bullets": [
+        "Collectors.groupingBy acepta una función de clasificación.",
+        "El resultado asocia cada clave con una List de elementos coincidentes.",
+        "Imprime el tamaño de un grupo específico en lugar de depender del orden del Map."
+      ],
+      "task": "Agrupa Pen y Paper en Office y Chair en Furniture. Imprime la cantidad de productos de Office."
+    },
+    "jp-flatmap": {
+      "title": "Aplanar colecciones anidadas",
+      "explanation": "El ejemplo original aplana una lista de listas de números en una única secuencia. flatMap reemplaza cada elemento exterior con su stream interno y une esos streams.",
+      "bullets": [
+        "map produciría un stream de listas.",
+        "flatMap(List::stream) produce elementos individuales.",
+        "toList recoge la secuencia aplanada."
+      ],
+      "task": "Aplana [[10, 20], [30, 40]] e imprime la lista."
+    },
+    "jp-catch": {
+      "title": "Capturar errores de conversión y división",
+      "explanation": "El ejemplo original controla cadenas numéricas inválidas y la división por cero usando bloques catch específicos. Una rama catch controla solo los tipos de excepción coincidentes, y la ejecución puede continuar después.",
+      "bullets": [
+        "Integer.parseInt puede lanzar NumberFormatException.",
+        "La división entera por cero lanza ArithmeticException.",
+        "Captura la excepción específica y proporciona un mensaje de error útil."
+      ],
+      "task": "Usa try/catch para convertir la cadena \"0\" y dividir 100 por ella. Imprime Division by zero."
+    },
+    "jp-custom-exception": {
+      "title": "Excepción personalizada de saldo insuficiente",
+      "explanation": "El ejercicio de la cuenta lanza una excepción comprobada cuando un retiro supera el saldo. Una excepción con nombre comunica la regla de negocio e impide que el saldo cambie si ocurre un error.",
+      "bullets": [
+        "Una excepción comprobada extiende Exception.",
+        "Un método declara excepciones comprobadas con throws.",
+        "Valida el importe antes de modificar el saldo."
+      ],
+      "task": "Empieza con un saldo de 500 e intenta retirar 600. Imprime Withdrawal rejected y luego el saldo sin cambios."
+    },
+    "jp-resources": {
+      "title": "Liberación de recursos y try-with-resources",
+      "explanation": "El ejemplo original cierra los recursos Scanner y BufferedReader. try-with-resources cierra automáticamente un recurso AutoCloseable, incluso si ocurre una excepción.",
+      "bullets": [
+        "Usa try (Resource r = ...) para los recursos administrados automáticamente.",
+        "finally se usa cuando debe intentarse la liberación de recursos después de try/catch.",
+        "No intentes cerrar un recurso null."
+      ],
+      "task": "Usa try-with-resources para leer el texto Spring Boot desde un Scanner; imprime Finished en finally."
+    },
+    "jp-reflection": {
+      "title": "Inspeccionar metadatos de clases con reflexión",
+      "explanation": "La reflexión permite que Java inspeccione clases en tiempo de ejecución. El módulo original final usa una clase conocida, crea una instancia con su constructor e inspecciona los campos declarados. Los frameworks utilizan conceptos de metadatos similares.",
+      "bullets": [
+        "Class<?> describe un tipo en tiempo de ejecución.",
+        "getDeclaredFields devuelve los campos declarados en la clase.",
+        "Ordena los nombres obtenidos mediante reflexión si importa el orden de salida."
+      ],
+      "task": "Crea una clase Product con campos privados name y stock. Usa reflexión para imprimir los nombres de los campos en orden alfabético."
+    },
+    "jp-annotation": {
+      "title": "Anotaciones en tiempo de ejecución y métodos seleccionados",
+      "explanation": "El ejemplo original define una anotación de método en tiempo de ejecución e invoca solo los métodos marcados en una clase conocida. Esto muestra cómo los metadatos pueden orientar el comportamiento de un framework sin ejecutar todos los métodos.",
+      "bullets": [
+        "@Retention(RUNTIME) permite que la reflexión vea una anotación.",
+        "@Target(METHOD) restringe dónde puede aparecer.",
+        "Invoca únicamente métodos conocidos y permitidos explícitamente; nunca invoques métodos arbitrarios elegidos por el usuario."
+      ],
+      "task": "Define la anotación Execute y una clase Job con un método anotado que imprima Running job. Invoca únicamente los métodos anotados."
+    }
+  }
+}
