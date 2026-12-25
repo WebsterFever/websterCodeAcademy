@@ -17,6 +17,11 @@
 .code-copy{border:1px solid #b6c4ce;border-radius:5px;color:#24445b;background:white;font-size:11px;font-weight:600;padding:5px 8px}
 .code-copy:hover{background:#e9f6f3;border-color:#168c76}
 .code-sample .code-pre{padding:11px 0 13px;margin:0;overflow-x:auto;white-space:pre;overflow-wrap:normal;word-break:normal;color:#20242b;font:13px/1.65 Consolas,"Cascadia Code","Courier New",monospace;tab-size:4;user-select:text;background:#fcfdff}
+/* Keep long Java statements at the same size as short ones in mobile Safari.
+   Only disable automatic text inflation inside code viewers; page zoom remains available. */
+.code-sample .code-pre{-webkit-text-size-adjust:none;text-size-adjust:none;max-width:100%}
+.code-sample .code-pre code{font:inherit}
+.code-sample .code-pre span{font-size:inherit}
 .code-pre:focus-visible{outline:2px solid #168c76;outline-offset:-2px}
 .code-content{white-space:pre}
 .code-line{display:flex;width:max-content;min-width:100%;line-height:1.65}
