@@ -5,7 +5,7 @@ const extensions=[java()];
 export default function Workspace({lesson}:{lesson:Lesson}){
  const [completed,setCompleted]=useState<string[]>([]),[signedIn,setSignedIn]=useState(false),[code,setCode]=useState(lesson.starter),[input,setInput]=useState(lesson.input||''),[output,setOutput]=useState('Run your code to see the output here.'),[running,setRunning]=useState(false),[runStatus,setRunStatus]=useState(''),[showSolution,setShowSolution]=useState(false),[mobileNav,setMobileNav]=useState(false),[error,setError]=useState('');const inFlight=useRef(false);
  const index=lessons.findIndex(l=>l.id===lesson.id);
- const plainExample=['maven-gradle','lekolpay-domain-map','lekolpay-maven','lekolpay-flyway','frameworks'].includes(lesson.id);
+ const plainExample=['maven-gradle','frameworks'].includes(lesson.id);
  useEffect(()=>{try{const value=localStorage.getItem('academy-draft:'+lesson.id);if(value!==null)setCode(value);}catch{}request('progress').then(d=>{setCompleted(d.completed);setSignedIn(true);}).catch(()=>{});},[lesson.id]);
  function updateCode(v:string){setCode(v);try{localStorage.setItem('academy-draft:'+lesson.id,v);}catch{}}
  async function mark(){setError('');try{const data=await request('progress','POST',{lessonId:lesson.id});setCompleted(data.completed);}catch(e){setError((e as Error).message);}}
