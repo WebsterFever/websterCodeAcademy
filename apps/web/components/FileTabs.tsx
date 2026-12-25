@@ -17,10 +17,10 @@ export default function FileTabs({files,active,onSelect,prefix,label}:{
         if(!bar||!selected)return;
         const bounds=bar.getBoundingClientRect();
         const tab=selected.getBoundingClientRect();
-        if(tab.left<bounds.left)bar.scrollLeft-=bounds.left-tab.left;
-        if(tab.right>bounds.right)bar.scrollLeft+=tab.right-bounds.right;
+        if(tab.top<bounds.top)bar.scrollTop-=bounds.top-tab.top;
+        if(tab.bottom>bounds.bottom)bar.scrollTop+=tab.bottom-bounds.bottom;
     },[active,files.length]);
-    return <div ref={list} className="project-file-tabs" role="tablist" aria-label={label}>
+    return <div className="project-file-explorer"><div className="project-explorer-heading"><span aria-hidden="true">▾</span> PROJECT FILES <span className="project-explorer-count">{files.length}</span></div><div ref={list} className="project-file-tabs" role="tablist" aria-orientation="vertical" aria-label={label}>
         {files.map((file,index)=><button key={file.name}
             type="button"
             id={prefix+'-tab-'+index}
@@ -32,8 +32,8 @@ export default function FileTabs({files,active,onSelect,prefix,label}:{
             onClick={()=>onSelect(file.name)}
             onKeyDown={event=>{
                 let next=index;
-                if(event.key==='ArrowRight')next=(index+1)%files.length;
-                else if(event.key==='ArrowLeft')next=(index-1+files.length)%files.length;
+                if(event.key==='ArrowDown'||event.key==='ArrowRight')next=(index+1)%files.length;
+                else if(event.key==='ArrowUp'||event.key==='ArrowLeft')next=(index-1+files.length)%files.length;
                 else if(event.key==='Home')next=0;
                 else if(event.key==='End')next=files.length-1;
                 else return;
@@ -42,7 +42,7 @@ export default function FileTabs({files,active,onSelect,prefix,label}:{
                 document.getElementById(prefix+'-tab-'+next)?.focus();
             }}
             title={file.name}>
-            <span aria-hidden="true" className="java-file-icon">J</span>{file.name}
+            <span aria-hidden="true" className="java-file-icon">J</span><span className="file-tab-name">{file.name}</span>
         </button>)}
-    </div>;
+    </div></div>;
 }

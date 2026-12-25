@@ -82,10 +82,12 @@ export default function CodeSample({files,label='Example project'}:{files:JavaFi
             </div>
             {!expanded&&<span className="sr-only" aria-live="polite">{feedback}</span>}
         </div>
-        <div className="project-tab-bar">
-            <FileTabs files={files} active={name} prefix={prefix} label={label+' files'} onSelect={selectFile}/>
+        <div className="project-preview-layout">
+            <div className="project-tab-bar">
+                <FileTabs files={files} active={name} prefix={prefix} label={label+' files'} onSelect={selectFile}/>
+            </div>
+            {renderCode(prefix)}
         </div>
-        {renderCode(prefix)}
 
         <dialog ref={dialogRef} id={prefix+'-dialog'} className="project-code-dialog code-sample" aria-labelledby={prefix+'-dialog-title'} onClose={onClose}>
             {expanded&&<>
@@ -97,10 +99,12 @@ export default function CodeSample({files,label='Example project'}:{files:JavaFi
                     </div>
                     <span className="sr-only" aria-live="polite">{feedback}</span>
                 </div>
-                <div className="project-tab-bar">
-                    <FileTabs files={files} active={name} prefix={prefix+'-expanded'} label={label+' files in expanded viewer'} onSelect={selectFile}/>
+                <div className="expanded-project-layout">
+                    <div className="project-tab-bar">
+                        <FileTabs files={files} active={name} prefix={prefix+'-expanded'} label={label+' files in expanded viewer'} onSelect={selectFile}/>
+                    </div>
+                    <div className="expanded-code-body">{renderCode(prefix+'-expanded')}</div>
                 </div>
-                <div className="expanded-code-body">{renderCode(prefix+'-expanded')}</div>
             </>}
         </dialog>
     </div>;

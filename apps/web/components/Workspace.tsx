@@ -157,9 +157,9 @@ export default function Workspace({lesson}:{lesson:Lesson}){
             <h2>Key concepts</h2><ul className="concepts">{lesson.bullets.map(b=><li key={b}>{b}</li>)}</ul>
             <div className="example">
                 <div className="example-head"><span>EXAMPLE PROJECT · {lesson.example.length} {lesson.example.length===1?'FILE':'FILES'}</span>
-                    <button onClick={()=>{loadProject(lesson.example,'Example project loaded. Select a file tab, then run the project.');document.getElementById('practice')?.scrollIntoView({behavior:'smooth'});}} className="text-button">Try example →</button>
+                    <button onClick={()=>{loadProject(lesson.example,'Example project loaded. Select a class from Project files, then run the project.');document.getElementById('practice')?.scrollIntoView({behavior:'smooth'});}} className="text-button">Try example →</button>
                 </div>
-                <p className="project-hint">Select a file tab to study its code. Scroll the tabs horizontally to see every file. Main.java is the entry point.</p>
+                <p className="project-hint">Select a class from Project files to read its code. Main.java is the entry point.</p>
                 <CodeSample files={lesson.example}/>
             </div>
             <div className="exercise-card"><span className="eyebrow">YOUR CHALLENGE</span><h2>Put it into practice</h2>
@@ -176,15 +176,21 @@ export default function Workspace({lesson}:{lesson:Lesson}){
             <div className="ide-header"><div><span className="live">● JAVA 21</span><h2>Code playground</h2></div>
                 <button className="secondary small" onClick={()=>loadProject(lesson.starter,'Project reset.')}>↺ Reset</button>
             </div>
-            <div className="ide-project-toolbar">
-                <FileTabs files={files} active={current.name} onSelect={selectFile} prefix={tabPrefix} label="Editable Java project files"/>
-                <button type="button" className="new-file-button" aria-expanded={newFileOpen} onClick={()=>{setNewFileOpen(!newFileOpen);setFileError('');}} title="Add Java file">+ File</button>
-            </div>
-            {newFileOpen&&<form className="new-file-form" onSubmit={addFile}><label htmlFor="new-java-file">New Java file</label><input id="new-java-file" value={newFilename} onChange={e=>setNewFilename(e.target.value)} placeholder="Person.java" maxLength={69}/><button type="submit" className="secondary small">Add</button></form>}
-            {fileError&&<p className="file-error" role="alert">{fileError}</p>}
-            <div className="project-status"><span>{files.length} {files.length===1?'file':'files'} · Runs Main.java</span>{current.name!=='Main.java'&&<button type="button" className="text-button remove-file" onClick={removeFile}>Remove {current.name}</button>}</div>
-            <div id={tabPrefix+'-panel'} role="tabpanel" aria-labelledby={tabPrefix+'-tab-'+activeIndex} onKeyDown={e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();void run();}}} className="editor-area">
-                <Editor key={current.name} value={current.code} theme={theme==="dark"?oneDark:"light"} extensions={extensions} onChange={value=>updateCode(current.name,value)} height="360px" basicSetup={{lineNumbers:true,foldGutter:true,highlightActiveLine:true,autocompletion:true,bracketMatching:true,closeBrackets:true}} aria-label={current.name+' source code'}/>
+            <div className="ide-project-workspace">
+                <div className="ide-file-explorer">
+                    <div className="ide-project-toolbar">
+                        <button type="button" className="new-file-button" aria-expanded={newFileOpen} onClick={()=>{setNewFileOpen(!newFileOpen);setFileError('');}} title="Add Java file">+ File</button>
+                    </div>
+                    {newFileOpen&&<form className="new-file-form" onSubmit={addFile}><label htmlFor="new-java-file">New Java file</label><input id="new-java-file" value={newFilename} onChange={e=>setNewFilename(e.target.value)} placeholder="Person.java" maxLength={69}/><button type="submit" className="secondary small">Add</button></form>}
+                    {fileError&&<p className="file-error" role="alert">{fileError}</p>}
+                    <FileTabs files={files} active={current.name} onSelect={selectFile} prefix={tabPrefix} label="Editable Java project files"/>
+                </div>
+                <div className="ide-file-editor">
+                    <div className="project-status"><span>{current.name} · {files.length} {files.length===1?'file':'files'}</span>{current.name!=='Main.java'&&<button type="button" className="text-button remove-file" onClick={removeFile}>Remove file</button>}</div>
+                    <div id={tabPrefix+'-panel'} role="tabpanel" aria-labelledby={tabPrefix+'-tab-'+activeIndex} onKeyDown={e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();void run();}}} className="editor-area">
+                        <Editor key={current.name} value={current.code} theme={theme==="dark"?oneDark:"light"} extensions={extensions} onChange={value=>updateCode(current.name,value)} height="360px" basicSetup={{lineNumbers:true,foldGutter:true,highlightActiveLine:true,autocompletion:true,bracketMatching:true,closeBrackets:true}} aria-label={current.name+' source code'}/>
+                    </div>
+                </div>
             </div>
             <div className="run-controls"><button className="run" disabled={running} onClick={()=>run()}>{running?'◌ Running…':'▶ Run project'}</button><button className="check" disabled={running} onClick={()=>run(true)}>✓ Check exercise</button><span>Ctrl / ⌘ + Enter</span></div>
             {!signedIn&&<div className="signin-notice"><Link href="/login">Sign in</Link> to run your Java project and save progress. You can read lessons for free.</div>}
