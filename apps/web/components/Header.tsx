@@ -17,9 +17,9 @@ export default function Header(){
     <BrandMark/><span>Java<span className="brand-to"> to </span>Junior<span className="brand-sub">JAVA DEVELOPMENT</span></span>
    </Link>
    <nav aria-label="Main navigation">
-    <Link href="/courses">Curriculum</Link>
-    <Link href="/learn/hello-java">Learn Java</Link>
-    <Link href="/learn/hello-java#practice">Practice IDE</Link>
+    <Link href="/courses" prefetch={false}>Curriculum</Link>
+    <Link href="/learn/hello-java" prefetch={false}>Learn Java</Link>
+    <Link href="/learn/hello-java#practice" prefetch={false}>Practice IDE</Link>
    </nav>
    <div className="header-actions"><ThemeToggle/>{user?<><span className="user-name">{user.name}</span><button onClick={logout} className="secondary">Sign out</button></>:<Link className="primary small" href="/login">Sign in</Link>}</div>
   </header>

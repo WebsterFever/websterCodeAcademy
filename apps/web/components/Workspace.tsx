@@ -5,8 +5,9 @@ import Link from 'next/link';
 import {useEffect,useId,useRef,useState} from 'react';
 import {java} from '@codemirror/lang-java';
 import {oneDark} from '@codemirror/theme-one-dark';
-import {lessons,modules,type Lesson} from '@/lib/course';
-import {request} from '@/lib/client';
+import type {Lesson,CourseNavigation} from '@/lib/course-types';
+import {loginPath} from '@/lib/auth-path';
+import {request,RequestError} from '@/lib/client';
 import {MAX_FILES,validJavaFilename,validateProject,type JavaFile} from '@/lib/project';
 import {useAcademyTheme} from '@/lib/theme';
 import CodeSample from '@/components/CodeSample';
@@ -16,11 +17,12 @@ const Editor=dynamic(()=>import('@uiw/react-codemirror'),{ssr:false,loading:()=>
 const extensions=[java()];
 const clone=(files:JavaFile[])=>files.map(file=>({...file}));
 
-export default function Workspace({lesson}:{lesson:Lesson}){
+export default function Workspace({lesson,navigation}:{lesson:Lesson;navigation:CourseNavigation}){
+    const modules=navigation;
+    const lessons=modules.flatMap(m=>m.lessons);
     const {theme}=useAcademyTheme();
     const tabPrefix=useId();
     const [completed,setCompleted]=useState<string[]>([]);
-    const [signedIn,setSignedIn]=useState(false);
     const [files,setFiles]=useState<JavaFile[]>(()=>clone(lesson.starter));
     const filesRef=useRef(files);
     const [active,setActive]=useState('Main.java');
@@ -63,7 +65,16 @@ export default function Workspace({lesson}:{lesson:Lesson}){
                 }
             }
         }catch{}
-        request('progress').then(d=>{setCompleted(d.completed);setSignedIn(true);}).catch(()=>{});
+        let cancelled=false;
+        const checkSession=()=>request('progress').then(d=>{if(!cancelled)setCompleted(d.completed);}).catch(e=>{
+            if(!cancelled&&e instanceof RequestError&&e.status===401)location.replace(loginPath('/learn/'+lesson.id));
+        });
+        void checkSession();
+        const onVisible=()=>{if(document.visibilityState==='visible')void checkSession();};
+        const onPageShow=(event:PageTransitionEvent)=>{if(event.persisted)void checkSession();};
+        document.addEventListener('visibilitychange',onVisible);
+        window.addEventListener('pageshow',onPageShow);
+        return()=>{cancelled=true;document.removeEventListener('visibilitychange',onVisible);window.removeEventListener('pageshow',onPageShow);};
     },[lesson.id,storageKey]);
 
     function persist(next:JavaFile[],selected:string){
@@ -124,6 +135,7 @@ export default function Workspace({lesson}:{lesson:Lesson}){
             const payload={files:project,input:check?(lesson.input||''):input,lessonId:lesson.id};
             const r=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json','x-academy':'1'},body:JSON.stringify(payload)});
             const d=await r.json().catch(()=>null);
+            if(r.status===401){location.replace(loginPath('/learn/'+lesson.id));return;}
             if(!r.ok||!d)throw Error(d?.message||'Compiler service unavailable. Try again shortly.');
             setOutput([d.stdout,d.stderr].filter(Boolean).join('\n')||'(No output)');
             setRunStatus(d.status==='success'?(d.passed?'✓ Exercise passed!':'Process finished · exit code 0'):d.status==='compile_error'?'Compilation error':d.status==='timeout'?'Time limit exceeded':'Runtime error');
@@ -193,7 +205,6 @@ export default function Workspace({lesson}:{lesson:Lesson}){
                 </div>
             </div>
             <div className="run-controls"><button className="run" disabled={running} onClick={()=>run()}>{running?'◌ Running…':'▶ Run project'}</button><button className="check" disabled={running} onClick={()=>run(true)}>✓ Check exercise</button><span>Ctrl / ⌘ + Enter</span></div>
-            {!signedIn&&<div className="signin-notice"><Link href="/login">Sign in</Link> to run your Java project and save progress. You can read lessons for free.</div>}
             <label className="stdin-label">STANDARD INPUT <span>(optional)</span><textarea value={input} onChange={e=>setInput(e.target.value)} rows={2} maxLength={4000} placeholder="Enter any input your program reads…"/></label>
             {error&&<p role="alert" className="error">{error}</p>}
             <div className="console-title"><span>TERMINAL / OUTPUT</span><button onClick={()=>{setOutput('');setRunStatus('');}} className="text-button">Clear</button></div>

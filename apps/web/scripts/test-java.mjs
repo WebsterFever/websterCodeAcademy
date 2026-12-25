@@ -4,7 +4,7 @@ import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {lessons,matches} from '../lib/course.ts';
+import {lessons,matches} from '../lib/course-data.ts';
 const java=process.env.JAVA_HOME?join(process.env.JAVA_HOME,'bin','java'):'java';
 let failed=0;
 for(const lesson of lessons.filter(l=>l.kind==='practice')){

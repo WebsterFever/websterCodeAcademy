@@ -15,20 +15,18 @@ function Icon({type}:{type:'book'|'project'|'terminal'}){
 }
 
 function ProjectPreview(){
- return <div className="landing-project" aria-label="Preview of Java project workspace">
-  <div className="landing-project-top"><div className="landing-window-dots"><i/><i/><i/></div><strong>OOP project</strong><span className="landing-runtime"><i/> JAVA 21</span></div>
-  <div className="landing-project-workspace">
-   <div className="landing-preview-explorer">
-    <span>PROJECT FILES</span>
-    {['Main.java','Person.java','PersonExample.java','BankAccount.java','BankAccountExample.java','DateUtil.java'].map((file,i)=><div key={file} className={i===0?'preview-active':''}><b>J</b><span>{file}</span></div>)}
+ return <div className="landing-project" aria-label="Members-only Java project workspace preview">
+  <div className="landing-project-top"><div className="landing-window-dots"><i/><i/><i/></div><strong>Interactive workspace</strong><span className="landing-runtime"><i/> JAVA 21</span></div>
+  <div className="landing-locked-project">
+   <div className="landing-lock-illustration" aria-hidden="true">
+    <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4m-4 4v2"/></svg>
    </div>
-   <div className="landing-preview-code">
-    <div className="landing-file-label"><span/>Main.java</div>
-    <pre aria-label="Java Main class example"><code><span className="preview-keyword">public class</span> <span className="preview-type">Main</span> {'{'}{'\n'}{'\n'}{'  '}<span className="preview-keyword">public static void</span> main({'\n'}{'      '}String[] args) {'{'}{'\n'}{'    '}<span className="preview-type">PersonExample</span>.run();{'\n'}{'  }'}{'\n'}{'}'}</code></pre>
-   </div>
+   <span className="landing-locked-label">MEMBERS-ONLY COURSE</span>
+   <h2>Your Java workspace<br/>is waiting for you.</h2>
+   <p>Sign in to unlock the lessons, project files, real Java compiler and your learning progress.</p>
+   <Link href="/learn/hello-java" prefetch={false} className="landing-primary landing-unlock">Open the course <span aria-hidden="true">→</span></Link>
   </div>
-  <div className="landing-project-console"><div><span>TERMINAL / OUTPUT</span><span className="landing-success">✓ SUCCESS</span></div><code>Maya, 25<br/>I am eating.</code></div>
-  <div className="landing-project-bottom"><span>Module 07 · Introduction to OOP</span><Link href="/learn/jp-objects">Open example ↗</Link></div>
+  <div className="landing-project-bottom"><span>15 modules · 48 lessons</span><span>Sign-in required</span></div>
  </div>;
 }
 
@@ -39,17 +37,17 @@ export default function Home(){
    <div className="landing-hero-inner">
     <div className="landing-hero-copy">
      <span className="landing-kicker"><i/> YOUR JAVA DEVELOPMENT JOURNEY</span>
-     <h1>Java from Zero<br/><span>to Junior Developer</span></h1>
+     <h1>Full-Stack Java.<br/><span>From zero to junior.</span></h1>
      <p>Learn Java with real code, guided projects, and an interactive IDE in your browser. Build a strong foundation, one lesson at a time.</p>
      <div className="landing-hero-actions">
-      <Link href="/learn/hello-java" className="landing-primary">Start learning Java <span aria-hidden="true">→</span></Link>
-      <Link href="/courses" className="landing-secondary">View curriculum</Link>
+      <Link href="/learn/hello-java" prefetch={false} className="landing-primary">Start learning Java <span aria-hidden="true">→</span></Link>
+      <Link href="/courses" prefetch={false} className="landing-secondary">View curriculum</Link>
      </div>
-     <div className="landing-hero-note"><span>✓ Beginner-friendly</span><span>✓ Real Java compiler</span><span>✓ Learn at your pace</span></div>
+     <div className="landing-hero-note"><span>✓ Beginner-friendly</span><span>✓ Real Java compiler</span><span>✓ Account required</span></div>
     </div>
     <div className="landing-preview"><div className="landing-preview-tag"><span/> LEARN BY BUILDING</div><ProjectPreview/></div>
    </div>
-   <div className="landing-hero-bottom"><span>START HERE</span><span>CORE JAVA · START YOUR JAVA DEVELOPMENT PATH</span></div>
+   <div className="landing-hero-bottom"><span>START HERE</span><span>CORE JAVA · THE FIRST STAGE OF YOUR FULL-STACK PATH</span></div>
   </section>
 
   <section className="landing-stats" aria-label="Course statistics">
@@ -61,16 +59,16 @@ export default function Home(){
 
   <section className="landing-section landing-curriculum" id="curriculum">
    <div className="landing-section-heading">
-    <div><span className="landing-label">YOUR LEARNING PATH</span><h2>Start with Core Java.</h2><p>Follow the curriculum in order, from your first Java class to advanced language concepts.</p></div>
+    <div><span className="landing-label">YOUR LEARNING PATH</span><h2>Start with Core Java.</h2><p>Get an overview of the learning path. Sign in to access the complete curriculum and project lessons.</p></div>
     <span className="landing-available"><i/> AVAILABLE NOW</span>
    </div>
    <div className="landing-stage-grid">{stages.map(stage=><article className="landing-stage" key={stage.number}>
      <div className="stage-top"><span className="stage-number">{stage.number}</span><span className="stage-range">{stage.range}</span></div>
      <h3>{stage.title}</h3><p>{stage.summary}</p>
-     <ul className="stage-module-list">{stage.modules.map(module=><li key={module.name}><Link href={'/learn/'+module.lessons[0].id}><span className="stage-module-number">{module.name.slice(0,2)}</span><span>{module.name.slice(5)}</span><span className="stage-arrow">→</span></Link></li>)}</ul>
-     <Link className="stage-link" href={'/learn/'+stage.modules[0].lessons[0].id}>Start this stage <span aria-hidden="true">→</span></Link>
+     <div className="stage-access"><span>{stage.modules.length} modules</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+     <Link className="stage-link" href={'/learn/'+stage.modules[0].lessons[0].id} prefetch={false}>Open this stage <span aria-hidden="true">→</span></Link>
    </article>)}</div>
-   <div className="landing-curriculum-end"><p><strong>Core Java is available today.</strong> The Java development learning path will grow as new modules are ready.</p><Link href="/courses" className="secondary">Explore all {lessons.length} lessons →</Link></div>
+   <div className="landing-curriculum-end"><p><strong>Core Java is available today.</strong> The full-stack learning path will grow as new modules are ready.</p><Link href="/courses" prefetch={false} className="secondary">Open all {lessons.length} lessons →</Link></div>
   </section>
 
   <section className="landing-method">
@@ -85,11 +83,11 @@ export default function Home(){
   </section>
 
   <section className="landing-section landing-final-section">
-   <div className="landing-final"><div><span className="landing-kicker"><i/> YOUR FIRST STEP</span><h2>Every developer starts<br/>with a first line of code.</h2><p>Open Module 01 and write your first Java program today.</p></div><Link href="/learn/hello-java" className="landing-primary">Start Module 01 <span aria-hidden="true">→</span></Link></div>
+   <div className="landing-final"><div><span className="landing-kicker"><i/> YOUR FIRST STEP</span><h2>Every developer starts<br/>with a first line of code.</h2><p>Sign in or create an account to open Module 01 and write your first Java program.</p></div><Link href="/learn/hello-java" prefetch={false} className="landing-primary">Start Module 01 <span aria-hidden="true">→</span></Link></div>
   </section>
   <footer className="landing-footer">
    <div><Link href="/" className="brand jtj-brand"><BrandMark/><span>Java<span className="brand-to"> to </span>Junior</span></Link><p>A guided path to Java development.</p></div>
-   <nav aria-label="Footer navigation"><Link href="/courses">Curriculum</Link><Link href="/learn/hello-java#practice">Practice IDE</Link><Link href="/login">Sign in</Link></nav>
+   <nav aria-label="Footer navigation"><Link href="/courses" prefetch={false}>Curriculum</Link><Link href="/learn/hello-java#practice" prefetch={false}>Practice IDE</Link><Link href="/login">Sign in</Link></nav>
   </footer>
  </main>;
 }

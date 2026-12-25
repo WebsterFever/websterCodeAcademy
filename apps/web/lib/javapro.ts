@@ -1,4 +1,4 @@
-import type { Lesson } from './course';
+import type { Lesson } from './course-types';
 
 // Initial curriculum adapted from the actual 15 JavaPro packages.
 // The examples are original adaptations organized as runnable Java projects.

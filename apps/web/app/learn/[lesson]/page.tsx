@@ -1,3 +1,17 @@
-import {notFound} from 'next/navigation';import {lessons,getLesson} from '@/lib/course';import Workspace from '@/components/Workspace';
-export function generateStaticParams(){return lessons.map(l=>({lesson:l.id}));}
-export default async function Learn({params}:{params:Promise<{lesson:string}>}){const lesson=getLesson((await params).lesson);if(!lesson)notFound();return <Workspace key={lesson.id} lesson={lesson}/>;}
+import type {Metadata} from 'next';
+import {notFound} from 'next/navigation';
+import {getLesson,courseNavigation} from '@/lib/course';
+import {requireSession} from '@/lib/session';
+import Workspace from '@/components/Workspace';
+
+// Never generate or cache private lessons as public static pages.
+export const dynamic='force-dynamic';
+export const metadata:Metadata={robots:{index:false,follow:false}};
+
+export default async function Learn({params}:{params:Promise<{lesson:string}>}){
+    const {lesson:id}=await params;
+    await requireSession('/learn/'+id);
+    const lesson=getLesson(id);
+    if(!lesson)notFound();
+    return <Workspace key={lesson.id} lesson={lesson} navigation={courseNavigation}/>;
+}

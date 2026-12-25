@@ -390,3 +390,13 @@ html[data-theme="dark"] .landing-feature-icon{background:#244b49;color:#89e5cb}
 @media(max-width:420px){.jtj-brand{font-size:16px;gap:7px}.jtj-brand .brand-sub{font-size:7px;letter-spacing:1px}.jtj-mark{width:37px;height:37px}.jtj-mark svg{width:27px;height:27px}.landing-hero-actions{gap:8px}.landing-primary,.landing-secondary{font-size:13px;padding:12px 13px}.landing-hero h1{font-size:41px;letter-spacing:-1.7px}.landing-project-workspace{grid-template-columns:minmax(108px,32%) minmax(0,1fr)}.landing-preview-code pre{font-size:11px;padding:12px 8px}.landing-preview-explorer>div{font-size:10px;padding:7px 5px}.landing-preview-explorer>span{font-size:8px;margin-left:6px}.landing-project-bottom{font-size:10px;padding:9px 11px}.landing-project-top{gap:8px;padding:11px}.landing-hero-note{font-size:11px;gap:5px 12px}}
 
 .landing-preview-explorer>div{white-space:normal;overflow:visible}.landing-preview-explorer>div>span{min-width:0;overflow-wrap:anywhere}
+
+/* Public landing shows an invitation, not the protected Java source. */
+.landing-locked-project{padding:30px 26px 34px;text-align:center;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 12%,#28534f,#152234 72%)}
+.landing-lock-illustration{color:#a0f1d7;background:#1b3d42;border:1px solid #4a8076;border-radius:16px;width:72px;height:72px;display:grid;place-items:center;margin-bottom:18px}
+.landing-locked-label{font-size:10px;letter-spacing:1.7px;color:#a0e6d1;font-weight:800}
+.landing-locked-project h2{font-size:clamp(24px,2.4vw,32px);line-height:1.15;letter-spacing:-.9px;margin:10px 0;color:#f1f6fb}
+.landing-locked-project p{font-size:13px;color:#b9ccd9;max-width:350px;line-height:1.65;margin:0 0 18px}
+.landing-unlock{padding:10px 16px;font-size:13px}
+.stage-access{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--landing-border);padding:15px 0;margin-top:auto;color:var(--muted);font-size:12px;font-weight:700}
+@media(max-width:420px){.landing-locked-project{padding:24px 17px;min-height:300px}.landing-locked-project h2{font-size:26px}}

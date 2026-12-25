@@ -2,10 +2,12 @@ import {NextResponse} from 'next/server';
 import {authorizedMutation,api} from '@/lib/backend';
 import {validateRun,runJava} from '@/lib/runner';
 import {getLesson,matches} from '@/lib/course';
+import {hasValidSession} from '@/lib/session';
 export const runtime='nodejs';
 export const maxDuration=60;
 export async function POST(req:Request){
  if(!authorizedMutation(req))return NextResponse.json({message:'Invalid origin'},{status:403});
+ if(!await hasValidSession())return NextResponse.json({message:'Sign in first'},{status:401});
  let payload;try{const raw=await req.text();if(Buffer.byteLength(raw)>90000)throw Error('Request too large');payload=validateRun(JSON.parse(raw));}catch(e){return NextResponse.json({message:e instanceof Error?e.message:'Invalid input'},{status:400});}
  const lesson=getLesson(payload.lessonId);if(!lesson||lesson.kind!=='practice')return NextResponse.json({message:'Lesson is not runnable'},{status:400});
  try{

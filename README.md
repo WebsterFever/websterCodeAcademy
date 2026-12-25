@@ -28,13 +28,13 @@ npm run dev
 
 Open http://localhost:3000. The API runs at http://localhost:4000/health. The install scripts create an ignored local .env from .env.example only if one does not already exist. Never commit credentials.
 
-To enable **real Java** locally without a Vercel account, start Docker Desktop, run `docker pull eclipse-temurin:21-jdk`, set `RUNNER_MODE=docker` in apps/web/.env and restart the Next development server. Register a practice account. Open Java Tutorial, open or write the Java files, click Run project. Standard input is entered before execution. This local Docker mode is for your workstation only; production deliberately rejects it.
+To enable **real Java** locally without a Vercel account, start Docker Desktop, run `docker pull eclipse-temurin:21-jdk`, set `RUNNER_MODE=docker` in apps/web/.env and restart the Next development server. Register a practice account. Sign in to open Java Tutorial, open or write the Java files, click Run project. Standard input is entered before execution. This local Docker mode is for your workstation only; production deliberately rejects it.
 
 ## What is included
 - The entire course follows only the 15 actual JavaPro packages in order, with 48 runnable lessons.
 - 48 hands-on Java project exercises, professionally formatted Java examples and solutions with Eclipse-inspired syntax highlighting, line numbers, copy buttons, expected output and explanations. Light and dark themes persist locally.
 - Browser project editor with separate English-named Java file tabs, adding/removing files, Java syntax highlighting, line numbers, bracket matching, indentation, autocomplete and Ctrl/Cmd+Enter, plus input/output terminal, compiler/runtime errors, reset and exercise checks.
-- Register, login and logout, saved progress per user in PostgreSQL; local multi-file code drafts stay in the browser; older single-file drafts are restored without losing work.
+- Register, login and logout; the public landing page contains only an overview. The complete curriculum, lessons, source examples and IDE require a validated session on the server. Saved progress per user in PostgreSQL; local multi-file code drafts stay in the browser; older single-file drafts are restored without losing work.
 - Responsive landing page, course navigation and study workspace. Only Java is available.
 - The curriculum in `apps/web/lib/javapro.ts` is based on reviewed source files in `projeto-java-prod/src/main/java` (source revision `ccc4091036f25e59f5234264ab68b0026e62aad5`). Every lesson maps to real source filenames through internal origin metadata. Modules 6 and 7 correspond to the two M06 source packages. Examples are adapted into standalone, original explanations and exercises; the learner studies directly inside the Academy, without links to the source repository. The 48 JavaPro lesson IDs are unchanged. Other coursework has been removed from the Academy; existing database rows and browser drafts are left intact.
 

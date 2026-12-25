@@ -8,9 +8,9 @@ async function handle(req:NextRequest,{params}:{params:Promise<{path:string[]}>}
  const response=await api(path,req.method,body),data=await response.json();
  if(response.ok&&(path==='auth/login'||path==='auth/register')){
   if(typeof data.token!=='string')return NextResponse.json({message:'Authentication unavailable'},{status:502});
-  const res=NextResponse.json({user:data.user});res.cookies.set(cookieName,data.token,{httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'strict',path:'/',maxAge:604800});return res;
+  const res=NextResponse.json({user:data.user},{headers:{'Cache-Control':'private, no-store'}});res.cookies.set(cookieName,data.token,{httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'strict',path:'/',maxAge:604800});return res;
  }
- const res=NextResponse.json(data,{status:response.status});if(path==='auth/logout')res.cookies.delete(cookieName);return res;
+ const res=NextResponse.json(data,{status:response.status,headers:{'Cache-Control':'private, no-store'}});if(path==='auth/logout')res.cookies.delete(cookieName);return res;
  }catch{return NextResponse.json({message:'Academy service is unavailable. Try again shortly.'},{status:503});}
 }
 export {handle as GET,handle as POST};

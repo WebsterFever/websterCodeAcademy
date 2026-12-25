@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {lessons,modules,matches,getLesson} from './course';
+import {lessons,modules,matches,getLesson} from './course-data';
 import {javaProModules} from './javapro';
 import {validateProject} from './project';
 
