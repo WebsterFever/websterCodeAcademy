@@ -39,7 +39,7 @@ export default function Home(){
    <div className="landing-hero-inner">
     <div className="landing-hero-copy">
      <span className="landing-kicker"><i/> YOUR JAVA DEVELOPMENT JOURNEY</span>
-     <h1>Full-Stack Java.<br/><span>From zero to junior.</span></h1>
+     <h1>Java from Zero<br/><span>to Junior Developer</span></h1>
      <p>Learn Java with real code, guided projects, and an interactive IDE in your browser. Build a strong foundation, one lesson at a time.</p>
      <div className="landing-hero-actions">
       <Link href="/learn/hello-java" className="landing-primary">Start learning Java <span aria-hidden="true">→</span></Link>
@@ -49,7 +49,7 @@ export default function Home(){
     </div>
     <div className="landing-preview"><div className="landing-preview-tag"><span/> LEARN BY BUILDING</div><ProjectPreview/></div>
    </div>
-   <div className="landing-hero-bottom"><span>START HERE</span><span>CORE JAVA · THE FIRST STAGE OF YOUR FULL-STACK PATH</span></div>
+   <div className="landing-hero-bottom"><span>START HERE</span><span>CORE JAVA · START YOUR JAVA DEVELOPMENT PATH</span></div>
   </section>
 
   <section className="landing-stats" aria-label="Course statistics">
@@ -70,7 +70,7 @@ export default function Home(){
      <ul className="stage-module-list">{stage.modules.map(module=><li key={module.name}><Link href={'/learn/'+module.lessons[0].id}><span className="stage-module-number">{module.name.slice(0,2)}</span><span>{module.name.slice(5)}</span><span className="stage-arrow">→</span></Link></li>)}</ul>
      <Link className="stage-link" href={'/learn/'+stage.modules[0].lessons[0].id}>Start this stage <span aria-hidden="true">→</span></Link>
    </article>)}</div>
-   <div className="landing-curriculum-end"><p><strong>Core Java is available today.</strong> The full-stack learning path will grow as new modules are ready.</p><Link href="/courses" className="secondary">Explore all {lessons.length} lessons →</Link></div>
+   <div className="landing-curriculum-end"><p><strong>Core Java is available today.</strong> The Java development learning path will grow as new modules are ready.</p><Link href="/courses" className="secondary">Explore all {lessons.length} lessons →</Link></div>
   </section>
 
   <section className="landing-method">
