@@ -63,11 +63,16 @@
     },
     "jp-types": {
       "title": "Tipos primitivos e wrappers",
-      "explanation": "Java tem oito tipos primitivos. Um wrapper como Integer representa um int como objeto, permitindo guardá-lo em uma List. Java converte automaticamente valores compatíveis por boxing e unboxing.",
+      "explanation": "Ao criar uma variável em Java, você escolhe o tipo de informação que ela guardará. Uma idade é um número inteiro, a altura pode ser decimal e uma conta pode estar ativa ou inativa. Java tem oito tipos primitivos e oito classes wrapper correspondentes. Comece com o programa abaixo e compare os exemplos executáveis adicionais.",
       "bullets": [
-        "int, long, byte e short armazenam números inteiros; float e double armazenam valores de ponto flutuante.",
-        "boolean armazena true ou false; char armazena uma unidade de código UTF-16.",
-        "Um wrapper pode ser null; ao fazer unboxing de null ocorre uma exceção."
+        "Uma variável primitiva guarda diretamente um valor. Por exemplo, int age = 38; cria uma variável inteira com valor 38. int é o tipo, age o nome e = atribui o valor.",
+        "Números inteiros: byte (8 bits, -128 a 127), short (16 bits, -32768 a 32767), int (32 bits, aproximadamente -2,1 a 2,1 bilhões) e long (64 bits, faixa muito maior). Use int para quantidades normais e long para números grandes.",
+        "Números decimais: float (32 bits, aproximadamente 7 dígitos significativos) e double (64 bits, aproximadamente 15 a 16 dígitos significativos). Escreva 75.5F para float e 1.76 para double. São valores aproximados, não ideais para cálculos monetários exatos.",
+        "char guarda uma unidade UTF-16, como uma nota 'A'. String guarda texto como \"Alex\" e é uma classe, não um tipo primitivo.",
+        "boolean guarda true ou false: boolean active = true; significa que a conta está ativa. É útil para condições e controles de acesso.",
+        "Linha 5 — Integer boxed = age; converte automaticamente o int primitivo 38 em objeto Integer. Isso é chamado de autoboxing. Integer começa com maiúscula porque é uma classe.",
+        "Linha 6 — int unboxed = boxed; extrai automaticamente o número primitivo 38 do objeto. Isso é chamado de unboxing. A linha 7 imprime 38; as linhas 8–9 declaram um boolean e imprimem true.",
+        "Por que wrappers? Primitivos servem para valores simples; wrappers são necessários onde objetos são exigidos, como List<Integer>. Um wrapper também pode representar um valor ausente com null, mas o unboxing de null causa uma exceção."
       ],
       "task": "Faça boxing do int primitivo 42 em um Integer, depois faça unboxing e imprima o valor."
     },

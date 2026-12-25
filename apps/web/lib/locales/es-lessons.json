@@ -63,11 +63,16 @@
     },
     "jp-types": {
       "title": "Tipos primitivos y clases envoltorio",
-      "explanation": "Java tiene ocho tipos primitivos. Una clase envoltorio como Integer representa un int como objeto, de modo que puede guardarse en una List. Java convierte automáticamente entre valores primitivos y sus envoltorios compatibles (boxing y unboxing).",
+      "explanation": "Al crear una variable en Java, eliges el tipo de información que guardará. La edad es un entero, la altura puede ser decimal y una cuenta puede estar activa o inactiva. Java tiene ocho tipos primitivos y ocho clases envoltorio correspondientes. Empieza con este programa y después compara los ejemplos ejecutables adicionales.",
       "bullets": [
-        "int, long, byte y short almacenan números enteros; float y double almacenan valores de punto flotante.",
-        "boolean almacena true o false; char almacena una unidad de código UTF-16.",
-        "Un envoltorio puede ser null; hacer unboxing de null produce una excepción."
+        "Una variable primitiva contiene directamente un valor. Por ejemplo, int age = 38; crea una variable entera con valor 38. int es el tipo, age el nombre y = asigna el valor.",
+        "Números enteros: byte (8 bits, -128 a 127), short (16 bits, -32768 a 32767), int (32 bits, alrededor de -2,1 a 2,1 mil millones) y long (64 bits, un rango mucho mayor). Usa int para cantidades normales y long para números grandes.",
+        "Números decimales: float (32 bits, aproximadamente 7 cifras significativas) y double (64 bits, aproximadamente 15 a 16 cifras significativas). Escribe 75.5F para float y 1.76 para double. Son valores aproximados, no ideales para cálculos monetarios exactos.",
+        "char contiene una unidad UTF-16, como una calificación 'A'. String contiene texto como \"Alex\" y es una clase, no un primitivo.",
+        "boolean contiene true o false: boolean active = true; indica que la cuenta está activa. Es útil para condiciones y controles de acceso.",
+        "Línea 5 — Integer boxed = age; convierte automáticamente el int primitivo 38 en un objeto Integer. Esto se llama autoboxing. Integer empieza con mayúscula porque es una clase.",
+        "Línea 6 — int unboxed = boxed; extrae automáticamente el número primitivo 38 del objeto. Esto se llama unboxing. La línea 7 imprime 38; las líneas 8–9 declaran un booleano e imprimen true.",
+        "¿Por qué envoltorios? Los primitivos sirven para valores simples; los envoltorios son necesarios donde se requieren objetos, por ejemplo List<Integer>. Un envoltorio puede representar un valor ausente con null, pero el unboxing de null causa una excepción."
       ],
       "task": "Convierte el int primitivo 42 en un Integer mediante boxing, luego haz unboxing e imprímelo."
     },

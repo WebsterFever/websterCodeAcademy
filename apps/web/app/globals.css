@@ -549,3 +549,6 @@ html[data-theme="dark"] .file-delete-button{color:#ff9ca5}
 html[data-theme="dark"] .file-delete-button:hover{background:#52313c;color:#ffd4d7}
 html[data-theme="dark"] .file-lock{color:#90a7bc}
 @media(max-width:650px){.file-delete-button,.file-lock{width:44px;min-width:44px;min-height:42px}}
+
+/* Worked examples keep explanations close to runnable code. */
+.extra-example .example-head{gap:12px;align-items:center;font-size:13px}.extra-example .example-head>span{min-width:0;overflow-wrap:anywhere}.extra-example .example-head button{flex-shrink:0}.extra-example-description{padding:12px 14px;margin:0;font-size:14px;line-height:1.7;color:var(--muted)}.example-result{padding:10px 14px 14px}.example-result .expected-label{margin:0 0 5px}.example-result .expected{margin:0;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere}

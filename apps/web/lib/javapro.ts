@@ -206,12 +206,18 @@ export const javaProLessons: Lesson[] = [
     "title": "Primitive types and wrappers",
     "level": "Beginner",
     "minutes": 15,
-    "explanation": "Java has eight primitive types. A wrapper such as Integer represents an int as an object, so it can be stored in a List. Java automatically boxes and unboxes compatible values.",
+    "explanation": "When you create a variable in Java, you choose the type of information it will hold. An age is a whole number, a height can be decimal, and an account can be active or inactive. Java has eight primitive types and eight corresponding wrapper classes. Start with the program below, then compare the additional runnable examples.",
     "bullets": [
-      "int, long, byte and short hold whole numbers; float and double hold floating-point values.",
-      "boolean holds true or false; char holds one UTF-16 code unit.",
-      "A wrapper can be null; unboxing null throws an exception."
+      "A primitive variable holds a value directly. For example, int age = 38; creates an integer variable with value 38. The word int is the type, age is the name, and = assigns the value.",
+      "Whole numbers: byte (8 bits, -128 to 127), short (16 bits, -32768 to 32767), int (32 bits, about -2.1 billion to 2.1 billion), and long (64 bits, much larger range). Use int for most normal quantities and long for larger numbers.",
+      "Decimal numbers: float (32-bit floating point, approximately 7 significant digits) and double (64-bit, approximately 15–16 significant digits). Write 75.5F for a float and 1.76 for a double. These are approximate numbers, not ideal for exact currency calculations.",
+      "char contains one UTF-16 code unit, such as a grade written as 'A'. String contains text such as \"Alex\" and is a class, not a primitive.",
+      "boolean holds true or false, for example boolean active = true; means the account is active. This is useful for conditions and access checks later.",
+      "Line 5 — Integer boxed = age; automatically converts the primitive int 38 into an Integer object. This is called autoboxing. Integer has a capital I because it is a class.",
+      "Line 6 — int unboxed = boxed; automatically extracts the primitive number 38 from that object. This reverse conversion is called unboxing. Line 7 prints 38; lines 8–9 declare a boolean and print true.",
+      "Why wrappers? Primitive types are useful for simple values; wrappers are needed in situations that require objects, for example List<Integer>. A wrapper can also represent a missing value using null, but unboxing a null wrapper causes an exception."
     ],
+    "exampleOutput": "38\ntrue",
     "example": [
       {
         "name": "Main.java",

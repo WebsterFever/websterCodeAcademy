@@ -63,11 +63,16 @@
     },
     "jp-types": {
       "title": "Types primitifs et classes enveloppes",
-      "explanation": "Java possède huit types primitifs. Une classe enveloppe comme Integer représente un int sous forme d’objet, permettant de le stocker dans une List. Java convertit automatiquement les valeurs compatibles entre types primitifs et enveloppes.",
+      "explanation": "Quand vous créez une variable en Java, vous choisissez le type d’information qu’elle contiendra. L’âge est un entier, la taille peut être décimale et un compte peut être actif ou inactif. Java possède huit types primitifs et huit classes enveloppes correspondantes. Commencez par ce programme, puis comparez les exemples exécutables supplémentaires.",
       "bullets": [
-        "int, long, byte et short contiennent des entiers ; float et double contiennent des valeurs à virgule flottante.",
-        "boolean contient true ou false ; char contient une unité de code UTF-16.",
-        "Une enveloppe peut être null ; convertir null en type primitif déclenche une exception."
+        "Une variable primitive contient directement une valeur. Par exemple, int age = 38; crée une variable entière de valeur 38. int est le type, age le nom, et = affecte la valeur.",
+        "Nombres entiers : byte (8 bits, -128 à 127), short (16 bits, -32768 à 32767), int (32 bits, environ -2,1 à 2,1 milliards), long (64 bits, plage beaucoup plus grande). Utilisez généralement int pour les quantités et long pour les grands nombres.",
+        "Nombres décimaux : float (32 bits, environ 7 chiffres significatifs) et double (64 bits, environ 15 à 16 chiffres significatifs). Écrivez 75.5F pour float et 1.76 pour double. Ces nombres sont approximatifs, peu adaptés aux calculs monétaires exacts.",
+        "char contient une unité UTF-16, comme une note écrite 'A'. String contient du texte comme \"Alex\" ; c’est une classe, pas un type primitif.",
+        "boolean contient true ou false : boolean active = true; indique que le compte est actif. Utile pour les conditions et les contrôles d’accès.",
+        "Ligne 5 — Integer boxed = age; convertit automatiquement le primitif int 38 en objet Integer. C’est l’autoboxing. Integer commence par une majuscule car c’est une classe.",
+        "Ligne 6 — int unboxed = boxed; extrait automatiquement le nombre primitif 38 de l’objet. C’est l’unboxing. La ligne 7 affiche 38 ; les lignes 8–9 déclarent un booléen et affichent true.",
+        "Pourquoi les classes enveloppes ? Les primitifs conviennent aux valeurs simples ; les wrappers sont nécessaires lorsque des objets sont requis, par exemple List<Integer>. Un wrapper peut aussi représenter une absence de valeur avec null, mais l’unboxing de null provoque une exception."
       ],
       "task": "Convertissez le int primitif 42 en Integer, puis reconvertissez-le en type primitif et affichez-le."
     },

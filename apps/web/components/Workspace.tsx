@@ -234,7 +234,14 @@ export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTr
                 </div>
                 <p className="project-hint">{t('exampleHint')}</p>
                 <CodeSample files={lesson.example}/>
+                {lesson.exampleOutput!==undefined&&<div className="example-result"><p className="expected-label">{t('expectedOutput')}</p><pre className="expected">{lesson.exampleOutput}</pre></div>}
             </div>
+            {lesson.additionalExamples?.map(example=><section className="example extra-example" key={example.id} aria-label={example.title}>
+                <div className="example-head"><span>{example.title}</span><button className="text-button" onClick={()=>{loadProject(example.files,'exampleLoaded');document.getElementById('practice')?.scrollIntoView({behavior:'smooth'});}}>{t('tryExample')} →</button></div>
+                <p className="extra-example-description">{example.explanation}</p>
+                <CodeSample files={example.files} label={example.title}/>
+                <div className="example-result"><p className="expected-label">{t('expectedOutput')}</p><pre className="expected">{example.expected}</pre></div>
+            </section>)}
             <div className="exercise-card"><span className="eyebrow">{t('challenge')}</span><h2>{t('practiceTitle')}</h2>
                 <p>{lesson.task}</p><p className="expected-label">{t('expectedOutput')}</p><pre className="expected">{lesson.expected}</pre>
                 <button className="text-button" onClick={()=>setShowSolution(!showSolution)}>{t(showSolution?'hideSolution':'showSolution')}</button>

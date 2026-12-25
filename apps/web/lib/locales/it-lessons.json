@@ -63,11 +63,16 @@
     },
     "jp-types": {
       "title": "Tipi primitivi e classi wrapper",
-      "explanation": "Java ha otto tipi primitivi. Una classe wrapper come Integer rappresenta un int come oggetto, quindi può essere memorizzato in una List. Java converte automaticamente i valori compatibili tramite boxing e unboxing.",
+      "explanation": "Quando crei una variabile in Java, scegli il tipo di informazione che conterrà. L’età è un intero, l’altezza può essere decimale e un account può essere attivo o inattivo. Java ha otto tipi primitivi e otto classi wrapper corrispondenti. Inizia con questo programma e confronta gli altri esempi eseguibili.",
       "bullets": [
-        "int, long, byte e short contengono numeri interi; float e double contengono valori in virgola mobile.",
-        "boolean contiene true o false; char contiene una singola unità di codice UTF-16.",
-        "Un wrapper può essere null; eseguire l'unboxing di null genera un'eccezione."
+        "Una variabile primitiva contiene direttamente un valore. Per esempio, int age = 38; crea una variabile intera con valore 38. int è il tipo, age il nome e = assegna il valore.",
+        "Numeri interi: byte (8 bit, da -128 a 127), short (16 bit, da -32768 a 32767), int (32 bit, circa da -2,1 a 2,1 miliardi) e long (64 bit, intervallo molto più ampio). Usa int per quantità normali e long per numeri grandi.",
+        "Numeri decimali: float (32 bit, circa 7 cifre significative) e double (64 bit, circa 15–16 cifre significative). Scrivi 75.5F per float e 1.76 per double. Sono approssimativi e non ideali per calcoli monetari esatti.",
+        "char contiene un’unità UTF-16, come un voto 'A'. String contiene testo come \"Alex\" ed è una classe, non un tipo primitivo.",
+        "boolean contiene true o false: boolean active = true; indica che l’account è attivo. È utile per condizioni e controlli di accesso.",
+        "Riga 5 — Integer boxed = age; converte automaticamente il primitivo int 38 in un oggetto Integer. Si chiama autoboxing. Integer inizia con la maiuscola perché è una classe.",
+        "Riga 6 — int unboxed = boxed; estrae automaticamente il numero primitivo 38 dall’oggetto. Si chiama unboxing. La riga 7 stampa 38; le righe 8–9 dichiarano un booleano e stampano true.",
+        "Perché i wrapper? I primitivi servono per i valori semplici; i wrapper sono necessari quando servono oggetti, per esempio List<Integer>. Un wrapper può rappresentare un valore mancante con null, ma l’unboxing di null genera un’eccezione."
       ],
       "task": "Converti il valore primitivo int 42 in un Integer, poi esegui l'unboxing e stampalo."
     },
