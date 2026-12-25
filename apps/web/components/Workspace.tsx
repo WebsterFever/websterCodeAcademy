@@ -11,6 +11,7 @@ import {request,RequestError} from '@/lib/client';
 import {MAX_FILES,validJavaFilename,validateProject,type JavaFile} from '@/lib/project';
 import {useAcademyTheme} from '@/lib/theme';
 import CodeSample from '@/components/CodeSample';
+import LessonReading,{LessonText} from '@/components/LessonReading';
 import FileTabs from '@/components/FileTabs';
 import CourseSidebar from '@/components/CourseSidebar';
 import {useLocale} from '@/components/LocaleProvider';
@@ -226,9 +227,14 @@ export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTr
             <div className="lesson-top"><span className="badge">{t(lesson.level==='Beginner'?'beginner':lesson.level==='Intermediate'?'intermediate':'advanced')}</span><span className="muted-text">◷ {t('minutes',{count:lesson.minutes})}</span></div>
             <h1 id="lesson-title">{lesson.title}</h1>
             <p className="curriculum-note">{t('foundationsModule',{number:lesson.module.slice(0,2)})}</p>
-            <p className="lead">{lesson.explanation}</p>
-            <h2>{t('keyConcepts')}</h2><ul className="concepts">{lesson.bullets.map(b=><li key={b}>{b}</li>)}</ul>
-            <div className="example">
+            <div className="reading-intro"><p className="lead"><LessonText text={lesson.explanation}/></p></div>
+            <nav className="reading-jump-links" aria-label={t('keyConcepts')}>
+                <a href="#lesson-key-concepts"><span aria-hidden="true">01</span>{t('keyConcepts')}</a>
+                <a href="#lesson-examples"><span aria-hidden="true">02</span>{t('exampleProject')}</a>
+                <a href="#lesson-challenge"><span aria-hidden="true">03</span>{t('practiceTitle')}</a>
+            </nav>
+            <LessonReading concepts={lesson.bullets} title={t('keyConcepts')}/>
+            <div id="lesson-examples" className="example">
                 <div className="example-head"><span>{t('exampleProject')} · {lesson.example.length} {t(lesson.example.length===1?'fileUpper':'filesUpper')}</span>
                     <button onClick={()=>{loadProject(lesson.example,'exampleLoaded');document.getElementById('practice')?.scrollIntoView({behavior:'smooth'});}} className="text-button">{t('tryExample')} →</button>
                 </div>
@@ -238,12 +244,12 @@ export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTr
             </div>
             {lesson.additionalExamples?.map(example=><section className="example extra-example" key={example.id} aria-label={example.title}>
                 <div className="example-head"><span>{example.title}</span><button className="text-button" onClick={()=>{loadProject(example.files,'exampleLoaded');document.getElementById('practice')?.scrollIntoView({behavior:'smooth'});}}>{t('tryExample')} →</button></div>
-                <p className="extra-example-description">{example.explanation}</p>
+                <p className="extra-example-description"><LessonText text={example.explanation}/></p>
                 <CodeSample files={example.files} label={example.title}/>
                 <div className="example-result"><p className="expected-label">{t('expectedOutput')}</p><pre className="expected">{example.expected}</pre></div>
             </section>)}
-            <div className="exercise-card"><span className="eyebrow">{t('challenge')}</span><h2>{t('practiceTitle')}</h2>
-                <p>{lesson.task}</p><p className="expected-label">{t('expectedOutput')}</p><pre className="expected">{lesson.expected}</pre>
+            <div id="lesson-challenge" className="exercise-card"><span className="eyebrow">{t('challenge')}</span><h2>{t('practiceTitle')}</h2>
+                <p><LessonText text={lesson.task}/></p><p className="expected-label">{t('expectedOutput')}</p><pre className="expected">{lesson.expected}</pre>
                 <button className="text-button" onClick={()=>setShowSolution(!showSolution)}>{t(showSolution?'hideSolution':'showSolution')}</button>
                 {showSolution&&<div className="solution-wrap"><CodeSample files={lesson.solution} label={t('solutionProjectLabel')}/></div>}
             </div>

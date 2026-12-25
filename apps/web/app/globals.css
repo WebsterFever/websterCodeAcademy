@@ -552,3 +552,36 @@ html[data-theme="dark"] .file-lock{color:#90a7bc}
 
 /* Worked examples keep explanations close to runnable code. */
 .extra-example .example-head{gap:12px;align-items:center;font-size:13px}.extra-example .example-head>span{min-width:0;overflow-wrap:anywhere}.extra-example .example-head button{flex-shrink:0}.extra-example-description{padding:12px 14px;margin:0;font-size:14px;line-height:1.7;color:var(--muted)}.example-result{padding:10px 14px 14px}.example-result .expected-label{margin:0 0 5px}.example-result .expected{margin:0;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Reading experience: short, clearly separated concepts and inline Java cues. */
+.lesson{--reading-card:#fff;--reading-border:#dce6e8;--reading-copy:#3a4e5d;--reading-title:#152a3b;--reading-accent:#087565;--reading-tint:#e7f5f1;--reading-code-bg:#e8f2f8;--reading-code-ink:#20577d}
+html[data-theme="dark"] .lesson{--reading-card:#19293c;--reading-border:#34495d;--reading-copy:#d1deeb;--reading-title:#f3f7fc;--reading-accent:#84e5d1;--reading-tint:#1e4646;--reading-code-bg:#223e55;--reading-code-ink:#b0dfff}
+.reading-intro{border:1px solid var(--reading-border);border-left:3px solid var(--reading-accent);background:var(--reading-card);border-radius:12px;padding:16px 17px;margin:19px 0 14px}
+.reading-intro .lead{margin:0;font-size:clamp(15px,1.2vw,17px);line-height:1.8;color:var(--reading-copy)}
+.reading-jump-links{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0 28px}
+.reading-jump-links a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 10px;border:1px solid var(--reading-border);border-radius:8px;font-size:12px;font-weight:700;color:var(--reading-title);background:var(--reading-card);max-width:100%;overflow-wrap:anywhere}
+.reading-jump-links a:hover{border-color:var(--reading-accent);color:var(--reading-accent)}
+.reading-jump-links a span{color:var(--reading-accent);font:700 11px/1.4 monospace}
+.reading-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}
+.reading-section-head h2{display:flex;align-items:center;gap:9px;line-height:1.25;margin:0;color:var(--reading-title);font-size:21px;letter-spacing:-.4px}
+.reading-section-head svg{color:var(--reading-accent);flex-shrink:0}
+.reading-count{display:grid;place-items:center;border-radius:8px;min-width:32px;height:28px;font:700 12px monospace;color:var(--reading-accent);background:var(--reading-tint)}
+.reading-concept-list{display:grid;gap:10px;padding:0;margin:0 0 25px;list-style:none}
+.reading-concept{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:start;gap:12px;border:1px solid var(--reading-border);border-radius:11px;background:var(--reading-card);padding:14px 14px 15px}
+.concept-index{display:grid;place-items:center;line-height:1;width:31px;height:31px;background:var(--reading-tint);border-radius:8px;color:var(--reading-accent);font:700 12px monospace}
+.concept-copy{min-width:0;overflow-wrap:anywhere;color:var(--reading-copy)}
+.concept-copy h3{color:var(--reading-title);margin:1px 0 7px;font-size:15px;line-height:1.45;letter-spacing:-.1px;font-weight:750}
+.concept-copy p{margin:0;font-size:15px;line-height:1.75}
+.reading-code{font-family:Consolas,"Cascadia Code","Courier New",monospace;font-size:.88em;font-weight:600;line-height:inherit;overflow-wrap:anywhere;background:var(--reading-code-bg);color:var(--reading-code-ink);border-radius:4px;padding:1px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.extra-example-description{color:var(--reading-copy);line-height:1.8}
+#lesson-key-concepts,#lesson-examples,#lesson-challenge{scroll-margin-top:20px}
+@media(max-width:650px){
+ .reading-intro{padding:13px 13px;border-radius:10px}
+ .reading-jump-links{margin-bottom:24px;gap:5px}
+ .reading-jump-links a{padding:7px 9px;font-size:11px}
+ .reading-concept{grid-template-columns:27px minmax(0,1fr);gap:9px;padding:12px 11px}
+ .concept-index{width:27px;height:27px;font-size:11px}
+ .concept-copy h3{font-size:15px}
+ .concept-copy p{font-size:15px;line-height:1.7}
+ #lesson-key-concepts,#lesson-examples,#lesson-challenge{scroll-margin-top:78px}
+}
