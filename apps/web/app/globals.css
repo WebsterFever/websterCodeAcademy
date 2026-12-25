@@ -123,4 +123,4 @@ html:not([data-theme="dark"]) .console{background:#fff;color:#24394b}
 html:not([data-theme="dark"]) .console-status{background:#dfede8;color:#075f4a}
 @media(max-width:650px){.header-actions{gap:6px}.theme-toggle{width:36px;height:36px;padding:0}.theme-toggle span{display:none}.theme-toggle svg{width:19px;height:19px}.header .primary.small,.header .secondary{padding:7px 10px}}
 
-.additional-courses{margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}.additional-courses h2{font-size:26px;margin:6px 0}.curriculum-note{color:var(--accent-dark);font-size:12px;font-weight:700;letter-spacing:.3px;margin:0 0 12px}
+.single-course{grid-template-columns:minmax(0,480px)}.single-course .course-card{min-height:220px}.curriculum-note{color:var(--accent-dark);font-size:12px;font-weight:700;letter-spacing:.3px;margin:0 0 12px}
