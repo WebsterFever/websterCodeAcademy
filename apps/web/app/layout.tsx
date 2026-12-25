@@ -6,7 +6,7 @@ import {readUI} from '@/lib/i18n-server';
 
 export async function generateMetadata():Promise<Metadata>{
     const {t,locale}=await readUI();
-    return {title:{default:'Java to Junior | '+t('heroTitle1')+' '+t('heroTitle2'),template:'%s | Java to Junior'},description:t('heroDescription'),openGraph:{locale,title:'Java to Junior',description:t('heroDescription')}};
+    return {title:{default:'Java Fullstack Developer | '+t('heroTitle1')+' '+t('heroTitle2'),template:'%s | Java Fullstack Developer'},description:t('heroDescription'),openGraph:{locale,title:'Java Fullstack Developer',description:t('heroDescription')}};
 }
 export default async function RootLayout({children}:{children:React.ReactNode}){
     const {locale,messages}=await readUI();

@@ -414,3 +414,11 @@ html[data-theme="dark"] .language-picker option{background:#213144;color:#e5edf6
 
 .language-picker{position:relative}.language-short{display:none}.language-picker select{max-width:135px}
 @media(max-width:650px){.language-picker{min-width:50px;height:34px;box-sizing:border-box;justify-content:center}.language-short{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:800}.language-picker select{position:absolute;inset:0;width:100%;max-width:none;height:100%;margin:0;opacity:0;cursor:pointer}.language-picker:focus-within{outline:2px solid var(--accent);outline-offset:2px}}
+
+/* Two-line wordmark fits the language, theme and sign-in controls on mobile. */
+.jtj-brand .brand-name{display:block;line-height:1.02;font-size:21px;font-weight:800;letter-spacing:-.65px}
+.jtj-brand .brand-sub{font-size:14px;letter-spacing:.35px;line-height:1.1;margin-top:3px;font-weight:750}
+.jtj-brand .jtj-mark{flex-shrink:0}
+.landing-footer .brand-name{font-size:17px}.landing-footer .brand-sub{font-size:11px}
+@media(max-width:650px){.jtj-brand .brand-name{font-size:15px;letter-spacing:-.4px}.jtj-brand .brand-sub{font-size:10px;letter-spacing:.2px;margin-top:3px}}
+@media(max-width:360px){.header .jtj-brand .brand-name{font-size:13px}.header .jtj-brand .brand-sub{font-size:9px}.header .jtj-mark{width:29px;height:29px}.header .jtj-mark svg{width:23px;height:23px}}

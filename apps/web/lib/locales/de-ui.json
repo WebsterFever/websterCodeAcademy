@@ -1,5 +1,5 @@
 {
-"brandSubtitle":"JAVA-ENTWICKLUNG",
+"brandSubtitle":"Developer",
 "headerCurriculum":"Lehrplan",
 "headerLearn":"Java lernen",
 "headerPractice":"Übungs-IDE",
@@ -84,7 +84,7 @@
 "createAccount":"Konto erstellen",
 "alreadyAccount":"Du hast bereits ein Konto? Anmelden",
 "newAccount":"Neu hier? Konto erstellen",
-"backHome":"Zurück zu Java to Junior",
+"backHome":"Zurück zu Java Fullstack Developer",
 "invalidCredentials":"Ungültige E-Mail-Adresse oder ungültiges Passwort",
 "accountExists":"Ein Konto mit dieser E-Mail-Adresse existiert bereits",
 "nameRequired":"Name ist erforderlich",

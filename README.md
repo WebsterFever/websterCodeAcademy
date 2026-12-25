@@ -1,4 +1,4 @@
-# Java to Junior
+# Java Fullstack Developer
 Full-Stack Java development from zero to junior: begin with the 15-module Core Java curriculum, real projects and an interactive browser-based IDE.
 
 **Stack:** Next.js (TypeScript) on Vercel · NestJS API (TypeScript) on Railway · PostgreSQL on Railway · isolated Java 21 execution with Vercel Sandbox.

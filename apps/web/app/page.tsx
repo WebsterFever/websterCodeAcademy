@@ -89,7 +89,7 @@ export default async function Home(){
    <div className="landing-final"><div><span className="landing-kicker"><i/> {t('yourFirstStep')}</span><h2>{t('finalHeadline1')}<br/>{t('finalHeadline2')}</h2><p>{t('finalDescription')}</p></div><Link href="/learn/hello-java" prefetch={false} className="landing-primary">{t('startModule')} <span aria-hidden="true">→</span></Link></div>
   </section>
   <footer className="landing-footer">
-   <div><Link href="/" className="brand jtj-brand"><BrandMark/><span>Java<span className="brand-to"> to </span>Junior</span></Link><p>{t('footerTagline')}</p></div>
+   <div><Link href="/" className="brand jtj-brand" aria-label="Java Fullstack Developer"><BrandMark/><span className="brand-name">Java Fullstack<span className="brand-sub">{t('brandSubtitle')}</span></span></Link><p>{t('footerTagline')}</p></div>
    <nav aria-label="Footer navigation"><Link href="/courses" prefetch={false}>{t('headerCurriculum')}</Link><Link href="/learn/hello-java#practice" prefetch={false}>{t('headerPractice')}</Link><Link href="/login">{t('signIn')}</Link></nav>
   </footer>
  </main>;

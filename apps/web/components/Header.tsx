@@ -16,8 +16,8 @@ export default function Header(){
  async function logout(){try{await request('auth/logout','POST',{});}finally{location.href='/';}}
  return <>
   <header className="header">
-   <Link href="/" className="brand jtj-brand" aria-label="Java to Junior home">
-    <BrandMark/><span>Java<span className="brand-to"> to </span>Junior<span className="brand-sub">{t('brandSubtitle')}</span></span>
+   <Link href="/" className="brand jtj-brand" aria-label="Java Fullstack Developer">
+    <BrandMark/><span className="brand-name">Java Fullstack<span className="brand-sub">{t('brandSubtitle')}</span></span>
    </Link>
    <nav aria-label="Main navigation">
     <Link href="/courses" prefetch={false}>{t('headerCurriculum')}</Link>
