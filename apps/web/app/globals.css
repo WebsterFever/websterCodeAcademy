@@ -124,3 +124,51 @@ html:not([data-theme="dark"]) .console-status{background:#dfede8;color:#075f4a}
 @media(max-width:650px){.header-actions{gap:6px}.theme-toggle{width:36px;height:36px;padding:0}.theme-toggle span{display:none}.theme-toggle svg{width:19px;height:19px}.header .primary.small,.header .secondary{padding:7px 10px}}
 
 .single-course{grid-template-columns:minmax(0,480px)}.single-course .course-card{min-height:220px}.curriculum-note{color:var(--accent-dark);font-size:12px;font-weight:700;letter-spacing:.3px;margin:0 0 12px}
+
+/* The desktop reading pane and playground scroll independently. The top
+   navigation and course sidebar stay in place as the learner reads. */
+@media (min-width: 951px) {
+  .workspace {
+    height: calc(100vh - 116px);
+    height: calc(100dvh - 116px);
+    min-height: 0;
+    align-items: stretch;
+    overflow: hidden;
+  }
+  .workspace > .sidebar,
+  .workspace > .lesson,
+  .workspace > .ide,
+  .workspace > .guided {
+    position: relative;
+    top: auto;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-gutter: stable;
+  }
+  .workspace > .lesson {
+    overflow-y: scroll;
+    scrollbar-color: #9fb1bf #edf2f6;
+  }
+  .workspace > .lesson::-webkit-scrollbar { width: 12px; }
+  .workspace > .lesson::-webkit-scrollbar-track { background: #edf2f6; }
+  .workspace > .lesson::-webkit-scrollbar-thumb {
+    background: #9fb1bf;
+    border: 2px solid #edf2f6;
+    border-radius: 12px;
+  }
+  html[data-theme="dark"] .workspace > .lesson {
+    scrollbar-color: #58708b #1b293a;
+  }
+  html[data-theme="dark"] .workspace > .lesson::-webkit-scrollbar-track { background: #1b293a; }
+  html[data-theme="dark"] .workspace > .lesson::-webkit-scrollbar-thumb {
+    background: #58708b;
+    border-color: #1b293a;
+  }
+  .workspace > .lesson:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+}
