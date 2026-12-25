@@ -36,11 +36,18 @@
     },
     "jp-clean-code": {
       "title": "Código limpo e nomenclatura",
-      "explanation": "Os exercícios de origem utilizam uma quantidade em estoque e uma soma para explicar convenções de nomenclatura. Nomeie classes e métodos conforme sua finalidade; uma constante usa letras maiúsculas.",
+      "explanation": "Imagine uma loja com 10 produtos em estoque. Uma nova entrega traz mais 20. Este programa calcula a nova quantidade e a exibe no console. Código limpo significa expressar essa regra de negócio com nomes que deixam claro o que cada valor representa.",
       "bullets": [
-        "Use PascalCase para nomes de classes e camelCase para variáveis e métodos.",
-        "Constantes static final não podem receber novos valores.",
-        "Espaços ao redor dos operadores facilitam a leitura."
+        "Linhas 1 a 3: public class Main contém o programa. Java entra no método main e executa as instruções entre suas chaves de cima para baixo.",
+        "Linha 4 — int stockQuantity = 10; declara uma variável chamada stockQuantity. int representa um número inteiro e = atribui o valor inicial 10. Imagine uma caixa com etiqueta que guarda o estoque atual.",
+        "Linha 5 — int addedQuantity = 20; cria outra variável inteira que contém a quantidade de produtos recebidos: 20.",
+        "Linha 6 — int totalStock = stockQuantity + addedQuantity; lê os dois valores anteriores, soma 10 + 20 e armazena o resultado 30 em totalStock. As variáveis originais não mudam.",
+        "Linha 7 — System.out.println(\"Stock: \" + totalStock); imprime o rótulo e o valor calculado. Aqui + junta texto com número (concatenação), então o console mostra Stock: 30.",
+        "Por que totalStock? O nome explica o que significa 30. Um nome como x esconderia o significado para o negócio. Esse é um exemplo de código limpo.",
+        "Convenções de nomenclatura: classes usam PascalCase (Main, ProductStock). Variáveis e métodos usam camelCase (stockQuantity, addedQuantity, calculateStock). Java diferencia maiúsculas de minúsculas.",
+        "Use = para atribuir um valor e + para somar números. Para calcular diretamente ao lado de texto, agrupe a soma entre parênteses: \"Stock: \" + (10 + 20). Sem parênteses, \"Stock: \" + 10 + 20 produz Stock: 1020.",
+        "Constantes: um valor que nunca deve mudar pode ser declarado static final e nomeado em UPPER_SNAKE_CASE, como MAX_STOCK. Neste exemplo usamos variáveis comuns porque o estoque pode mudar.",
+        "Espaços ao redor de = e +, nomes descritivos e uma instrução por linha tornam o código mais fácil de ler. Execute o exemplo, altere as quantidades iniciais e preveja o resultado antes de executar."
       ],
       "task": "Crie stockQuantity = 25 e addedQuantity = 15. Imprima Stock: 40."
     },

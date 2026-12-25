@@ -118,11 +118,18 @@ export const javaProLessons: Lesson[] = [
     "title": "Clean code and naming",
     "level": "Beginner",
     "minutes": 15,
-    "explanation": "The source exercises use a stock quantity and a sum to explain naming conventions. Name classes and methods after their purpose; a constant is named in uppercase.",
+    "explanation": "Imagine a shop with 10 products in stock. A new delivery brings 20 more. This program calculates the new quantity and displays it in the console. Clean code means expressing this business rule with names that tell another developer exactly what each value represents.",
     "bullets": [
-      "Use PascalCase for class names, camelCase for variables and methods.",
-      "static final constants cannot be reassigned.",
-      "Spaces around operators help readability."
+      "Lines 1–3: public class Main contains the program. Java enters the main method and executes the statements inside its braces from top to bottom.",
+      "Line 4 — int stockQuantity = 10; declares a variable named stockQuantity. int means a whole number, and = assigns the starting value 10. Think of this variable as a labeled box holding the current stock.",
+      "Line 5 — int addedQuantity = 20; creates another integer variable containing the number of products received: 20.",
+      "Line 6 — int totalStock = stockQuantity + addedQuantity; reads the two previous values, adds 10 + 20, and stores the result 30 in totalStock. Neither original variable is changed.",
+      "Line 7 — System.out.println(\"Stock: \" + totalStock); prints the label and the calculated value. Here + joins text with a number (string concatenation), so the console displays Stock: 30.",
+      "Why use totalStock? The name describes what 30 means. A name such as x would hide the business meaning. That is an example of clean code.",
+      "Naming conventions: classes use PascalCase (Main, ProductStock). Variables and methods use camelCase (stockQuantity, addedQuantity, calculateStock). Java is case-sensitive.",
+      "Use = to assign a value and + to add numbers. When adding numbers directly beside text, group the calculation in parentheses: \"Stock: \" + (10 + 20). Without parentheses, \"Stock: \" + 10 + 20 produces Stock: 1020.",
+      "Constants: a value that must never change can be declared static final and named in UPPER_SNAKE_CASE, such as MAX_STOCK. This example uses regular variables because stock can change.",
+      "Spaces around = and +, descriptive names and one instruction per line make code easier to read. Try the example, then change the initial quantities and predict the output before running it."
     ],
     "example": [
       {

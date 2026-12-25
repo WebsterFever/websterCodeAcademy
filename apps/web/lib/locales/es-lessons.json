@@ -36,11 +36,18 @@
     },
     "jp-clean-code": {
       "title": "Código limpio y nombres",
-      "explanation": "Los ejercicios originales utilizan una cantidad de existencias y una suma para explicar las convenciones de nombres. Nombra las clases y los métodos según su propósito; las constantes se nombran en mayúsculas.",
+      "explanation": "Imagina una tienda con 10 productos en stock. Una nueva entrega trae 20 más. Este programa calcula la nueva cantidad y la muestra en la consola. El código limpio expresa esta regla de negocio usando nombres que indican claramente qué representa cada valor.",
       "bullets": [
-        "Usa PascalCase para nombres de clases y camelCase para variables y métodos.",
-        "Las constantes static final no se pueden reasignar.",
-        "Los espacios alrededor de los operadores facilitan la lectura."
+        "Líneas 1 a 3: public class Main contiene el programa. Java entra en el método main y ejecuta las instrucciones dentro de sus llaves de arriba hacia abajo.",
+        "Línea 4 — int stockQuantity = 10; declara una variable llamada stockQuantity. int representa un número entero y = asigna el valor inicial 10. Imagina una caja etiquetada que contiene el stock actual.",
+        "Línea 5 — int addedQuantity = 20; crea otra variable entera que contiene la cantidad de productos recibidos: 20.",
+        "Línea 6 — int totalStock = stockQuantity + addedQuantity; lee los dos valores anteriores, suma 10 + 20 y guarda el resultado 30 en totalStock. Las variables originales no cambian.",
+        "Línea 7 — System.out.println(\"Stock: \" + totalStock); imprime la etiqueta y el valor calculado. Aquí + une texto con un número (concatenación), por lo que la consola muestra Stock: 30.",
+        "¿Por qué totalStock? El nombre explica qué significa 30. Un nombre como x ocultaría su significado para el negocio. Es un ejemplo de código limpio.",
+        "Convenciones de nombres: las clases usan PascalCase (Main, ProductStock). Las variables y métodos usan camelCase (stockQuantity, addedQuantity, calculateStock). Java distingue mayúsculas y minúsculas.",
+        "Usa = para asignar un valor y + para sumar números. Para calcular directamente junto a texto, agrupa la suma entre paréntesis: \"Stock: \" + (10 + 20). Sin paréntesis, \"Stock: \" + 10 + 20 produce Stock: 1020.",
+        "Constantes: un valor que nunca debe cambiar puede declararse static final y nombrarse en UPPER_SNAKE_CASE, como MAX_STOCK. Este ejemplo usa variables normales porque el stock puede cambiar.",
+        "Los espacios alrededor de = y +, los nombres descriptivos y una instrucción por línea facilitan la lectura. Prueba el ejemplo, cambia las cantidades iniciales y predice el resultado antes de ejecutarlo."
       ],
       "task": "Crea stockQuantity = 25 y addedQuantity = 15. Imprime Stock: 40."
     },

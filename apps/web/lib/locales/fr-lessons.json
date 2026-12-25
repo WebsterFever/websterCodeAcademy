@@ -36,11 +36,18 @@
     },
     "jp-clean-code": {
       "title": "Code propre et conventions de nommage",
-      "explanation": "Les exercices sources utilisent une quantité de stock et une somme pour expliquer les conventions de nommage. Nommez les classes et les méthodes selon leur rôle ; une constante se nomme en majuscules.",
+      "explanation": "Imaginez un magasin qui possède 10 produits en stock. Une livraison en apporte 20 de plus. Ce programme calcule la nouvelle quantité et l’affiche dans la console. Un code propre exprime cette règle métier avec des noms qui indiquent clairement ce que représente chaque valeur.",
       "bullets": [
-        "Utilisez PascalCase pour les classes et camelCase pour les variables et méthodes.",
-        "Les constantes static final ne peuvent pas être réaffectées.",
-        "Les espaces autour des opérateurs améliorent la lisibilité."
+        "Lignes 1 à 3 : public class Main contient le programme. Java entre dans la méthode main et exécute les instructions entre ses accolades de haut en bas.",
+        "Ligne 4 — int stockQuantity = 10; déclare une variable appelée stockQuantity. int représente un nombre entier et = lui affecte la valeur initiale 10. Imaginez une boîte étiquetée qui contient le stock actuel.",
+        "Ligne 5 — int addedQuantity = 20; crée une autre variable entière contenant le nombre de produits reçus : 20.",
+        "Ligne 6 — int totalStock = stockQuantity + addedQuantity; lit les deux valeurs précédentes, additionne 10 + 20 et stocke le résultat 30 dans totalStock. Les variables d’origine ne changent pas.",
+        "Ligne 7 — System.out.println(\"Stock: \" + totalStock); affiche le libellé et la valeur calculée. Ici + combine le texte et le nombre (concaténation) : la console affiche Stock: 30.",
+        "Pourquoi totalStock ? Ce nom explique ce que représente 30. Un nom comme x masquerait le sens métier. C’est un exemple de code propre.",
+        "Conventions de nommage : les classes utilisent PascalCase (Main, ProductStock). Les variables et méthodes utilisent camelCase (stockQuantity, addedQuantity, calculateStock). Java distingue les majuscules des minuscules.",
+        "Utilisez = pour affecter une valeur et + pour additionner des nombres. Pour calculer directement à côté du texte, utilisez les parenthèses : \"Stock: \" + (10 + 20). Sans parenthèses, \"Stock: \" + 10 + 20 produit Stock: 1020.",
+        "Constantes : une valeur qui ne doit jamais changer peut être déclarée static final et nommée en UPPER_SNAKE_CASE, comme MAX_STOCK. Cet exemple utilise des variables ordinaires car le stock peut changer.",
+        "Les espaces autour de = et +, les noms explicites et une instruction par ligne améliorent la lisibilité. Essayez l’exemple, modifiez les quantités de départ et prévoyez le résultat avant de l’exécuter."
       ],
       "task": "Créez stockQuantity = 25 et addedQuantity = 15. Affichez Stock: 40."
     },
