@@ -227,3 +227,24 @@ html[data-theme="dark"] .project-status,html[data-theme="dark"] .new-file-form{b
 html[data-theme="dark"] .new-file-form input{background:#152133;border-color:#526984;color:#e0edf7}
 html[data-theme="dark"] .file-error{color:#fecaca;background:#4b2630}
 @media(max-width:650px){.project-toolbar .code-copy{font-size:11px;padding:7px 8px;margin-right:5px}.file-tab{padding:10px;font-size:12px}.project-toolbar{gap:4px}.project-hint{font-size:12px}}
+
+/* Copy and expand controls are above full-width project file tabs. */
+.project-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px}
+.active-file-label{min-width:0;overflow-wrap:anywhere;flex:1}
+.active-file-label i{flex-shrink:0}
+.code-action-buttons{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.project-actions .code-copy{margin:0}
+.expand-code,.close-code{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.project-tab-bar{display:flex;min-width:0;background:#e8edf2;border-bottom:1px solid #cbd8e0}
+.project-tab-bar .project-file-tabs{width:100%}
+html[data-theme="dark"] .project-tab-bar{background:#28394d;border-color:#415570}
+.project-code-dialog{position:fixed;inset:0;width:min(96vw,1220px);height:min(90vh,950px);height:min(90dvh,950px);max-width:96vw;max-height:90vh;max-height:90dvh;margin:auto;padding:0;border:1px solid #b6c6d2;border-radius:12px;overflow:hidden;background:#fcfdff;color:var(--ink);box-shadow:0 24px 80px #07101e60}
+.project-code-dialog[open]{display:flex;flex-direction:column}
+.project-code-dialog::backdrop{background:rgba(7,15,27,.72)}
+.project-code-dialog .project-actions,.project-code-dialog .project-tab-bar{flex-shrink:0}
+.expanded-code-title{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere;font-size:13px}
+.expanded-code-title span{font-size:11px;font-weight:500}
+.expanded-code-body{flex:1;min-height:0;overflow:auto}
+.project-code-dialog .expanded-code-body .code-pre{min-height:100%;font-size:15px;line-height:1.65;overflow:auto}
+html[data-theme="dark"] .project-code-dialog{background:#152133;color:#dce8f3;border-color:#526984}
+@media(max-width:650px){.project-actions{gap:5px;padding:8px}.project-actions .code-copy{padding:7px 8px;font-size:11px}.project-code-dialog{width:96vw;max-width:96vw;height:92vh;height:92dvh;max-height:92dvh;border-radius:8px}.project-code-dialog .expanded-code-body .code-pre{font-size:13px}}

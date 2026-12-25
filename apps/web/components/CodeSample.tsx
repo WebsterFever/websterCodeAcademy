@@ -1,6 +1,6 @@
 'use client';
 
-import {useId,useMemo,useState} from 'react';
+import {useEffect,useId,useMemo,useRef,useState} from 'react';
 import type {JavaFile} from '@/lib/project';
 import FileTabs from './FileTabs';
 import {javaLanguage} from '@codemirror/lang-java';
@@ -38,6 +38,16 @@ export default function CodeSample({files,label='Example project'}:{files:JavaFi
     const {code,name}=files[index];
     const lines=useMemo(()=>colorize(code.trimEnd(),'java'),[code]);
     const [feedback,setFeedback]=useState('');
+    const [expanded,setExpanded]=useState(false);
+    const dialogRef=useRef<HTMLDialogElement>(null);
+    const expandRef=useRef<HTMLButtonElement>(null);
+
+    useEffect(()=>{
+        const dialog=dialogRef.current;
+        if(expanded&&dialog&&!dialog.open)dialog.showModal();
+    },[expanded]);
+
+    function selectFile(file:string){setActive(file);setFeedback('');}
     async function copy(){
         try{
             await navigator.clipboard.writeText(code);
@@ -46,14 +56,52 @@ export default function CodeSample({files,label='Example project'}:{files:JavaFi
             setFeedback('Select and copy the code.');
         }
     }
-    return <div className="code-sample">
-        <div className="code-toolbar project-toolbar">
-            <FileTabs files={files} active={name} prefix={prefix} label={label+' files'} onSelect={name=>{setActive(name);setFeedback('');}}/>
-            <button className="code-copy" type="button" onClick={copy} aria-label={'Copy '+name}>▣ {feedback||'Copy code'}</button>
-            <span className="sr-only" aria-live="polite">{feedback}</span>
-        </div>
-        <pre id={prefix+'-panel'} role="tabpanel" aria-labelledby={prefix+'-tab-'+index} className="code-pre" tabIndex={0}><code>
+    function close(){
+        dialogRef.current?.close();
+    }
+    function onClose(){
+        setExpanded(false);
+        expandRef.current?.focus();
+    }
+    function renderCode(id:string){
+        return <pre id={id+'-panel'} role="tabpanel" aria-labelledby={id+'-tab-'+index} className="code-pre" tabIndex={0}><code>
             {lines.map((line,index)=><span className="code-line" key={index}><span className="code-line-number" aria-hidden="true">{index+1}</span><span className="code-line-text">{line.map((part,i)=><span key={i} className={part.style}>{part.text}</span>)}</span></span>)}
-        </code></pre>
+        </code></pre>;
+    }
+    function copyButton(){
+        return <button className="code-copy" type="button" onClick={copy} aria-label={'Copy '+name}>▣ {feedback||'Copy code'}</button>;
+    }
+    return <div className="code-sample">
+        <div className="code-toolbar project-toolbar project-actions">
+            <span className="active-file-label"><i aria-hidden="true"/>{name}</span>
+            <div className="code-action-buttons">
+                {copyButton()}
+                <button ref={expandRef} className="code-copy expand-code" type="button" onClick={()=>setExpanded(true)} aria-label="Expand code viewer" aria-haspopup="dialog" aria-expanded={expanded} aria-controls={prefix+'-dialog'}>
+                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg> Expand
+                </button>
+            </div>
+            {!expanded&&<span className="sr-only" aria-live="polite">{feedback}</span>}
+        </div>
+        <div className="project-tab-bar">
+            <FileTabs files={files} active={name} prefix={prefix} label={label+' files'} onSelect={selectFile}/>
+        </div>
+        {renderCode(prefix)}
+
+        <dialog ref={dialogRef} id={prefix+'-dialog'} className="project-code-dialog code-sample" aria-labelledby={prefix+'-dialog-title'} onClose={onClose}>
+            {expanded&&<>
+                <div className="code-toolbar project-toolbar project-actions">
+                    <div className="expanded-code-title"><strong id={prefix+'-dialog-title'}>{label}</strong><span>{name}</span></div>
+                    <div className="code-action-buttons">
+                        {copyButton()}
+                        <button className="code-copy close-code" type="button" onClick={close} aria-label="Close expanded code viewer">✕ Close</button>
+                    </div>
+                    <span className="sr-only" aria-live="polite">{feedback}</span>
+                </div>
+                <div className="project-tab-bar">
+                    <FileTabs files={files} active={name} prefix={prefix+'-expanded'} label={label+' files in expanded viewer'} onSelect={selectFile}/>
+                </div>
+                <div className="expanded-code-body">{renderCode(prefix+'-expanded')}</div>
+            </>}
+        </dialog>
     </div>;
 }
