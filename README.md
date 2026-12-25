@@ -32,7 +32,7 @@ To enable **real Java** locally without a Vercel account, start Docker Desktop, 
 
 ## What is included
 - 76 original Java roadmap and backend engineering lessons across 11 modules: syntax/types/control flow, OOP, collections, functional programming, concurrency, Spring Boot and database access, testing and logging.
-- 56 hands-on single-file exercises (remaining lessons are guided local projects), code examples, expected output, hints through explanations and solutions.
+- 56 hands-on single-file exercises (remaining lessons are guided local projects), professionally formatted Java examples and solutions with Eclipse-inspired syntax highlighting, line numbers, copy buttons, expected output and explanations.
 - Browser editor with Java syntax highlighting, line numbers, bracket matching, indentation, autocomplete and Ctrl/Cmd+Enter, plus input/output terminal, compiler/runtime errors, reset and exercise checks.
 - Register, login and logout, saved progress per user in PostgreSQL; local code drafts stay in the browser.
 - Responsive landing page, course navigation and study workspace. Python, JavaScript, TypeScript, SQL and C# are future courses, not yet implemented.
@@ -86,9 +86,11 @@ The output check is a learning aid, not a secure certification/grading system. T
 
 ## Verification of the first release
 - Frontend TypeScript production build and NestJS TypeScript build passed.
-- Seven course and runner-input tests passed. All 56 exercise solutions and all 24 new runnable examples were compiled and executed using Java 21 (80/80 checks). Guided Spring Boot and PostgreSQL projects are local workshops rather than browser-compiled examples.
+- Seven course and runner-input tests passed. All 56 formatted exercise solutions and all 56 formatted runnable examples were compiled and executed using Java 21 (112/112 checks). Guided Spring Boot and PostgreSQL projects are local workshops rather than browser-compiled examples.
 - Isolated PostgreSQL integration: registration, duplicate email, login, session authorization, user-specific progress, quota enforcement and logout passed; browser signup/navigation/editor checks passed at desktop and mobile widths.
 - [Live development beta](https://webster-code-academy.vercel.app/) is deployed on Vercel. Dedicated NestJS and PostgreSQL services are running on Railway; database connectivity was verified with the API health endpoint. The database has no public TCP proxy.
 - An end-to-end cloud verification on December 25, 2026 passed: account registration, authenticated session, actual Java 21 compilation and execution, expected output validation, persisted lesson progress, compilation errors, logout and revoked session. The Java snapshot uses a separate short-lived network-disabled sandbox.
 - The Java snapshot expires after inactivity; check its reported expiration and recreate it with npm run prepare:java before it expires, then update JAVA_SNAPSHOT_ID and redeploy. Do not expose tokens or database passwords.
 - Railway API is connected to GitHub main for automatic backend deployments. The current frontend was deployed from the web source on GitHub; link the Vercel project to the same repository with root apps/web for automatic future frontend deployments. Personal development beta only: use a suitable commercial hosting plan before monetization.
+
+Formatting new lessons: in apps/web, run `npm run format:lessons` then `npm run test:java`. The formatter preserves lesson IDs, business requirements, expected output and non-Java guides.
