@@ -68,7 +68,7 @@ export default function CodeSample({files,label}:{files:JavaFile[];label?:string
         expandRef.current?.focus();
     }
     function renderCode(id:string){
-        return <pre id={id+'-panel'} role="tabpanel" aria-labelledby={id+'-tab-'+index} className="code-pre" tabIndex={0}><code>
+        return <pre id={id+'-panel'} role="tabpanel" aria-labelledby={id+'-tab-'+index} className="code-pre" style={{WebkitTextSizeAdjust:'none',textSizeAdjust:'none'}} tabIndex={0}><code>
             {lines.map((line,index)=><span className="code-line" key={index}><span className="code-line-number" aria-hidden="true">{index+1}</span><span className="code-line-text">{line.map((part,i)=><span key={i} className={part.style}>{part.text}</span>)}</span></span>)}
         </code></pre>;
     }
