@@ -19,6 +19,18 @@ function EditorLoading(){const {t}=useLocale();return <div className="editor-loa
 const Editor=dynamic(()=>import('@uiw/react-codemirror'),{ssr:false,loading:EditorLoading});
 const extensions=[java()];
 const clone=(files:JavaFile[])=>files.map(file=>({...file}));
+type IdeFocus='inline'|'ide'|'files'|'editor'|'input'|'console';
+type PanelFocus=Exclude<IdeFocus,'inline'|'ide'>;
+
+function ExpandControl({label,expanded,onClick,showText=false}:{label:string;expanded:boolean;onClick:()=>void;showText?:boolean}){
+    const {t}=useLocale();
+    return <button type="button" className="ide-expand-control" onClick={onClick} aria-label={label} title={label} aria-expanded={expanded}>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d={expanded?'M3 8h5V3m13 5h-5V3M3 16h5v5m13-5h-5v5':'M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5'}/>
+        </svg>
+        {showText&&<span>{t(expanded?'restore':'expand')}</span>}
+    </button>;
+}
 
 export default function Workspace({lesson,navigation}:{lesson:Lesson;navigation:CourseNavigation}){
     const {t}=useLocale();
@@ -41,6 +53,14 @@ export default function Workspace({lesson,navigation}:{lesson:Lesson;navigation:
     const [newFilename,setNewFilename]=useState('');
     const [fileError,setFileError]=useState<MessageKey|''>('');
     const inFlight=useRef(false);
+    const ideRef=useRef<HTMLDialogElement>(null);
+    const openerRef=useRef<HTMLElement|null>(null);
+    const panelReturn=useRef<'inline'|'ide'>('inline');
+    const normalScroll=useRef(0);
+    const normalPageScroll=useRef(0);
+    const fullScroll=useRef(0);
+    const [ideFocus,setIdeFocus]=useState<IdeFocus>('inline');
+    const expanded=ideFocus!=='inline';
     const index=lessons.findIndex(l=>l.id===lesson.id);
     const count=completed.filter(x=>lessons.some(l=>l.id===x)).length;
     const percent=Math.round(count/lessons.length*100);
@@ -80,6 +100,55 @@ export default function Workspace({lesson,navigation}:{lesson:Lesson;navigation:
         window.addEventListener('pageshow',onPageShow);
         return()=>{cancelled=true;document.removeEventListener('visibilitychange',onVisible);window.removeEventListener('pageshow',onPageShow);};
     },[lesson.id,storageKey]);
+
+    // Keep the same editor and its undo history mounted throughout every layout.
+    // Native dialog modal mode supplies background inertness and keyboard focus containment.
+    useEffect(()=>{
+        if(!expanded)return;
+        const old=document.body.style.overflow;
+        document.body.style.overflow='hidden';
+        return()=>{document.body.style.overflow=old;};
+    },[expanded]);
+
+    function restoreIde(){
+        const dialog=ideRef.current;
+        if(!dialog)return;
+        dialog.close();
+        dialog.setAttribute('open','');
+        setIdeFocus('inline');
+        requestAnimationFrame(()=>{dialog.scrollTop=normalScroll.current;openerRef.current?.focus({preventScroll:true});window.scrollTo({top:normalPageScroll.current,behavior:'instant'});});
+    }
+
+    function openIde(mode:Exclude<IdeFocus,'inline'>){
+        const dialog=ideRef.current;
+        if(!dialog)return;
+        if(ideFocus==='inline'){
+            openerRef.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
+            normalScroll.current=dialog.scrollTop;
+            normalPageScroll.current=window.scrollY;
+            dialog.close();
+            dialog.showModal();
+        }
+        setIdeFocus(mode);
+        requestAnimationFrame(()=>{dialog.scrollTop=0;dialog.querySelector<HTMLElement>('[data-maximize-header] button')?.focus({preventScroll:true});});
+    }
+
+    function togglePanel(panel:PanelFocus){
+        if(ideFocus===panel){
+            if(panelReturn.current==='ide'){
+                setIdeFocus('ide');
+                requestAnimationFrame(()=>{if(ideRef.current)ideRef.current.scrollTop=fullScroll.current;});
+            }else restoreIde();
+        }else{
+            panelReturn.current=ideFocus==='inline'?'inline':'ide';
+            fullScroll.current=ideRef.current?.scrollTop||0;
+            openIde(panel);
+        }
+    }
+    function panelButton(panel:PanelFocus,label:MessageKey){
+        const active=ideFocus===panel;
+        return <ExpandControl label={t(active?'restorePanel':'expandPanel',{panel:t(label)})} expanded={active} onClick={()=>togglePanel(panel)}/>;
+    }
 
     function persist(next:JavaFile[],selected:string){
         filesRef.current=next;
@@ -188,13 +257,19 @@ export default function Workspace({lesson,navigation}:{lesson:Lesson;navigation:
                 {index<lessons.length-1&&<Link className="primary" href={'/learn/'+lessons[index+1].id}>{t('nextLesson')} →</Link>}
             </div>
         </section>
-        <section id="practice" className="ide" aria-label="Java coding IDE">
+        <dialog ref={ideRef} id="practice" open className={'ide ide-shell '+(expanded?'ide-expanded':'')} data-focus={ideFocus}
+            role={expanded?'dialog':'region'} aria-modal={expanded||undefined} aria-label={t('codePlayground')}
+            onCancel={event=>{event.preventDefault();restoreIde();}}>
             <div className="ide-header"><div><span className="live">● JAVA 21</span><h2>{t('codePlayground')}</h2></div>
-                <button className="secondary small" onClick={()=>loadProject(lesson.starter,'projectReset')}>↺ {t('reset')}</button>
+                <div className="ide-header-actions" data-maximize-header>
+                    <ExpandControl label={t(expanded?'restoreIde':'expandIde')} expanded={expanded} onClick={()=>expanded?restoreIde():openIde('ide')} showText/>
+                    <button className="secondary small" onClick={()=>loadProject(lesson.starter,'projectReset')}>↺ {t('reset')}</button>
+                </div>
             </div>
             <div className="ide-project-workspace">
                 <div className="ide-file-explorer">
                     <div className="ide-project-toolbar">
+                        {panelButton('files','projectFiles')}
                         <button type="button" className="new-file-button" aria-expanded={newFileOpen} onClick={()=>{setNewFileOpen(!newFileOpen);setFileError('');}} title={t('newJavaFile')}>{t('addFile')}</button>
                     </div>
                     {newFileOpen&&<form className="new-file-form" onSubmit={addFile}><label htmlFor="new-java-file">{t('newJavaFile')}</label><input id="new-java-file" value={newFilename} onChange={e=>setNewFilename(e.target.value)} placeholder="Person.java" maxLength={69}/><button type="submit" className="secondary small">{t('add')}</button></form>}
@@ -202,17 +277,17 @@ export default function Workspace({lesson,navigation}:{lesson:Lesson;navigation:
                     <FileTabs files={files} active={current.name} onSelect={selectFile} prefix={tabPrefix} label={t('editableProjectFiles')}/>
                 </div>
                 <div className="ide-file-editor">
-                    <div className="project-status"><span>{current.name} · {t(files.length===1?'fileCountOne':'fileCount',{count:files.length})}</span>{current.name!=='Main.java'&&<button type="button" className="text-button remove-file" onClick={removeFile}>{t('removeFile')}</button>}</div>
+                    <div className="project-status"><span>{current.name} · {t(files.length===1?'fileCountOne':'fileCount',{count:files.length})}</span><div className="ide-panel-actions">{current.name!=='Main.java'&&<button type="button" className="text-button remove-file" onClick={removeFile}>{t('removeFile')}</button>}{panelButton('editor','codeEditor')}</div></div>
                     <div id={tabPrefix+'-panel'} role="tabpanel" aria-labelledby={tabPrefix+'-tab-'+activeIndex} onKeyDown={e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();void run();}}} className="editor-area">
-                        <Editor key={current.name} value={current.code} theme={theme==="dark"?oneDark:"light"} extensions={extensions} onChange={value=>updateCode(current.name,value)} height="360px" basicSetup={{lineNumbers:true,foldGutter:true,highlightActiveLine:true,autocompletion:true,bracketMatching:true,closeBrackets:true}} aria-label={t('sourceCode',{name:current.name})}/>
+                        <Editor key={current.name} value={current.code} theme={theme==="dark"?oneDark:"light"} extensions={extensions} onChange={value=>updateCode(current.name,value)} height={ideFocus==='editor'?'max(300px,65dvh)':ideFocus==='ide'?'clamp(360px,52dvh,760px)':'360px'} basicSetup={{lineNumbers:true,foldGutter:true,highlightActiveLine:true,autocompletion:true,bracketMatching:true,closeBrackets:true}} aria-label={t('sourceCode',{name:current.name})}/>
                     </div>
                 </div>
             </div>
             <div className="run-controls"><button className="run" disabled={running} onClick={()=>run()}>{running?'◌ '+t('running'):'▶ '+t('runProject')}</button><button className="check" disabled={running} onClick={()=>run(true)}>✓ {t('checkExercise')}</button><span>Ctrl / ⌘ + Enter</span></div>
-            <label className="stdin-label">{t('standardInput')} <span>{t('optional')}</span><textarea value={input} onChange={e=>setInput(e.target.value)} rows={2} maxLength={4000} placeholder={t('enterInput')}/></label>
+            <div className="stdin-label ide-input-panel"><div className="ide-input-heading"><label htmlFor={tabPrefix+'-input'}>{t('standardInput')} <span>{t('optional')}</span></label>{panelButton('input','standardInput')}</div><textarea id={tabPrefix+'-input'} value={input} onChange={e=>setInput(e.target.value)} rows={2} maxLength={4000} placeholder={t('enterInput')}/></div>
             {error&&<p role="alert" className="error">{displayMessage(error,t)}</p>}
-            <div className="console-title"><span>{t('terminalOutput')}</span><button onClick={()=>{setOutput('');setRunStatus('');}} className="text-button">{t('clear')}</button></div>
-            <pre className="console" aria-live="polite">{displayMessage(output,t)}</pre><div className="console-status" role="status">{t(runStatus||'ready')}{completed.includes(lesson.id)&&<span> · {t('lessonCompleted')}</span>}</div>
-        </section>
+            <div className="ide-terminal"><div className="console-title"><span>{t('terminalOutput')}</span><div className="ide-panel-actions"><button onClick={()=>{setOutput('');setRunStatus('');}} className="text-button">{t('clear')}</button>{panelButton('console','terminalOutput')}</div></div>
+            <pre className="console" aria-live="polite" tabIndex={0}>{displayMessage(output,t)}</pre><div className="console-status" role="status">{t(runStatus||'ready')}{completed.includes(lesson.id)&&<span> · {t('lessonCompleted')}</span>}</div></div>
+        </dialog>
     </main>;
 }

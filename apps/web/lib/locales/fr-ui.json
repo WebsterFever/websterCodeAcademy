@@ -171,5 +171,11 @@
   "progressNotSaved":"Le code est correct, mais la progression n’a pas pu être enregistrée.",
   "executionUnavailable":"Exécution indisponible",
   "loadingEditor":"Ouverture de l’éditeur…",
-  "sourceCode":"Code source de {name}"
+  "sourceCode":"Code source de {name}",
+  "restore": "Réduire",
+  "expandIde": "Agrandir l’IDE",
+  "restoreIde": "Réduire l’IDE",
+  "expandPanel": "Agrandir : {panel}",
+  "restorePanel": "Réduire : {panel}",
+  "codeEditor": "Éditeur de code"
 }

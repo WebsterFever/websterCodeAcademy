@@ -171,5 +171,11 @@
   "progressNotSaved": "Il codice ha superato la verifica ma non è stato possibile salvare i progressi.",
   "executionUnavailable": "Esecuzione non disponibile",
   "loadingEditor": "Apertura dell'editor…",
-  "sourceCode": "Codice sorgente di {name}"
+  "sourceCode": "Codice sorgente di {name}",
+  "restore": "Ripristina",
+  "expandIde": "Espandi l’IDE",
+  "restoreIde": "Ripristina l’IDE",
+  "expandPanel": "Espandi: {panel}",
+  "restorePanel": "Ripristina: {panel}",
+  "codeEditor": "Editor di codice"
 }

@@ -434,3 +434,53 @@ html:lang(pt) .landing-hero h1.landing-headline{font-size:clamp(26px,8.9cqi,62px
 html:lang(de) .landing-hero h1.landing-headline{font-size:clamp(26px,8.9cqi,62px)}
 @media(max-width:360px){html:lang(es) .landing-hero h1.landing-headline{font-size:clamp(23px,8.4cqi,60px)}}
 .landing-locked-project h2,.landing-section-heading h2,.landing-final h2{text-wrap:balance}
+
+/* The actual editable IDE is the same native dialog in inline and modal modes.
+   No duplicated editor or reset of the current project when changing focus. */
+dialog.ide-shell{margin:0;padding:0;width:auto;max-width:none;max-height:none;border-top:0;border-right:0;border-bottom:0;inset:auto;box-sizing:border-box;justify-self:stretch}
+dialog.ide-shell[open]{display:block}
+.ide-header{gap:8px;flex-wrap:wrap}
+.ide-header-actions,.ide-panel-actions,.ide-input-heading{display:flex;align-items:center;gap:7px;min-width:0}
+.ide-header-actions{flex-wrap:wrap;margin-left:auto;justify-content:flex-end}
+.ide-input-heading{justify-content:space-between}
+.ide-expand-control{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex-shrink:0;min-height:30px;min-width:30px;padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:#fff;color:#24586a;font-size:12px;font-weight:700;line-height:1.3;white-space:nowrap}
+.ide-expand-control:hover{background:#e5f4f0;color:#075f52}
+.ide-expand-control svg{flex-shrink:0}
+html[data-theme="dark"] .ide-expand-control{background:#26384d;border-color:#526984;color:#a8eedb}
+html[data-theme="dark"] .ide-expand-control:hover{background:#31506a;color:#c1ffee}
+.ide-project-toolbar{gap:4px;justify-content:space-between;padding:6px}
+.ide-project-toolbar .new-file-button{margin-right:0}
+.ide-file-editor .project-status>span{min-width:0;overflow-wrap:anywhere}
+.ide-terminal{min-width:0}
+.ide-terminal .console-title{gap:6px}
+.workspace>dialog.ide-shell.ide-expanded{position:fixed;inset:0;margin:0;width:100%;height:100vh;height:100dvh;max-width:100vw;max-height:100dvh;min-height:0;overflow:auto;border:0;border-radius:0;display:flex;flex-direction:column;overscroll-behavior:contain;scrollbar-gutter:auto}
+.ide-expanded::backdrop{background:#0a1424c9}
+.ide-expanded .ide-header{position:sticky;top:0;z-index:4;flex-shrink:0;padding:14px 20px}
+.ide-expanded .ide-project-workspace{grid-template-columns:minmax(180px,235px) minmax(0,1fr);flex-shrink:0}
+.ide-expanded .ide-file-explorer{max-height:calc(52dvh + 45px)}
+.ide-expanded .ide-file-editor{min-width:0}
+.ide-expanded .ide-input-panel,.ide-expanded .run-controls,.ide-expanded .ide-terminal{flex-shrink:0}
+.ide-expanded .editor-area{font-size:15px}
+.ide-expanded .ide-terminal .console{max-height:45dvh}
+.ide-expanded .project-file-tabs{max-height:none}
+.ide-expanded[data-focus="files"] .ide-project-workspace{display:block;flex:1;min-height:0}
+.ide-expanded[data-focus="files"] .ide-file-explorer{max-height:none;overflow:visible;border:0;height:100%}
+.ide-expanded[data-focus="files"] .file-tab{font-size:15px;padding:14px 18px}
+.ide-expanded[data-focus="files"] .ide-file-editor,.ide-expanded[data-focus="files"] .run-controls,.ide-expanded[data-focus="files"] .ide-input-panel,.ide-expanded[data-focus="files"] .ide-terminal{display:none}
+.ide-expanded[data-focus="editor"] .ide-project-workspace{display:block}
+.ide-expanded[data-focus="editor"] .ide-file-explorer,.ide-expanded[data-focus="editor"] .ide-input-panel{display:none}
+.ide-expanded[data-focus="input"] .ide-project-workspace,.ide-expanded[data-focus="console"] .ide-project-workspace,.ide-expanded[data-focus="console"] .ide-input-panel{display:none}
+.ide-expanded[data-focus="input"] .ide-input-panel textarea{min-height:40dvh;font-size:16px}
+.ide-expanded[data-focus="console"] .ide-terminal{display:flex;flex-direction:column;flex:1;min-height:0}
+.ide-expanded[data-focus="console"] .ide-terminal .console{flex:1;min-height:40dvh;max-height:none;font-size:15px}
+@media(max-width:650px){
+  dialog.ide-shell{width:100%;border-left:0;border-top:1px solid var(--line)}
+  .ide-expanded .ide-header{padding:10px 12px}
+  .ide-expanded .ide-project-workspace{grid-template-columns:minmax(0,1fr)}
+  .ide-expanded .ide-file-explorer{max-height:none;border-right:0}
+  .ide-expanded .editor-area{font-size:13px}
+  .ide-expand-control{min-height:34px;min-width:34px}
+  .ide-header-actions{gap:5px}
+}
+.ide-project-toolbar,.ide-panel-actions,.ide-shell .run-controls{flex-wrap:wrap}
+.ide-project-toolbar .new-file-button{max-width:100%;white-space:normal}

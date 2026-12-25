@@ -171,5 +171,11 @@
 "progressNotSaved":"Der Code hat die Prüfung bestanden, aber der Fortschritt konnte nicht gespeichert werden.",
 "executionUnavailable":"Ausführung nicht verfügbar",
 "loadingEditor":"Editor wird geöffnet…",
-"sourceCode":"Quellcode von {name}"
+"sourceCode":"Quellcode von {name}",
+  "restore": "Verkleinern",
+  "expandIde": "IDE vergrößern",
+  "restoreIde": "IDE verkleinern",
+  "expandPanel": "{panel} vergrößern",
+  "restorePanel": "{panel} verkleinern",
+  "codeEditor": "Code-Editor"
 }

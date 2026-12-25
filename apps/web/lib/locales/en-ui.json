@@ -171,5 +171,11 @@
   "progressNotSaved":"Code passed, but progress could not be saved.",
   "executionUnavailable":"Execution unavailable",
   "loadingEditor":"Opening editor…",
-  "sourceCode":"{name} source code"
+  "sourceCode":"{name} source code",
+  "restore": "Restore",
+  "expandIde": "Expand IDE",
+  "restoreIde": "Restore IDE",
+  "expandPanel": "Expand {panel}",
+  "restorePanel": "Restore {panel}",
+  "codeEditor": "Code editor"
 }
