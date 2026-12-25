@@ -422,3 +422,15 @@ html[data-theme="dark"] .language-picker option{background:#213144;color:#e5edf6
 .landing-footer .brand-name{font-size:17px}.landing-footer .brand-sub{font-size:11px}
 @media(max-width:650px){.jtj-brand .brand-name{font-size:15px;letter-spacing:-.4px}.jtj-brand .brand-sub{font-size:10px;letter-spacing:.2px;margin-top:3px}}
 @media(max-width:360px){.header .jtj-brand .brand-name{font-size:13px}.header .jtj-brand .brand-sub{font-size:9px}.header .jtj-mark{width:29px;height:29px}.header .jtj-mark svg{width:23px;height:23px}}
+
+/* Balance the translated headline inside its own column, not the viewport. */
+.landing-hero-copy{container-type:inline-size;min-width:0}
+.landing-hero h1.landing-headline{font-size:clamp(27px,9.2cqi,64px);line-height:1.09;letter-spacing:-.035em;max-width:100%;text-wrap:balance}
+.landing-headline>span{display:block;text-wrap:balance}
+.landing-hero h1 .headline-main{color:inherit}
+.landing-hero h1 .headline-accent{color:#ffbd7c}
+html:lang(es) .landing-hero h1.landing-headline{font-size:clamp(26px,8.4cqi,60px)}
+html:lang(pt) .landing-hero h1.landing-headline{font-size:clamp(26px,8.9cqi,62px)}
+html:lang(de) .landing-hero h1.landing-headline{font-size:clamp(26px,8.9cqi,62px)}
+@media(max-width:360px){html:lang(es) .landing-hero h1.landing-headline{font-size:clamp(23px,8.4cqi,60px)}}
+.landing-locked-project h2,.landing-section-heading h2,.landing-final h2{text-wrap:balance}

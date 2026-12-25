@@ -40,7 +40,7 @@ export default async function Home(){
    <div className="landing-hero-inner">
     <div className="landing-hero-copy">
      <span className="landing-kicker"><i/> {t('heroKicker')}</span>
-     <h1>{t('heroTitle1')}<br/><span>{t('heroTitle2')}</span></h1>
+     <h1 className="landing-headline"><span className="headline-main">{t('heroTitle1')}</span>{' '}<span className="headline-accent">{t('heroTitle2').replace(' ', '\u00a0')}</span></h1>
      <p>{t('heroDescription')}</p>
      <div className="landing-hero-actions">
       <Link href="/learn/hello-java" prefetch={false} className="landing-primary">{t('startLearning')} <span aria-hidden="true">→</span></Link>
