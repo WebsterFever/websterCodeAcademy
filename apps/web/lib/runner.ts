@@ -10,8 +10,13 @@ async function sandboxRun(code:string,input:string):Promise<RunResult>{
  const credentials=process.env.VERCEL_TOKEN?{token:process.env.VERCEL_TOKEN,teamId:process.env.VERCEL_TEAM_ID!,projectId:process.env.VERCEL_PROJECT_ID!}:{};
  const {Sandbox}=await import('@vercel/sandbox');
  const s=await Sandbox.create({source:{type:'snapshot',snapshotId},resources:{vcpus:1},timeout:40000,persistent:false,networkPolicy:'deny-all',...credentials});
- try{await s.writeFiles([{path:'Main.java',content:Buffer.from(code)},{path:'input.txt',content:Buffer.from(input)}]);
- const r=await s.runCommand({cmd:'bash',args:['-c',command],cwd:'/vercel/sandbox'});return result(r.exitCode,await r.stdout(),await r.stderr());}
+ try{
+ // The Ubuntu image and restored snapshots may have different working directories.
+ const cwd='/tmp/academy-run';
+ const mkdir=await s.runCommand('mkdir',['-p',cwd]);
+ if(mkdir.exitCode!==0)throw Error('Unable to prepare Java workspace');
+ await s.writeFiles([{path:cwd+'/Main.java',content:Buffer.from(code)},{path:cwd+'/input.txt',content:Buffer.from(input)}]);
+ const r=await s.runCommand({cmd:'bash',args:['-c',command],cwd});return result(r.exitCode,await r.stdout(),await r.stderr());}
  finally {await s.stop();}
 }
 async function dockerRun(code:string,input:string):Promise<RunResult>{
