@@ -19,11 +19,18 @@
   "lessons": {
     "hello-java": {
       "title": "Il metodo main e l'output nella console",
-      "explanation": "Ogni applicazione Java autonoma inizia con main. System.out.println scrive una riga nella console. In Eclipse una classe può chiamarsi ClasseMain1; in questo IDE nel browser la classe di ingresso deve essere Main.",
+      "explanation": "In questo primo programma, Java inizia chiamando il metodo main. La dichiarazione public static void main(String[] args) indica a Java come avviare il programma. In Eclipse la classe può chiamarsi ClasseMain1; in questo IDE nel browser, la classe di ingresso deve chiamarsi Main, in Main.java.",
       "bullets": [
-        "public class Main identifica la classe di ingresso.",
-        "static permette di eseguire main senza creare un oggetto.",
-        "println stampa il testo e passa alla riga successiva."
+        "public: rende la classe o il metodo accessibile ad altre parti del codice. Java può chiamare questo metodo main pubblico.",
+        "class Main: dichiara una classe chiamata Main, che contiene il nostro codice.",
+        "static: Java può chiamare main senza creare un oggetto Main.",
+        "void: il metodo non restituisce alcun valore.",
+        "main: il nome del metodo che Java cerca all’avvio di questo programma.",
+        "String: il tipo Java che rappresenta il testo, ad esempio \"Webster\".",
+        "[]: indica un array, che può contenere più valori. String[] è un array di testi.",
+        "args: il nome della variabile che contiene l’array. Riceve gli argomenti di testo all’avvio del programma, non il testo digitato successivamente nella console. Il nome args può essere cambiato.",
+        "Ad esempio, java Main Webster Canada assegna \"Webster\" ad args[0] e \"Canada\" ad args[1]. Senza argomenti, l’array è vuoto. Il nostro esempio non usa args.",
+        "System.out.println: stampa testo nella console e passa alla riga successiva. Le virgolette delimitano il testo; il punto e virgola termina l’istruzione. Le parentesi graffe raggruppano il codice della classe e del metodo."
       ],
       "task": "Stampa esattamente Hello, Webster!"
     },

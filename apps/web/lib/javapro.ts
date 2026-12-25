@@ -71,11 +71,18 @@ export const javaProLessons: Lesson[] = [
     "title": "The main method and console output",
     "level": "Beginner",
     "minutes": 15,
-    "explanation": "Every standalone Java application begins with main. System.out.println writes a line to the console. In Eclipse a class can be named ClasseMain1; in this browser IDE the entry class must be Main.",
+    "explanation": "In this first program, Java starts by calling the main method. The declaration public static void main(String[] args) tells Java how to start the program. In Eclipse, the class can be named ClasseMain1; in this browser IDE, the entry class must be Main, in Main.java.",
     "bullets": [
-      "public class Main identifies the entry class.",
-      "static allows main to run without creating an object.",
-      "println prints and moves to the next line."
+      "public: makes the class or method accessible to other code. Java can call this public main method.",
+      "class Main: declares a class named Main, which contains our code.",
+      "static: Java can call main without creating a Main object.",
+      "void: the method does not return a value.",
+      "main: the method name Java looks for when launching this program.",
+      "String: the Java type used to represent text, for example \"Webster\".",
+      "[]: indicates an array, which can contain multiple values. String[] is an array of text values.",
+      "args: the variable name for that array. It contains text arguments passed when starting the program, not text typed into the console afterward. The name args can be changed.",
+      "For example, running java Main Webster Canada makes args[0] equal \"Webster\" and args[1] equal \"Canada\". If no arguments are passed, the array is empty. Our example does not use args.",
+      "System.out.println: prints text to the console and then moves to the next line. Double quotes enclose text; a semicolon ends the statement. Curly braces group the class and method code."
     ],
     "example": [
       {

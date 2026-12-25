@@ -19,11 +19,18 @@
   "lessons": {
     "hello-java": {
       "title": "El método main y la salida de consola",
-      "explanation": "Toda aplicación Java independiente comienza con main. System.out.println escribe una línea en la consola. En Eclipse, una clase puede llamarse ClasseMain1; en este IDE del navegador, la clase de entrada debe llamarse Main.",
+      "explanation": "En este primer programa, Java empieza llamando al método main. La declaración public static void main(String[] args) indica a Java cómo iniciar el programa. En Eclipse, la clase puede llamarse ClasseMain1; en este IDE del navegador, la clase de entrada debe llamarse Main, en Main.java.",
       "bullets": [
-        "public class Main identifica la clase de entrada.",
-        "static permite ejecutar main sin crear un objeto.",
-        "println imprime y pasa a la siguiente línea."
+        "public: permite que otras partes del código accedan a la clase o al método. Java puede llamar a este método main público.",
+        "class Main: declara una clase llamada Main, que contiene nuestro código.",
+        "static: Java puede llamar a main sin crear un objeto Main.",
+        "void: el método no devuelve ningún valor.",
+        "main: el nombre del método que Java busca al iniciar este programa.",
+        "String: el tipo de Java que representa texto, por ejemplo \"Webster\".",
+        "[]: indica un arreglo que puede contener varios valores. String[] es un arreglo de textos.",
+        "args: el nombre de la variable que contiene el arreglo. Recibe los argumentos de texto al iniciar el programa, no el texto introducido después en la consola. El nombre args se puede cambiar.",
+        "Por ejemplo, java Main Webster Canada hace que args[0] sea \"Webster\" y args[1] sea \"Canada\". Si no se pasan argumentos, el arreglo está vacío. Nuestro ejemplo no utiliza args.",
+        "System.out.println: imprime texto en la consola y pasa a la línea siguiente. Las comillas delimitan el texto; el punto y coma termina la instrucción. Las llaves agrupan el código de la clase y del método."
       ],
       "task": "Imprime exactamente Hello, Webster!"
     },

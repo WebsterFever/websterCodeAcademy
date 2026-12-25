@@ -19,11 +19,18 @@
   "lessons": {
     "hello-java": {
       "title": "La méthode main et la sortie console",
-      "explanation": "Toute application Java autonome commence par main. System.out.println écrit une ligne dans la console. Dans Eclipse, une classe peut s’appeler ClasseMain1 ; dans cet IDE de navigateur, la classe d’entrée doit s’appeler Main.",
+      "explanation": "Dans ce premier programme, Java commence par appeler la méthode main. La déclaration public static void main(String[] args) indique à Java comment démarrer le programme. Dans Eclipse, la classe peut s’appeler ClasseMain1 ; dans cet IDE en ligne, la classe d’entrée doit s’appeler Main, dans Main.java.",
       "bullets": [
-        "public class Main identifie la classe d’entrée.",
-        "static permet à main de s’exécuter sans créer d’objet.",
-        "println affiche du texte et passe à la ligne suivante."
+        "public : rend la classe ou la méthode accessible à d’autres parties du code. Java peut appeler cette méthode main publique.",
+        "class Main : déclare une classe nommée Main, qui contient notre code.",
+        "static : Java peut appeler main sans créer d’objet Main.",
+        "void : la méthode ne renvoie aucune valeur.",
+        "main : le nom de la méthode que Java recherche au démarrage de ce programme.",
+        "String : le type Java qui représente du texte, par exemple \"Webster\".",
+        "[] : indique un tableau qui peut contenir plusieurs valeurs. String[] est un tableau de textes.",
+        "args : le nom de la variable qui contient ce tableau. Elle reçoit les arguments textuels transmis au démarrage du programme, pas le texte saisi ensuite dans la console. Le nom args peut être changé.",
+        "Par exemple, java Main Webster Canada donne args[0] = \"Webster\" et args[1] = \"Canada\". Sans argument, le tableau est vide. Notre exemple n’utilise pas args.",
+        "System.out.println : affiche du texte dans la console puis passe à la ligne suivante. Les guillemets délimitent le texte ; le point-virgule termine l’instruction. Les accolades regroupent le code de la classe et de la méthode."
       ],
       "task": "Affichez exactement Hello, Webster!"
     },
