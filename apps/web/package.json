@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "test": "node --import tsx --test lib/*.test.ts",
-    "prepare:java": "node scripts/prepare-java.mjs"
+    "prepare:java": "node scripts/prepare-java.mjs",
+    "test:java": "node --import tsx scripts/test-java.mjs"
   },
   "dependencies": {
     "@codemirror/lang-java": "^6.0.2",

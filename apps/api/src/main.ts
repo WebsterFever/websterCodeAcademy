@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS academy_run_quota (day DATE NOT NULL, scope TEXT NOT 
 @Injectable()
 class AcademyService implements OnModuleInit{
  private db=new Pool({connectionString:process.env.DATABASE_URL,max:8});
- async onModuleInit(){if(!process.env.DATABASE_URL)throw Error('DATABASE_URL is required');await this.db.query(schema);}
+ async onModuleInit(){this.db.on('error',()=>console.error('Idle database connection interrupted'));if(!process.env.DATABASE_URL)throw Error('DATABASE_URL is required');await this.db.query(schema);}
  async health(){await this.db.query('SELECT 1');return {ok:true};}
  async session(id:string){const t=randomBytes(32).toString('hex');await this.db.query("INSERT INTO academy_sessions VALUES ($1,$2,now()+interval '7 days')",[digest(t),id]);return t;}
  async register(b:any){const n=field(b?.name,80).trim();if(!n)throw new BadRequestException('Name is required');const e=email(b?.email),p=field(b?.password,128,10),id=crypto.randomUUID();

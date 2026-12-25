@@ -75,8 +75,16 @@ Browser → Next.js same-origin API → NestJS → PostgreSQL. The browser recei
 ```powershell
 cd apps/web
 npm test
+# With Java 21 installed and JAVA_HOME or PATH configured:
+npm run test:java
 npm run build
 cd ../api
 npm run build
 ```
 The output check is a learning aid, not a secure certification/grading system. The editor supports one Java source file, not every IDE feature or a full Maven/Spring runtime. Advanced lessons include instructions for local Java projects. Before commercial launch: configure the real runner and test its isolation and timeouts, review cost limits, add email verification/password recovery, distributed abuse protection, database backup/migrations, accessibility and privacy review. Billing, paid subscriptions and admin course management are not implemented yet.
+
+## Verification of the first release
+- Frontend TypeScript production build and NestJS TypeScript build passed.
+- Six automated course and runner-input tests passed. All 32 lesson solutions were compiled and executed with Java 21 and matched their expected console outputs.
+- Isolated PostgreSQL integration: registration, duplicate email, login, session authorization, user-specific progress, quota enforcement and logout passed; browser signup/navigation/editor checks passed at desktop and mobile widths.
+- [Design preview](https://webster-code-academy.vercel.app/) is live on Vercel. Railway production database/API and the Vercel Sandbox with Java snapshot are not connected; cloud execution has not been tested. The preview is for development, not commercial operation.
