@@ -31,12 +31,12 @@ Open http://localhost:3000. The API runs at http://localhost:4000/health. The in
 To enable **real Java** locally without a Vercel account, start Docker Desktop, run `docker pull eclipse-temurin:21-jdk`, set `RUNNER_MODE=docker` in apps/web/.env and restart the Next development server. Register a practice account. Open Java Tutorial, write Main.java, click Run code. Standard input is entered before execution. This local Docker mode is for your workstation only; production deliberately rejects it.
 
 ## What is included
-- 61 original Java roadmap and backend engineering lessons across 10 modules: syntax/types/control flow, OOP, collections, functional programming, concurrency, Spring Boot and database access, testing and logging.
-- 52 hands-on single-file exercises (remaining lessons are guided local projects), professionally formatted Java examples and solutions with Eclipse-inspired syntax highlighting, line numbers, copy buttons, expected output and explanations.
+- The starting course follows all 15 actual JavaPro packages in order, with 48 runnable lessons. Additional practice and backend engineering are organized separately after Module 15 (108 lessons total).
+- 99 hands-on single-file exercises (remaining lessons are guided local projects), professionally formatted Java examples and solutions with Eclipse-inspired syntax highlighting, line numbers, copy buttons, expected output and explanations. Light and dark themes persist locally.
 - Browser editor with Java syntax highlighting, line numbers, bracket matching, indentation, autocomplete and Ctrl/Cmd+Enter, plus input/output terminal, compiler/runtime errors, reset and exercise checks.
 - Register, login and logout, saved progress per user in PostgreSQL; local code drafts stay in the browser.
 - Responsive landing page, course navigation and study workspace. Python, JavaScript, TypeScript, SQL and C# are future courses, not yet implemented.
-- The Java engineering track expands the roadmap with 20 practical labs using concepts from projeto-java-prod, EBAC projects and algorithm practice. JavaPro lessons link to the related packages from M01 to M15, including the two M06 packages. The examples and tasks are original Academy content; private project-specific workshops and teacher ERP code are not included. Existing retained lesson IDs and saved progress are preserved.
+- The starting curriculum in `apps/web/lib/javapro.ts` is based on reviewed source files in `projeto-java-prod/src/main/java` (source revision `ccc4091036f25e59f5234264ab68b0026e62aad5`). Every lesson maps to real source filenames through internal origin metadata. Modules 6 and 7 correspond to the two M06 source packages. Examples are adapted into standalone, original explanations and exercises; the learner studies directly inside the Academy, without links to the source repository. Earlier lessons remain as additional practice so existing IDs and progress are preserved.
 - The roadmap follows the topics in the Java roadmap the owner supplied; lesson content and exercise solutions are original. It is not a copy of W3Schools or roadmap.sh.
 
 ## Production deployment
@@ -86,7 +86,7 @@ The output check is a learning aid, not a secure certification/grading system. T
 
 ## Verification of the first release
 - Frontend TypeScript production build and NestJS TypeScript build passed.
-- Eight course and runner-input tests passed, including links to all JavaPro packages. All 52 retained exercise solutions compiled and produced their expected output on Java 21. Guided Spring Boot and PostgreSQL projects are local workshops rather than browser-compiled examples.
+- Eight course and runner-input tests passed, including ordered coverage of all 15 JavaPro packages and absence of learner-facing repository links. All 48 new examples and all 48 new solutions compiled and ran on Java 21; solutions matched expected console output. The retained earlier solutions were previously verified. Guided Spring Boot and PostgreSQL projects remain local workshops rather than browser-compiled examples.
 - Isolated PostgreSQL integration: registration, duplicate email, login, session authorization, user-specific progress, quota enforcement and logout passed; browser signup/navigation/editor checks passed at desktop and mobile widths.
 - [Live development beta](https://webster-code-academy.vercel.app/) is deployed on Vercel. Dedicated NestJS and PostgreSQL services are running on Railway; database connectivity was verified with the API health endpoint. The database has no public TCP proxy.
 - An end-to-end cloud verification on December 25, 2026 passed: account registration, authenticated session, actual Java 21 compilation and execution, expected output validation, persisted lesson progress, compilation errors, logout and revoked session. The Java snapshot uses a separate short-lived network-disabled sandbox.

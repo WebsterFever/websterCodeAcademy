@@ -52,3 +52,17 @@ for(const path of ['lib/course.ts','lib/engineering.ts']){
  let next=text;for(const patch of patches.sort((a,b)=>b.start-a.start))next=next.slice(0,patch.start)+patch.replacement+next.slice(patch.end);
  await fs.writeFile(path,next);console.log(path,statements,'code samples checked,',patches.length,'formatted');
 }
+
+// The ordered JavaPro curriculum stores complete standalone programs.
+const curriculumPath='lib/javapro.ts';
+const curriculumSource=await fs.readFile(curriculumPath,'utf8');
+const marker='export const javaProLessons: Lesson[] = ';
+const markerIndex=curriculumSource.indexOf(marker)+marker.length;
+const curriculum=JSON.parse(curriculumSource.slice(markerIndex).trim().replace(/;$/,''));
+for(const lesson of curriculum){
+  for(const property of ['example','starter','solution']) {
+    lesson[property]=await fmt(lesson[property]);
+  }
+}
+await fs.writeFile(curriculumPath,curriculumSource.slice(0,markerIndex)+JSON.stringify(curriculum,null,2)+';\n');
+console.log(curriculumPath,curriculum.length*3,'code samples formatted');

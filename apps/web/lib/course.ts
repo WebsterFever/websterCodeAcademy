@@ -1,5 +1,6 @@
-import {engineeringLessons,javaProSource} from './engineering';
-export type Lesson = {id:string; module:string; title:string; level:'Beginner'|'Intermediate'|'Advanced'; minutes:number; explanation:string; bullets:string[]; example:string; task:string; starter:string; expected:string; solution:string; input?:string; kind:'practice'|'guided'; source?:{url:string;label:string};};
+import {engineeringLessons} from './engineering';
+import {javaProLessons,javaProModules} from './javapro';
+export type Lesson = {id:string; module:string; title:string; level:'Beginner'|'Intermediate'|'Advanced'; minutes:number; explanation:string; bullets:string[]; example:string; task:string; starter:string; expected:string; solution:string; input?:string; kind:'practice'|'guided'; source?:{url:string;label:string}; origin?:{package:string;files:string[]};};
 const main=(body:string, imports='')=>imports+(imports?'\n\n':'')+'public class Main {\n    public static void main(String[] args) {\n'+body.split('\n').map(s=>'        '+s).join('\n')+'\n    }\n}';
 const l=(id:string,module:string,title:string,level:Lesson['level'],explanation:string,bullets:string[],example:string,task:string,expected:string,solution:string,imports='',input?:string):Lesson=>({id,module,title,level,minutes:12,explanation,bullets,example:main(example,imports),task,starter:main('// Write your solution here.',imports),expected,solution:main(solution,imports),input,kind:'practice'});
 const raw=(id:string,module:string,title:string,level:Lesson['level'],explanation:string,bullets:string[],example:string,task:string,expected:string,solution:string):Lesson=>({id,module,title,level,minutes:18,explanation,bullets,example,task,expected,solution,starter:main('// Write your solution here.'),kind:'practice'});
@@ -49,35 +50,19 @@ guide('api-testing',testing,'REST Assured, Cucumber and JMeter','REST Assured te
 guide('logging',testing,'Logging and observability','SLF4J is a logging facade; Logback, Log4j2 and TinyLog provide implementations. Logs help diagnose application failures, while metrics reveal aggregate behavior.', ['Use appropriate log levels.', 'Avoid logging credentials or sensitive student information.', 'Include a correlation ID to trace requests.'],'log.info("School created: id={}", schoolId);','Add useful structured logs to a local service and deliberately trigger a validation error.'),
   ...engineeringLessons,
 ];
-const javaProPackages: Record<string,string> = {
-    "hello-java": "m01_classe_mail",
-    "variables": "m02_variaveis_tipoe_operador",
-    "scope-casting": "m02_variaveis_tipoe_operador",
-    "operators": "m02_variaveis_tipoe_operador",
-    "strings": "m02_variaveis_tipoe_operador",
-    "conditionals": "m04_estruturas_condicionais_e_tomada_de_decisao_no_java",
-    "loops": "m05_estrutura_repeticao_for_e_while",
-    "arrays": "m06_array_e_matrizes_bidimensionais",
-    "methods": "m01_classe_mail",
-    "input": "m03_entradade_dados_memoria_debug",
-    "classes": "m06_introducao_poo",
-    "encapsulation": "m06_introducao_poo",
-    "static-final": "m06_introducao_poo",
-    "inheritance": "m08_heranca",
-    "interfaces": "m10_interface",
-    "overloading": "m11_polimorfismo_mais",
-    "enums-records": "m11_polimorfismo_mais",
-    "object-lifecycle": "m03_entradade_dados_memoria_debug",
-    "exceptions": "m14_exceções_exception",
-    "arraylist": "m12_lista_collection",
-    "sets-maps": "m12_lista_collection",
-    "queues-stacks": "m12_lista_collection",
-    "generics": "m12_lista_collection",
-    "lambdas": "m13_stream_collection",
-    "streams": "m13_stream_collection"
-};
-export const lessons = baseLessons.map(lesson => javaProPackages[lesson.id] && !lesson.source ? {...lesson,source:javaProSource(javaProPackages[lesson.id])} : lesson);
+// The first 15 modules follow the actual source packages in order.
+export const foundationLessons = javaProLessons;
+const previousModules = [...new Set(baseLessons.map(l => l.module))];
+const extraLessons = baseLessons
+  .filter(l => !javaProLessons.some(j => j.id === l.id))
+  .map(({source: _source, ...lesson}) => ({
+    ...lesson,
+    module: String(16 + previousModules.indexOf(lesson.module)).padStart(2, '0') + ' · ' + lesson.module.slice(5),
+  }));
+export const lessons: Lesson[] = [...foundationLessons, ...extraLessons];
 export const modules = [...new Set(lessons.map(x=>x.module))].map(name=>({name,lessons:lessons.filter(l=>l.module===name)}));
+export const foundationModules = modules.filter(m => javaProModules.some(j => j.name === m.name));
+export const additionalModules = modules.filter(m => !foundationModules.some(j => j.name === m.name));
 export const courseInfo={name:'Java',description:'From your first line of code to real backend services.',lessons:lessons.length};
 export function getLesson(id:string){return lessons.find(l=>l.id===id);}
 export const normalized=(s:string)=>s.replace(/\r\n/g,'\n').trim();
