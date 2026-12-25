@@ -177,5 +177,6 @@
   "restoreIde": "IDE verkleinern",
   "expandPanel": "{panel} vergrößern",
   "restorePanel": "{panel} verkleinern",
-  "codeEditor": "Code-Editor"
+  "codeEditor": "Code-Editor",
+  "javaFundamentals": "Java-Grundlagen"
 }

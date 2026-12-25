@@ -1,9 +1,9 @@
 import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
-import {getLesson,courseNavigation} from '@/lib/course';
+import {getLesson,courseTracks} from '@/lib/course';
 import {requireSession} from '@/lib/session';
 import {readLocale} from '@/lib/i18n-server';
-import {localizeLesson,localizeNavigation} from '@/lib/lesson-localization';
+import {localizeLesson,localizeTracks} from '@/lib/lesson-localization';
 import Workspace from '@/components/Workspace';
 
 // Never generate or cache private lessons as public static pages.
@@ -16,5 +16,5 @@ export default async function Learn({params}:{params:Promise<{lesson:string}>}){
     const lesson=getLesson(id);
     if(!lesson)notFound();
     const locale=await readLocale();
-    return <Workspace key={lesson.id} lesson={localizeLesson(lesson,locale)} navigation={localizeNavigation(courseNavigation,locale)}/>;
+    return <Workspace key={lesson.id} lesson={localizeLesson(lesson,locale)} tracks={localizeTracks(courseTracks,locale)}/>;
 }

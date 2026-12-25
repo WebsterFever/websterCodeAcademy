@@ -1,5 +1,5 @@
 import 'server-only';
-import type {Lesson,CourseNavigation} from './course-types';
+import type {Lesson,CourseNavigation,CourseTrack} from './course-types';
 import type {Locale} from './i18n';
 import fr from './locales/fr-lessons.json';
 import es from './locales/es-lessons.json';
@@ -32,4 +32,8 @@ export function localizeNavigation(navigation:CourseNavigation,locale:Locale):Co
             id:lesson.id,title:courseTranslations[locale].lessons[lesson.id].title,
         })),
     }));
+}
+
+export function localizeTracks(tracks:CourseTrack[],locale:Locale):CourseTrack[]{
+    return tracks.map(track=>({...track,modules:localizeNavigation(track.modules,locale)}));
 }

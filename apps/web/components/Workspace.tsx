@@ -5,13 +5,14 @@ import Link from 'next/link';
 import {useEffect,useId,useRef,useState} from 'react';
 import {java} from '@codemirror/lang-java';
 import {oneDark} from '@codemirror/theme-one-dark';
-import type {Lesson,CourseNavigation} from '@/lib/course-types';
+import type {Lesson,CourseTrack} from '@/lib/course-types';
 import {loginPath} from '@/lib/auth-path';
 import {request,RequestError} from '@/lib/client';
 import {MAX_FILES,validJavaFilename,validateProject,type JavaFile} from '@/lib/project';
 import {useAcademyTheme} from '@/lib/theme';
 import CodeSample from '@/components/CodeSample';
 import FileTabs from '@/components/FileTabs';
+import CourseTrackGroup from '@/components/CourseTrackGroup';
 import {useLocale} from '@/components/LocaleProvider';
 import {displayMessage,knownError,type DisplayMessage,type MessageKey} from '@/lib/i18n';
 
@@ -32,9 +33,9 @@ function ExpandControl({label,expanded,onClick,showText=false}:{label:string;exp
     </button>;
 }
 
-export default function Workspace({lesson,navigation}:{lesson:Lesson;navigation:CourseNavigation}){
+export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTrack[]}){
     const {t}=useLocale();
-    const modules=navigation;
+    const modules=tracks.flatMap(track=>track.modules);
     const lessons=modules.flatMap(m=>m.lessons);
     const {theme}=useAcademyTheme();
     const tabPrefix=useId();
@@ -229,9 +230,12 @@ export default function Workspace({lesson,navigation}:{lesson:Lesson;navigation:
                 <div className="progress-line"><span>{t('completedProgress',{completed:count,total:lessons.length})}</span><span>{percent}%</span></div>
                 <div className="progress-track"><i style={{width:percent+'%'}}/></div>
             </div>
-            <div className="side-links">{modules.map(m=><details key={m.name} open={m.name===lesson.module||undefined}><summary>{m.name}</summary>
-                {m.lessons.map(l=><Link key={l.id} className={l.id===lesson.id?'selected':''} href={'/learn/'+l.id} onClick={()=>setMobileNav(false)}><span className={completed.includes(l.id)?'done':''}>{completed.includes(l.id)?'✓':'○'}</span>{l.title}</Link>)}
-            </details>)}</div><Link className="all-courses" href="/courses">← {t('allCourseModules')}</Link>
+            <div className="side-links">{tracks.map(track=><CourseTrackGroup key={track.id} id={track.id} title={t(track.titleKey)}
+                details={t('moduleLessonCounts',{modules:track.modules.length,lessons:track.modules.reduce((n,m)=>n+m.lessons.length,0)})} variant="sidebar">
+                {track.modules.map(m=><details key={m.name} className="course-module" open={m.name===lesson.module||undefined}><summary>{m.name}</summary>
+                    {m.lessons.map(l=><Link key={l.id} className={l.id===lesson.id?'selected':''} href={'/learn/'+l.id} onClick={()=>setMobileNav(false)}><span className={completed.includes(l.id)?'done':''}>{completed.includes(l.id)?'✓':'○'}</span>{l.title}</Link>)}
+                </details>)}
+            </CourseTrackGroup>)}</div><Link className="all-courses" href="/courses">← {t('allCourseModules')}</Link>
         </aside>
         <section className="lesson" aria-labelledby="lesson-title" tabIndex={0}>
             <div className="breadcrumb"><Link href="/courses">Java</Link> / {lesson.module.slice(5)} / {t('lessonNumber',{number:index+1})}</div>

@@ -484,3 +484,36 @@ html[data-theme="dark"] .ide-expand-control:hover{background:#31506a;color:#c1ff
 }
 .ide-project-toolbar,.ide-panel-actions,.ide-shell .run-controls{flex-wrap:wrap}
 .ide-project-toolbar .new-file-button{max-width:100%;white-space:normal}
+
+/* Course tracks sit above the existing modules; future Java Advanced is a
+   separate track. Native details/summary works with touch and the keyboard. */
+.course-track-list{margin-top:24px;display:grid;gap:15px}
+.course-track{min-width:0;color:var(--ink);overflow:hidden}
+.course-track-catalog{border:1px solid var(--line);border-radius:12px;background:var(--light)}
+.course-track>.course-track-summary{display:flex;list-style:none;align-items:center;gap:11px;padding:16px 14px;cursor:pointer;background:#e5f1ed;color:var(--ink);min-width:0;font-weight:700}
+.course-track-summary::-webkit-details-marker{display:none}
+.course-track-summary::marker{content:''}
+.course-track-summary:hover{background:#d9ebe5}
+.course-track-icon{display:grid;place-items:center;flex-shrink:0;width:35px;height:35px;color:#087565;background:#d2e9e0;border-radius:8px}
+.course-track-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px;line-height:1.3;overflow-wrap:anywhere}
+.course-track-info strong{font-size:14px;color:var(--ink)}
+.course-track-info small{font-size:11px;color:var(--muted);font-weight:600}
+.course-track-chevron{flex-shrink:0;color:var(--accent-dark);transition:transform .15s}
+.course-track[open]>.course-track-summary>.course-track-chevron{transform:rotate(90deg)}
+.course-track-sidebar .course-track-content{padding-left:9px;border-left:2px solid var(--accent);margin-left:9px}
+.course-track-sidebar .course-module:last-child{border-bottom:0}
+.course-track-sidebar .course-module>summary{padding:12px 9px;overflow-wrap:anywhere}
+.course-track-sidebar .course-module>a{padding-left:16px}
+.course-track-sidebar .course-module>a.selected{padding-left:13px}
+.course-track-catalog>.course-track-summary{padding:20px;gap:14px}
+.course-track-catalog .course-track-info strong{font-size:20px}
+.course-track-catalog .course-track-info small{font-size:13px}
+.course-track-catalog .course-track-icon{width:44px;height:44px}
+.course-track-catalog>.course-track-content{padding:0 17px 17px}
+.course-track-catalog .roadmap-grid{margin-top:17px}
+html[data-theme="dark"] .course-track-catalog{background:#142233;border-color:#40546a}
+html[data-theme="dark"] .course-track>.course-track-summary{background:#213b45;color:#e7f4fa}
+html[data-theme="dark"] .course-track>.course-track-summary:hover{background:#294957}
+html[data-theme="dark"] .course-track-icon{background:#254c49;color:#a2f0d6}
+html[data-theme="dark"] .course-track-chevron{color:#79e2c4}
+@media(max-width:650px){.course-track-sidebar .course-track-summary{padding:16px 14px}.course-track-sidebar .course-track-info strong{font-size:16px}.course-track-sidebar .course-track-content{margin-left:12px}.course-track-catalog>.course-track-summary{padding:15px 12px}.course-track-catalog .course-track-info strong{font-size:18px}.course-track-catalog>.course-track-content{padding:0 10px 10px}}
