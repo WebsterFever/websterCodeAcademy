@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {safeNextPath,loginPath} from './auth-path';
 test('sign-in returns to the requested internal course route',()=>{
  assert.equal(safeNextPath('/courses'),'/courses');
+ assert.equal(loginPath('/admin'),'/login?next=%2Fadmin');
  assert.equal(safeNextPath('/learn'),'/learn');
  assert.equal(loginPath('/learn'),'/login?next=%2Flearn');
  assert.equal(safeNextPath('/learn/jp-objects#practice'),'/learn/jp-objects#practice');

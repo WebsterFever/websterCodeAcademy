@@ -9,7 +9,7 @@ import LanguageSelector from '@/components/LanguageSelector';
 import {useLocale} from '@/components/LocaleProvider';
 
 export default function Header(){
- const [user,setUser]=useState<{name:string}|null>(null);
+ const [user,setUser]=useState<{name:string;isAdmin?:boolean}|null>(null);
  const pathname=usePathname();
  const {t}=useLocale();
  useEffect(()=>{request('auth/me').then(setUser).catch(()=>setUser(null));},[]);
@@ -24,7 +24,7 @@ export default function Header(){
     <Link href="/learn" prefetch={false}>{t('headerLearn')}</Link>
     <Link href={pathname.startsWith("/learn/")?pathname+"#practice":"/learn"} prefetch={false}>{t('headerPractice')}</Link>
    </nav>
-   <div className="header-actions"><LanguageSelector/><ThemeToggle/>{user?<><span className="user-name">{user.name}</span><button onClick={logout} className="secondary">{t('signOut')}</button></>:<Link className="primary small" href="/login">{t('signIn')}</Link>}</div>
+   <div className="header-actions"><LanguageSelector/><ThemeToggle/>{user?<>{user.isAdmin&&<Link className="secondary admin-header-link" href="/admin" prefetch={false}>{t('adminDashboard')}</Link>}<span className="user-name">{user.name}</span><button onClick={logout} className="secondary">{t('signOut')}</button></>:<Link className="primary small" href="/login">{t('signIn')}</Link>}</div>
   </header>
   {pathname!=='/'&&<div className="languages"><span className="language active">☕ JAVA</span></div>}
  </>;
