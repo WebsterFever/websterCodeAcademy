@@ -2,11 +2,11 @@
 import {useEffect,useRef,useState} from 'react';
 import {useLocale} from './LocaleProvider';
 import CodeSample from './CodeSample';
-import {tutorActions,tutorLabels,type TutorAction,type TutorContext} from '@/lib/tutor-actions';
+import {tutorActionsFor,tutorLabels,type TutorAction,type TutorContext} from '@/lib/tutor-actions';
 import type {MessageKey} from '@/lib/i18n';
 import {loginPath} from '@/lib/auth-path';
 
-type Props=TutorContext&{errorTicket?:string;exercise?:boolean};
+type Props=TutorContext&{errorTicket?:string};
 const errors:Record<string,MessageKey>={notConfigured:'tutorNotConfigured',limit:'tutorLimit',runFirst:'tutorRunFirst',invalid:'tutorUnavailable',unavailable:'tutorUnavailable'};
 
 // Render only plain text and fenced Java source. Never inject model HTML,
@@ -19,7 +19,7 @@ function TutorAnswer({answer}:{answer:string}){
     })}</div>;
 }
 
-export default function TutorPanel({lessonId,source,index,errorTicket,exercise=false}:Props){
+export default function TutorPanel({lessonId,source,index,errorTicket}:Props){
     const {t}=useLocale();
     const [selected,setSelected]=useState<TutorAction|null>(null);
     const [busy,setBusy]=useState(false);
@@ -64,7 +64,7 @@ export default function TutorPanel({lessonId,source,index,errorTicket,exercise=f
         finally{if(inFlight.current===controller){inFlight.current=null;setBusy(false);}}
     }
 
-    const actions=exercise?tutorActions:tutorActions.filter(a=>a!=='exercises');
+    const actions=tutorActionsFor(source);
     return <details className="tutor-panel">
         <summary className="tutor-summary">
             <span className="tutor-symbol" aria-hidden="true">✦</span>

@@ -265,7 +265,7 @@ export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTr
             <div id="lesson-challenge" className="exercise-card"><span className="eyebrow">{t('challenge')}</span><h2>{t('practiceTitle')}</h2>
                 <p><LessonText text={lesson.task}/></p><p className="expected-label">{t('expectedOutput')}</p><pre className="expected">{lesson.expected}</pre>
                 <button className="text-button" onClick={()=>setShowSolution(!showSolution)}>{t(showSolution?'hideSolution':'showSolution')}</button>
-                <TutorPanel key={lesson.id+"-exercise"} lessonId={lesson.id} source="exercise" exercise/>
+                <TutorPanel key={lesson.id+"-exercise"} lessonId={lesson.id} source="exercise"/>
                 {showSolution&&<div className="solution-wrap"><CodeSample files={lesson.solution} label={t('solutionProjectLabel')}/><TutorPanel lessonId={lesson.id} source="solution"/></div>}
             </div>
             <div className="lesson-nav">
@@ -305,7 +305,7 @@ export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTr
             {error&&<p role="alert" className="error">{displayMessage(error,t)}</p>}
             <div className="ide-terminal"><div className="console-title"><span>{t('terminalOutput')}</span><div className="ide-panel-actions"><button onClick={()=>{setOutput('');setRunStatus('');setErrorTicket(undefined);}} className="text-button">{t('clear')}</button>{panelButton('console','terminalOutput')}</div></div>
             <pre className="console" aria-live="polite" tabIndex={0}>{displayMessage(output,t)}</pre><div className="console-status" role="status">{t(runStatus||'ready')}{completed.includes(lesson.id)&&<span> · {t('lessonCompleted')}</span>}</div></div>
-            <TutorPanel key={lesson.id+"-playground"} lessonId={lesson.id} source="playground" exercise errorTicket={errorTicket}/>
+            <TutorPanel key={lesson.id+"-playground"} lessonId={lesson.id} source="playground" errorTicket={errorTicket}/>
         </dialog>
     </main>;
 }
