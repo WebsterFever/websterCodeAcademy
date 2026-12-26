@@ -26,13 +26,13 @@
         "static: Java pode chamar main sem criar um objeto Main.",
         "void: o método não retorna nenhum valor.",
         "main: o nome do método que Java procura ao iniciar este programa.",
-        "String: o tipo Java que representa texto, por exemplo \"Webster\".",
+        "String: o tipo Java que representa texto, por exemplo \"Charlie\".",
         "[]: indica um vetor que pode conter vários valores. String[] é um vetor de textos.",
         "args: o nome da variável que contém o vetor. Ela recebe os argumentos de texto ao iniciar o programa, não o texto digitado depois no console. O nome args pode ser alterado.",
-        "Por exemplo, java Main Webster Canada faz args[0] ser \"Webster\" e args[1] ser \"Canada\". Sem argumentos, o vetor fica vazio. Nosso exemplo não utiliza args.",
+        "Por exemplo, java Main Charlie Canada faz args[0] ser \"Charlie\" e args[1] ser \"Canada\". Sem argumentos, o vetor fica vazio. Nosso exemplo não utiliza args.",
         "System.out.println: imprime texto no console e passa para a próxima linha. As aspas delimitam o texto; o ponto e vírgula encerra a instrução. As chaves agrupam o código da classe e do método."
       ],
-      "task": "Imprima exatamente Hello, Webster!"
+      "task": "Imprima exatamente Hello, Charlie!"
     },
     "jp-clean-code": {
       "title": "Código limpo e nomenclatura",

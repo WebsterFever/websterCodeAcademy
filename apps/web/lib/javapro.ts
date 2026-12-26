@@ -78,10 +78,10 @@ export const javaProLessons: Lesson[] = [
       "static: Java can call main without creating a Main object.",
       "void: the method does not return a value.",
       "main: the method name Java looks for when launching this program.",
-      "String: the Java type used to represent text, for example \"Webster\".",
+      "String: the Java type used to represent text, for example \"Charlie\".",
       "[]: indicates an array, which can contain multiple values. String[] is an array of text values.",
       "args: the variable name for that array. It contains text arguments passed when starting the program, not text typed into the console afterward. The name args can be changed.",
-      "For example, running java Main Webster Canada makes args[0] equal \"Webster\" and args[1] equal \"Canada\". If no arguments are passed, the array is empty. Our example does not use args.",
+      "For example, running java Main Charlie Canada makes args[0] equal \"Charlie\" and args[1] equal \"Canada\". If no arguments are passed, the array is empty. Our example does not use args.",
       "System.out.println: prints text to the console and then moves to the next line. Double quotes enclose text; a semicolon ends the statement. Curly braces group the class and method code."
     ],
     "example": [
@@ -90,18 +90,18 @@ export const javaProLessons: Lesson[] = [
         "code": "public class Main {\n\n    public static void main(String[] args) {\n        System.out.println(\"Hello, Java!\");\n        System.out.println(\"Learning Java\");\n    }\n}"
       }
     ],
-    "task": "Print exactly Hello, Webster!",
+    "task": "Print exactly Hello, Charlie!",
     "starter": [
       {
         "name": "Main.java",
         "code": "public class Main {\n\n    public static void main(String[] args) {\n        // Write your solution here.\n    }\n}"
       }
     ],
-    "expected": "Hello, Webster!",
+    "expected": "Hello, Charlie!",
     "solution": [
       {
         "name": "Main.java",
-        "code": "public class Main {\n\n    public static void main(String[] args) {\n        System.out.println(\"Hello, Webster!\");\n    }\n}"
+        "code": "public class Main {\n\n    public static void main(String[] args) {\n        System.out.println(\"Hello, Charlie!\");\n    }\n}"
       }
     ],
     "kind": "practice",

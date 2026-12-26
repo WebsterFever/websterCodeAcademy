@@ -26,13 +26,13 @@
         "static: Java può chiamare main senza creare un oggetto Main.",
         "void: il metodo non restituisce alcun valore.",
         "main: il nome del metodo che Java cerca all’avvio di questo programma.",
-        "String: il tipo Java che rappresenta il testo, ad esempio \"Webster\".",
+        "String: il tipo Java che rappresenta il testo, ad esempio \"Charlie\".",
         "[]: indica un array, che può contenere più valori. String[] è un array di testi.",
         "args: il nome della variabile che contiene l’array. Riceve gli argomenti di testo all’avvio del programma, non il testo digitato successivamente nella console. Il nome args può essere cambiato.",
-        "Ad esempio, java Main Webster Canada assegna \"Webster\" ad args[0] e \"Canada\" ad args[1]. Senza argomenti, l’array è vuoto. Il nostro esempio non usa args.",
+        "Ad esempio, java Main Charlie Canada assegna \"Charlie\" ad args[0] e \"Canada\" ad args[1]. Senza argomenti, l’array è vuoto. Il nostro esempio non usa args.",
         "System.out.println: stampa testo nella console e passa alla riga successiva. Le virgolette delimitano il testo; il punto e virgola termina l’istruzione. Le parentesi graffe raggruppano il codice della classe e del metodo."
       ],
-      "task": "Stampa esattamente Hello, Webster!"
+      "task": "Stampa esattamente Hello, Charlie!"
     },
     "jp-clean-code": {
       "title": "Codice pulito e denominazione",

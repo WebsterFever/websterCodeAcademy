@@ -22,10 +22,10 @@ const exampleProjects: Record<string,ConceptExample[]> = {
         main('showMessage();','No object needed','static void showMessage() {\n    System.out.println("No object needed");\n}'),
         main('sayHello();','Hello','static void sayHello() {\n    System.out.println("Hello");\n}'),
         main('System.out.println("Java starts here.");','Java starts here.'),
-        main('String name = "Webster";\nSystem.out.println(name);','Webster'),
-        main('String[] names = {"Webster", "Alex"};\nSystem.out.println(names[0]);\nSystem.out.println(names[1]);','Webster\nAlex'),
+        main('String name = "Charlie";\nSystem.out.println(name);','Charlie'),
+        main('String[] names = {"Charlie", "Alex"};\nSystem.out.println(names[0]);\nSystem.out.println(names[1]);','Charlie\nAlex'),
         main('System.out.println(args.length);','0'),
-        program('public class Main {\n    public static void main(String[] args) {\n        // Simulate the arguments of: java Main Webster Canada\n        showArguments(new String[]{"Webster", "Canada"});\n    }\n    static void showArguments(String[] args) {\n        System.out.println(args[0]);\n        System.out.println(args[1]);\n    }\n}','Webster\nCanada'),
+        program('public class Main {\n    public static void main(String[] args) {\n        // Simulate the arguments of: java Main Charlie Canada\n        showArguments(new String[]{"Charlie", "Canada"});\n    }\n    static void showArguments(String[] args) {\n        System.out.println(args[0]);\n        System.out.println(args[1]);\n    }\n}','Charlie\nCanada'),
         main('System.out.println("Hello");\nSystem.out.println("Java");','Hello\nJava'),
     ],
     'jp-clean-code': [

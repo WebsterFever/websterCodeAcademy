@@ -26,13 +26,13 @@
         "static : Java peut appeler main sans créer d’objet Main.",
         "void : la méthode ne renvoie aucune valeur.",
         "main : le nom de la méthode que Java recherche au démarrage de ce programme.",
-        "String : le type Java qui représente du texte, par exemple \"Webster\".",
+        "String : le type Java qui représente du texte, par exemple \"Charlie\".",
         "[] : indique un tableau qui peut contenir plusieurs valeurs. String[] est un tableau de textes.",
         "args : le nom de la variable qui contient ce tableau. Elle reçoit les arguments textuels transmis au démarrage du programme, pas le texte saisi ensuite dans la console. Le nom args peut être changé.",
-        "Par exemple, java Main Webster Canada donne args[0] = \"Webster\" et args[1] = \"Canada\". Sans argument, le tableau est vide. Notre exemple n’utilise pas args.",
+        "Par exemple, java Main Charlie Canada donne args[0] = \"Charlie\" et args[1] = \"Canada\". Sans argument, le tableau est vide. Notre exemple n’utilise pas args.",
         "System.out.println : affiche du texte dans la console puis passe à la ligne suivante. Les guillemets délimitent le texte ; le point-virgule termine l’instruction. Les accolades regroupent le code de la classe et de la méthode."
       ],
-      "task": "Affichez exactement Hello, Webster!"
+      "task": "Affichez exactement Hello, Charlie!"
     },
     "jp-clean-code": {
       "title": "Code propre et conventions de nommage",

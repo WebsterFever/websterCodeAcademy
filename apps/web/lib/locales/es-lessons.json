@@ -26,13 +26,13 @@
         "static: Java puede llamar a main sin crear un objeto Main.",
         "void: el método no devuelve ningún valor.",
         "main: el nombre del método que Java busca al iniciar este programa.",
-        "String: el tipo de Java que representa texto, por ejemplo \"Webster\".",
+        "String: el tipo de Java que representa texto, por ejemplo \"Charlie\".",
         "[]: indica un arreglo que puede contener varios valores. String[] es un arreglo de textos.",
         "args: el nombre de la variable que contiene el arreglo. Recibe los argumentos de texto al iniciar el programa, no el texto introducido después en la consola. El nombre args se puede cambiar.",
-        "Por ejemplo, java Main Webster Canada hace que args[0] sea \"Webster\" y args[1] sea \"Canada\". Si no se pasan argumentos, el arreglo está vacío. Nuestro ejemplo no utiliza args.",
+        "Por ejemplo, java Main Charlie Canada hace que args[0] sea \"Charlie\" y args[1] sea \"Canada\". Si no se pasan argumentos, el arreglo está vacío. Nuestro ejemplo no utiliza args.",
         "System.out.println: imprime texto en la consola y pasa a la línea siguiente. Las comillas delimitan el texto; el punto y coma termina la instrucción. Las llaves agrupan el código de la clase y del método."
       ],
-      "task": "Imprime exactamente Hello, Webster!"
+      "task": "Imprime exactamente Hello, Charlie!"
     },
     "jp-clean-code": {
       "title": "Código limpio y nombres",

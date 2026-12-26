@@ -181,7 +181,7 @@ export default {
             'Inferire testo e booleani: var funziona anche con String e boolean, non solo con numeri. Java usa il tipo reale dell’espressione, quindi name offre metodi String e active può essere usato in condizioni. Il compilatore rifiuta assegnazioni incompatibili.',
             'Text und Wahrheitswerte ableiten: var funktioniert auch mit String und boolean. Java nutzt den echten Typ des Ausdrucks, sodass name String-Methoden hat und active in Bedingungen passt. Unvereinbare Zuweisungen werden abgelehnt.',
             'Inferir texto e booleanos: var funciona também com String e boolean. Java usa o tipo real da expressão, então name permite métodos String e active funciona em condições. O compilador rejeita atribuições incompatíveis.'
-        ],main('var name = "Webster";\nvar active = true;\nSystem.out.println(name.length());\nSystem.out.println(active);','7\ntrue')),
+        ],main('var name = "Charlie";\nvar active = true;\nSystem.out.println(name.length());\nSystem.out.println(active);','7\ntrue')),
         card([
             'Infer the expression, not just the literal: combining an int with a double promotes the calculation to double. The variable inferred from 3 + 2.5 therefore stores 5.5. Changing the initializer can change the inferred type when you recompile.',
             'Inférer l’expression, pas seulement le littéral : un calcul mêlant int et double devient double. La variable issue de 3 + 2.5 contient donc 5.5. Modifier l’initialisation peut changer le type lors de la recompilation.',
