@@ -33,7 +33,7 @@ function colorize(code:string,language:'java'|'text'):Fragment[][] {
     return lines;
 }
 
-export default function CodeSample({files,label}:{files:JavaFile[];label?:string}){
+export default function CodeSample({files,label,compact=false}:{files:JavaFile[];label?:string;compact?:boolean}){
     const {t}=useLocale();
     const projectLabel=label||t('exampleProjectLabel');
     const prefix=useId();
@@ -87,7 +87,7 @@ export default function CodeSample({files,label}:{files:JavaFile[];label?:string
             {!expanded&&<span className="sr-only" aria-live="polite">{feedback?t(feedback):''}</span>}
         </div>
         <div className="project-preview-layout">
-            <div className="project-tab-bar">
+            <div className={'project-tab-bar '+(compact&&files.length===1?'compact-single-file':'')}>
                 <FileTabs files={files} active={name} prefix={prefix} label={t('sampleFiles',{label:projectLabel})} onSelect={selectFile}/>
             </div>
             {renderCode(prefix)}

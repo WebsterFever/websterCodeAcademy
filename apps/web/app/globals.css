@@ -585,3 +585,27 @@ html[data-theme="dark"] .lesson{--reading-card:#19293c;--reading-border:#34495d;
  .concept-copy p{font-size:15px;line-height:1.7}
  #lesson-key-concepts,#lesson-examples,#lesson-challenge{scroll-margin-top:78px}
 }
+
+/* The concept IDE lives immediately under its explanation, without touching
+   the student's separate exercise or opening a heavyweight editor until asked. */
+.concept-ide{grid-column:1/-1;min-width:0;border:1px solid var(--reading-border);border-radius:9px;overflow:hidden;background:var(--reading-card);margin-top:1px}
+.concept-ide-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 10px;border-bottom:1px solid var(--reading-border)}
+.concept-run{background:var(--accent-dark);color:#fff;border:1px solid transparent;border-radius:6px;padding:7px 10px;font-size:12px;font-weight:700;min-height:38px}
+.concept-run:hover{background:#056357}
+.concept-ide-actions .text-button{min-height:38px;padding:5px;color:var(--reading-accent)}
+.concept-ide .code-sample{border:0;border-radius:0;margin:0}
+.concept-ide .compact-single-file{display:none}
+.concept-ide .code-pre{max-height:360px;padding:10px 6px;font-size:12px;line-height:1.6}
+.concept-ide .code-line-number{min-width:24px}
+.concept-ide .concept-editable{min-width:0;overflow:hidden;font-size:12px}
+.concept-edit-file{padding:6px 10px;background:var(--reading-code-bg);color:var(--reading-code-ink);font:600 12px monospace}
+.concept-stdin{display:block;padding:8px 10px;font-size:11px;letter-spacing:.4px;font-weight:700;border-top:1px solid var(--reading-border);color:var(--reading-copy)}
+.concept-stdin textarea{display:block;width:100%;margin-top:4px;padding:6px 9px;background:var(--reading-card);color:var(--reading-title);border:1px solid var(--reading-border);border-radius:5px;font:12px monospace;resize:vertical}
+.concept-result{border-top:1px solid var(--reading-border);padding:8px 10px;background:var(--reading-tint)}
+.concept-output-label{font-weight:700;font-size:11px;color:var(--reading-accent)}
+.concept-result pre{margin:4px 0 0;font:12px/1.55 Consolas,monospace;color:var(--reading-title);white-space:pre-wrap;overflow-wrap:anywhere;max-height:170px;overflow:auto}
+.concept-run-status{font-size:11px;color:var(--reading-copy);padding-top:4px}
+@media(max-width:650px){.concept-ide-actions{padding:6px 8px;gap:6px}.concept-run,.concept-ide-actions .text-button{min-height:44px}.concept-ide .code-pre{font-size:12px}}
+/* Keep the full-screen viewer's own sizing and centering intact. */
+.concept-ide dialog.project-code-dialog{margin:auto;border:1px solid var(--reading-border);border-radius:12px}
+.concept-ide dialog.project-code-dialog .code-pre{max-height:none;font-size:14px}

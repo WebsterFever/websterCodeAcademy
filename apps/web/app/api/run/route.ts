@@ -15,7 +15,7 @@ export async function POST(req:Request){
  const permit=await api('runs/reserve','POST',{});if(!permit.ok){const error=await permit.json();return NextResponse.json(error,{status:permit.status});}
  // Always test using the exercise's canonical input. Separate Run uses custom input.
  const result=await runJava(payload.files,payload.input);
- const passed=result.status==='success'&&payload.input===(lesson.input||'')&&matches(result.stdout,lesson.expected);
+ const passed=!payload.exampleOnly&&result.status==='success'&&payload.input===(lesson.input||'')&&matches(result.stdout,lesson.expected);
  if(passed){const saved=await api('progress','POST',{lessonId:lesson.id});return NextResponse.json({...result,passed,progressSaved:saved.ok});}
  return NextResponse.json({...result,passed:false,progressSaved:false});
  }catch(e){return NextResponse.json({message:'Compiler service unavailable or timed out. Check configuration and try again.'},{status:503});}

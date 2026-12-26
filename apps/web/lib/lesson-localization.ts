@@ -2,6 +2,7 @@ import 'server-only';
 import type {Lesson,CourseNavigation,CourseTrack} from './course-types';
 import type {Locale} from './i18n';
 import {examplesFor} from './lesson-examples';
+import {conceptExamplesFor} from './concept-examples';
 import fr from './locales/fr-lessons.json';
 import es from './locales/es-lessons.json';
 import it from './locales/it-lessons.json';
@@ -20,11 +21,13 @@ function localizeModule(name:string,locale:Locale){
 
 export function localizeLesson(lesson:Lesson,locale:Locale):Lesson{
     const additionalExamples=examplesFor(lesson.id,locale);
-    if(locale==='en')return {...lesson,additionalExamples};
+    const conceptExamples=conceptExamplesFor(lesson.id);
+    if(conceptExamples.length!==lesson.bullets.length)throw Error("Missing concept example: "+lesson.id);
+    if(locale==='en')return {...lesson,additionalExamples,conceptExamples};
     const text=courseTranslations[locale].lessons[lesson.id];
     if(!text)throw Error('Missing lesson translation: '+lesson.id);
     // Never translate source code, file names, standard input or expected output.
-    return {...lesson,...text,additionalExamples,module:localizeModule(lesson.module,locale)};
+    return {...lesson,...text,additionalExamples,conceptExamples,module:localizeModule(lesson.module,locale)};
 }
 export function localizeNavigation(navigation:CourseNavigation,locale:Locale):CourseNavigation{
     if(locale==='en')return navigation;

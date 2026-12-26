@@ -233,7 +233,7 @@ export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTr
                 <a href="#lesson-examples"><span aria-hidden="true">02</span>{t('exampleProject')}</a>
                 <a href="#lesson-challenge"><span aria-hidden="true">03</span>{t('practiceTitle')}</a>
             </nav>
-            <LessonReading concepts={lesson.bullets} title={t('keyConcepts')}/>
+            <LessonReading key={lesson.id} concepts={lesson.bullets} title={t('keyConcepts')} examples={lesson.conceptExamples||[]} lessonId={lesson.id}/>
             <div id="lesson-examples" className="example">
                 <div className="example-head"><span>{t('exampleProject')} · {lesson.example.length} {t(lesson.example.length===1?'fileUpper':'filesUpper')}</span>
                     <button onClick={()=>{loadProject(lesson.example,'exampleLoaded');document.getElementById('practice')?.scrollIntoView({behavior:'smooth'});}} className="text-button">{t('tryExample')} →</button>

@@ -5,8 +5,8 @@ import {validateProject,MAX_FILES,MAX_FILE_BYTES,MAX_PROJECT_BYTES} from './proj
 const main={name:'Main.java',code:'public class Main {}'};
 const person={name:'Person.java',code:'public class Person {}'};
 test('valid multi-file runner payload and single-file backwards compatibility',()=>{
-    assert.deepEqual(validateRun({files:[main,person],lessonId:'jp-objects'}),{files:[main,person],lessonId:'jp-objects',input:''});
-    assert.deepEqual(validateRun({code:main.code,lessonId:'hello-java'}),{files:[main],lessonId:'hello-java',input:''});
+    assert.deepEqual(validateRun({files:[main,person],lessonId:'jp-objects'}),{files:[main,person],lessonId:'jp-objects',input:'',exampleOnly:false});
+    assert.deepEqual(validateRun({code:main.code,lessonId:'hello-java'}),{files:[main],lessonId:'hello-java',input:'',exampleOnly:false});
 });
 test('reject invalid, empty, ambiguous and oversized payloads',()=>{
     for(const payload of [null,{}, {code:' ',lessonId:'x'},{code:'a'.repeat(MAX_FILE_BYTES+1),lessonId:'x'},{code:'ok',lessonId:'x',input:'x'.repeat(4001)}, {files:[main],code:'x',lessonId:'x'}, {files:[{...main,code:''}],lessonId:'x'}])assert.throws(()=>validateRun(payload));

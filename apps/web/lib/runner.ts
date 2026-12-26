@@ -4,14 +4,14 @@ export type RunResult={status:'success'|'compile_error'|'runtime_error'|'timeout
 export const MAX_CODE=MAX_FILE_BYTES, MAX_INPUT=4000;
 export function validateRun(body:unknown){
  if(!body||typeof body!=='object')throw Error('Invalid request');
- const {code,files,input='',lessonId}=body as Record<string,unknown>;
- if(typeof input!=='string'||Buffer.byteLength(input)>MAX_INPUT||
+ const {code,files,input='',lessonId,exampleOnly=false}=body as Record<string,unknown>;
+ if(typeof exampleOnly!=='boolean'||typeof input!=='string'||Buffer.byteLength(input)>MAX_INPUT||
     typeof lessonId!=='string'||!lessonId||lessonId.length>100)throw Error('Code or input exceeds the allowed size.');
  // Older clients can still submit a single Main.java string.
  if(files!==undefined&&code!==undefined)throw Error('Submit either project files or a single source file.');
  const project=validateProject(files===undefined?[{name:'Main.java',code}]:files);
  if(!project.find(f=>f.name==='Main.java')!.code.trim())throw Error('Main.java cannot be empty.');
- return {files:project,input,lessonId};
+ return {files:project,input,lessonId,exampleOnly};
 }
 // Filenames are strictly validated and passed as argv, never injected into shell source.
 const command='ulimit -f 64; timeout 12s javac -J-Xmx96m -J-XX:ActiveProcessorCount=1 -proc:none -encoding UTF-8 "$@" >compile.out 2>compile.err; c=$?; if [ "$c" -ne 0 ]; then cat compile.err >&2; if [ "$c" = 124 ]; then exit 124; fi; exit 65; fi; timeout 8s java -Xmx96m -XX:ActiveProcessorCount=1 Main < input.txt >run.out 2>run.err; c=$?; head -c 16384 run.out; head -c 16384 run.err >&2; if [ "$c" = 124 ]; then exit 124; elif [ "$c" -ne 0 ]; then exit 66; fi';
