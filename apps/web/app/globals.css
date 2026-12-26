@@ -711,3 +711,26 @@ html[data-theme="dark"] .support-error{color:#ffbdbd;background:#422d39}
 .admin-pages{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;color:var(--support-muted);font-size:12px}
 .admin-header-link{white-space:nowrap;padding:7px 9px;font-size:12px}
 @media(max-width:700px){.support-widget{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));gap:8px}.support-launch{width:51px;height:51px}.support-window{width:min(380px,calc(100vw - 24px));height:min(490px,calc(100dvh - 88px))}.admin-page-heading{align-items:flex-start}.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-stat{padding:10px 13px}.admin-stat strong{font-size:24px}.admin-inbox{display:flex;flex-direction:column;min-height:0}.admin-inbox .admin-list{border-right:0;border-bottom:1px solid var(--support-border);max-height:300px}.admin-conversation{height:490px;min-height:320px}.admin-table th,.admin-table td{font-size:12px;padding:9px}.admin-table{min-width:560px}.admin-header-link{padding:5px 7px;font-size:10px}.header-actions:has(.admin-header-link){flex-wrap:wrap;justify-content:flex-end}}
+
+/* Guided audio: the actual narrated source line stays visible. */
+.audio-teacher{padding:8px 10px;background:var(--reading-card,#f7fafb);border-bottom:1px solid var(--reading-border,#dce4e9);min-width:0}
+.audio-teacher-controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.teacher-listen,.teacher-small,.teacher-speed select{font:inherit;font-size:.83rem;font-weight:700;color:inherit;border:1px solid #91bcb3;background:transparent;border-radius:8px;min-height:40px;padding:7px 10px;cursor:pointer}
+.teacher-listen{color:#086d60;background:#e2f5ef;border-color:#91cbbf}
+.teacher-small:disabled,.teacher-listen:disabled{opacity:.6;cursor:default}
+.teacher-disclosure{font-size:.7rem;color:var(--muted,#62758b);margin:4px 0 0}
+.teacher-transcript{padding:8px 10px;margin-top:7px;border-left:3px solid #0b927d;border-radius:6px;background:#e9f8f1;font-size:.82rem;line-height:1.45}
+.teacher-transcript strong{color:#087b6b}.teacher-transcript p{margin:3px 0 0;overflow-wrap:anywhere}
+.teacher-error{font-size:.8rem;color:#b42318;margin:5px 0 0}
+.code-line.teacher-active-line{background:#e3f5ac!important;box-shadow:inset 4px 0 #75a318}
+.code-line.teacher-active-line .code-line-number{color:#365314;background:#d2efa2;font-weight:800}
+html[data-theme="dark"] .audio-teacher{background:#223447;border-color:#415570}
+html[data-theme="dark"] .teacher-listen{color:#a9f7da;background:#16443e;border-color:#397d70}
+html[data-theme="dark"] .teacher-transcript{background:#173c38;color:#d5f8ec}
+html[data-theme="dark"] .teacher-transcript strong{color:#8cebd2}
+html[data-theme="dark"] .teacher-disclosure{color:#a7bacd}
+html[data-theme="dark"] .teacher-small,html[data-theme="dark"] .teacher-speed select{border-color:#4b7280;background:#172638;color:#d5e7ef}
+html[data-theme="dark"] .teacher-error{color:#fca5a5}
+html[data-theme="dark"] .code-line.teacher-active-line{background:#354b25!important;box-shadow:inset 4px 0 #b5f069}
+html[data-theme="dark"] .code-line.teacher-active-line .code-line-number{color:#d6f7a2;background:#344f27}
+@media(max-width:650px){.teacher-listen,.teacher-small,.teacher-speed select{min-height:44px}.audio-teacher{padding:8px}}

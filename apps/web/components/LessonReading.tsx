@@ -21,7 +21,7 @@ export default function LessonReading({concepts,title,examples,lessonId}:{concep
                         {heading&&<h3><LessonText text={heading}/></h3>}
                         <p><LessonText text={body}/></p>
                     </div>
-                    {examples[i]&&<ConceptIDE example={examples[i]} lessonId={lessonId} conceptIndex={i}/>}
+                    {examples[i]&&<ConceptIDE example={examples[i]} lessonId={lessonId} conceptIndex={i} focus={concept}/>}
                 </li>;
             })}
         </ol>

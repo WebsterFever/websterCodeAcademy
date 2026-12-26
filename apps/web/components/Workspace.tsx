@@ -251,14 +251,14 @@ export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTr
                     <button onClick={()=>{loadProject(lesson.example,'exampleLoaded');document.getElementById('practice')?.scrollIntoView({behavior:'smooth'});}} className="text-button">{t('tryExample')} →</button>
                 </div>
                 <p className="project-hint">{t('exampleHint')}</p>
-                <CodeSample files={lesson.example}/>
+                <CodeSample files={lesson.example} teacherReference={{lessonId:lesson.id,source:"example"}} teacherFocus={lesson.explanation}/>
                 {lesson.exampleOutput!==undefined&&<div className="example-result"><p className="expected-label">{t('expectedOutput')}</p><pre className="expected">{lesson.exampleOutput}</pre></div>}
                 <TutorPanel key={lesson.id+"-example"} lessonId={lesson.id} source="example"/>
             </div>
             {lesson.additionalExamples?.map((example,extraIndex)=><section className="example extra-example" key={example.id} aria-label={example.title}>
                 <div className="example-head"><span>{example.title}</span><button className="text-button" onClick={()=>{loadProject(example.files,'exampleLoaded');document.getElementById('practice')?.scrollIntoView({behavior:'smooth'});}}>{t('tryExample')} →</button></div>
                 <p className="extra-example-description"><LessonText text={example.explanation}/></p>
-                <CodeSample files={example.files} label={example.title}/>
+                <CodeSample files={example.files} label={example.title} teacherReference={{lessonId:lesson.id,source:"extra",index:extraIndex}} teacherFocus={example.explanation}/>
                 <div className="example-result"><p className="expected-label">{t('expectedOutput')}</p><pre className="expected">{example.expected}</pre></div>
                 <TutorPanel lessonId={lesson.id} source="extra" index={extraIndex}/>
             </section>)}
@@ -266,7 +266,7 @@ export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTr
                 <p><LessonText text={lesson.task}/></p><p className="expected-label">{t('expectedOutput')}</p><pre className="expected">{lesson.expected}</pre>
                 <button className="text-button" onClick={()=>setShowSolution(!showSolution)}>{t(showSolution?'hideSolution':'showSolution')}</button>
                 <TutorPanel key={lesson.id+"-exercise"} lessonId={lesson.id} source="exercise"/>
-                {showSolution&&<div className="solution-wrap"><CodeSample files={lesson.solution} label={t('solutionProjectLabel')}/><TutorPanel lessonId={lesson.id} source="solution"/></div>}
+                {showSolution&&<div className="solution-wrap"><CodeSample files={lesson.solution} label={t('solutionProjectLabel')} teacherReference={{lessonId:lesson.id,source:"solution"}}/><TutorPanel lessonId={lesson.id} source="solution"/></div>}
             </div>
             <div className="lesson-nav">
                 {index>0?<Link className="secondary" href={'/learn/'+lessons[index-1].id}>← {t('previous')}</Link>:<span/>}

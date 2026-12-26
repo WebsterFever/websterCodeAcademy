@@ -15,12 +15,13 @@ import {useLocale} from './LocaleProvider';
 import CommentToggle from './CommentToggle';
 import {commentDecoration} from '@/lib/comment-decoration';
 import type {ReactNode} from 'react';
+import type {TeacherReference} from '@/lib/audio-teacher';
 
 const Editor=dynamic(()=>import('@uiw/react-codemirror'),{ssr:false});
 const extensions=[java()];
 
 // Keep examples independent from the exercise draft and from one another.
-export default function RunnableExample({example,lessonId,generated=false,renderTutor}:{example:ConceptExample;lessonId:string;generated?:boolean;renderTutor?:(errorTicket:string|undefined)=>ReactNode}){
+export default function RunnableExample({example,lessonId,generated=false,renderTutor,teacherReference,teacherFocus=""}:{example:ConceptExample;lessonId:string;generated?:boolean;teacherReference?:TeacherReference;teacherFocus?:string;renderTutor?:(errorTicket:string|undefined)=>ReactNode}){
     const {t,locale}=useLocale();
     const {theme}=useAcademyTheme();
     const prefix=useId();
@@ -35,6 +36,7 @@ export default function RunnableExample({example,lessonId,generated=false,render
     const [status,setStatus]=useState<MessageKey|null>(null);
     const [errorTicket,setErrorTicket]=useState<string|undefined>();
     const inFlight=useRef(false);
+    const isOriginal=files.length===example.files.length&&files.every((f,i)=>f.name===example.files[i].name&&f.code===example.files[i].code);
     const file=files.find(f=>f.name===active)||files[0];
 
     async function run(){
@@ -85,7 +87,7 @@ export default function RunnableExample({example,lessonId,generated=false,render
                 onChange={code=>{setErrorTicket(undefined);setFiles(previous=>previous.map(f=>f.name===file.name?{...f,code}:f));}}
                 minHeight="90px" maxHeight="380px" basicSetup={{lineNumbers:true,foldGutter:false,highlightActiveLine:true,bracketMatching:true,closeBrackets:true}}
                 aria-label={t('sourceCode',{name:file.name})}/>
-        </div>:<div id={prefix+'-editor'}><CodeSample files={files} compact commentsVisible={commentsVisible} onCommentsChange={setCommentsVisible}/></div>}
+        </div>:<div id={prefix+'-editor'}><CodeSample files={files} compact commentsVisible={commentsVisible} onCommentsChange={setCommentsVisible} teacherReference={isOriginal?teacherReference:undefined} teacherFocus={teacherFocus}/></div>}
         {(example.input!==undefined||editing)&&<label className="concept-stdin">{t('standardInput')}<textarea rows={2} maxLength={4000} disabled={running} value={input} onChange={e=>{setErrorTicket(undefined);setInput(e.target.value);}} placeholder={t('enterInput')}/></label>}
         <div className="concept-result">
             <div className="concept-output-label">{output===null?t(generated?'tutorPredictedOutput':'expectedOutput'):t('terminalOutput')}</div>
