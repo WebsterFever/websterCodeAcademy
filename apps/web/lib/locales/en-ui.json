@@ -183,5 +183,7 @@
   "chooseLessonDescription": "Open Java Fundamentals, then select a module and a lesson. The explanation and coding playground will appear only after you choose a lesson.",
   "noLessonSelected": "No lesson selected",
   "deleteFileNamed": "Delete {name}",
-  "requiredEntryFile": "Main.java is required to run the project."
+  "requiredEntryFile": "Main.java is required to run the project.",
+  "showComments":"Show comments",
+  "hideComments":"Hide comments"
 }

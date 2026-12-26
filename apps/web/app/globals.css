@@ -609,3 +609,19 @@ html[data-theme="dark"] .lesson{--reading-card:#19293c;--reading-border:#34495d;
 /* Keep the full-screen viewer's own sizing and centering intact. */
 .concept-ide dialog.project-code-dialog{margin:auto;border:1px solid var(--reading-border);border-radius:12px}
 .concept-ide dialog.project-code-dialog .code-pre{max-height:none;font-size:14px}
+
+/* Optional teaching comments: original line numbers, code and drafts stay intact. */
+.code-comment-toolbar{display:flex;align-items:center;min-width:0;padding:4px 10px;background:var(--reading-card,#f2f6f8);border-bottom:1px solid var(--reading-border,#dce4e9)}
+html[data-theme="dark"] .code-comment-toolbar{background:#223447;border-color:#415570}
+.comment-toggle{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 8px;background:transparent;border:1px solid transparent;border-radius:6px;color:var(--accent-dark);text-align:left;font-size:12px;font-weight:700;white-space:normal;line-height:1.4}
+.comment-toggle:hover,.comment-toggle[aria-pressed="true"]{background:#dcefe7;border-color:#b5ded0;color:#075f52}
+html[data-theme="dark"] .comment-toggle{color:#91e4d1}
+html[data-theme="dark"] .comment-toggle:hover,html[data-theme="dark"] .comment-toggle[aria-pressed="true"]{background:#204a43;border-color:#3c746a;color:#c3ffec}
+.comment-icon{font:700 14px/1 Consolas,monospace}
+.code-line-group{display:block}
+.java-explanation-line{display:flex;align-items:stretch;width:100%;min-width:0;color:#285e38;font-style:italic}
+.java-explanation-text{display:block;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;padding:4px 10px 3px 2px;font:inherit;line-height:1.55;color:#28613e}
+html[data-theme="dark"] .java-explanation-line,html[data-theme="dark"] .java-explanation-text{color:#9bcc9b}
+.java-explanation-widget{box-sizing:border-box;white-space:pre-wrap;overflow-wrap:anywhere;font:italic 12px/1.6 Consolas,monospace;color:#28613e;background:#edf6ee;padding-block:4px;padding-inline-end:10px;border-left:2px solid #9eccaa;max-width:100%}
+html[data-theme="dark"] .java-explanation-widget{color:#a9d7a5;background:#203b32;border-color:#558469}
+@media(max-width:650px){.comment-toggle{min-height:44px}.code-comment-toolbar{padding:2px 7px}.java-explanation-widget{padding-inline-start:8px!important}}

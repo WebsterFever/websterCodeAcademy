@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import {useEffect,useId,useRef,useState} from 'react';
+import {useEffect,useId,useMemo,useRef,useState} from 'react';
 import {java} from '@codemirror/lang-java';
 import {oneDark} from '@codemirror/theme-one-dark';
 import type {Lesson,CourseTrack} from '@/lib/course-types';
@@ -15,6 +15,8 @@ import LessonReading,{LessonText} from '@/components/LessonReading';
 import FileTabs from '@/components/FileTabs';
 import CourseSidebar from '@/components/CourseSidebar';
 import {useLocale} from '@/components/LocaleProvider';
+import CommentToggle from '@/components/CommentToggle';
+import {commentDecoration} from '@/lib/comment-decoration';
 import {displayMessage,knownError,type DisplayMessage,type MessageKey} from '@/lib/i18n';
 
 function EditorLoading(){const {t}=useLocale();return <div className="editor-loading">{t('loadingEditor')}</div>;}
@@ -35,7 +37,9 @@ function ExpandControl({label,expanded,onClick,showText=false}:{label:string;exp
 }
 
 export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTrack[]}){
-    const {t}=useLocale();
+    const {t,locale}=useLocale();
+    const [commentsVisible,setCommentsVisible]=useState(false);
+    const editorExtensions=useMemo(()=>commentsVisible?[...extensions,commentDecoration(locale)]:extensions,[commentsVisible,locale]);
     const lessons=tracks.flatMap(track=>track.modules.flatMap(m=>m.lessons));
     const {theme}=useAcademyTheme();
     const tabPrefix=useId();
@@ -279,8 +283,9 @@ export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTr
                 </div>
                 <div className="ide-file-editor">
                     <div className="project-status"><span>{current.name} · {t(files.length===1?'fileCountOne':'fileCount',{count:files.length})}</span><div className="ide-panel-actions">{panelButton('editor','codeEditor')}</div></div>
+                    <div className="code-comment-toolbar"><CommentToggle show={commentsVisible} onChange={setCommentsVisible}/></div>
                     <div id={tabPrefix+'-panel'} role="region" aria-labelledby={tabPrefix+'-tab-'+activeIndex} onKeyDown={e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();void run();}}} className="editor-area">
-                        <Editor key={current.name} value={current.code} theme={theme==="dark"?oneDark:"light"} extensions={extensions} onChange={value=>updateCode(current.name,value)} height={ideFocus==='editor'?'max(300px,65dvh)':ideFocus==='ide'?'clamp(360px,52dvh,760px)':'360px'} basicSetup={{lineNumbers:true,foldGutter:true,highlightActiveLine:true,autocompletion:true,bracketMatching:true,closeBrackets:true}} aria-label={t('sourceCode',{name:current.name})}/>
+                        <Editor key={current.name} value={current.code} theme={theme==="dark"?oneDark:"light"} extensions={editorExtensions} onChange={value=>updateCode(current.name,value)} height={ideFocus==='editor'?'max(300px,65dvh)':ideFocus==='ide'?'clamp(360px,52dvh,760px)':'360px'} basicSetup={{lineNumbers:true,foldGutter:true,highlightActiveLine:true,autocompletion:true,bracketMatching:true,closeBrackets:true}} aria-label={t('sourceCode',{name:current.name})}/>
                     </div>
                 </div>
             </div>

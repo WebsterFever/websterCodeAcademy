@@ -183,5 +183,7 @@
   "chooseLessonDescription": "Abra Fundamentos de Java e escolha um módulo e uma aula. A explicação e o editor de código só serão exibidos depois de escolher uma aula.",
   "noLessonSelected": "Nenhuma aula selecionada",
   "deleteFileNamed": "Excluir {name}",
-  "requiredEntryFile": "Main.java é necessário para executar o projeto."
+  "requiredEntryFile": "Main.java é necessário para executar o projeto.",
+  "showComments":"Mostrar comentários",
+  "hideComments":"Ocultar comentários"
 }

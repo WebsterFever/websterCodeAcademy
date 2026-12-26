@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import {useId,useRef,useState} from 'react';
+import {useId,useMemo,useRef,useState} from 'react';
 import {java} from '@codemirror/lang-java';
 import {oneDark} from '@codemirror/theme-one-dark';
 import type {ConceptExample} from '@/lib/concept-examples';
@@ -12,19 +12,23 @@ import {validateProject} from '@/lib/project';
 import CodeSample from './CodeSample';
 import FileTabs from './FileTabs';
 import {useLocale} from './LocaleProvider';
+import CommentToggle from './CommentToggle';
+import {commentDecoration} from '@/lib/comment-decoration';
 
 const Editor=dynamic(()=>import('@uiw/react-codemirror'),{ssr:false});
 const extensions=[java()];
 
 // Keep examples independent from the exercise draft and from one another.
 export default function ConceptIDE({example,lessonId}:{example:ConceptExample;lessonId:string}){
-    const {t}=useLocale();
+    const {t,locale}=useLocale();
     const {theme}=useAcademyTheme();
     const prefix=useId();
     const [files,setFiles]=useState(()=>example.files.map(f=>({...f})));
     const [active,setActive]=useState(files[0].name);
     const [input,setInput]=useState(example.input||'');
     const [editing,setEditing]=useState(false);
+    const [commentsVisible,setCommentsVisible]=useState(false);
+    const editorExtensions=useMemo(()=>commentsVisible?[...extensions,commentDecoration(locale)]:extensions,[commentsVisible,locale]);
     const [running,setRunning]=useState(false);
     const [output,setOutput]=useState<DisplayMessage|null>(null);
     const [status,setStatus]=useState<MessageKey|null>(null);
@@ -71,11 +75,12 @@ export default function ConceptIDE({example,lessonId}:{example:ConceptExample;le
         {editing?<div id={prefix+'-editor'} className="concept-editable">
             {files.length>1&&<FileTabs files={files} active={file.name} prefix={prefix} label={t('editableProjectFiles')} onSelect={setActive}/>}
             <div className="concept-edit-file">{file.name}</div>
-            <Editor key={file.name} value={file.code} editable={!running} theme={theme==='dark'?oneDark:'light'} extensions={extensions}
+            <div className="code-comment-toolbar"><CommentToggle show={commentsVisible} onChange={setCommentsVisible}/></div>
+            <Editor key={file.name} value={file.code} editable={!running} theme={theme==='dark'?oneDark:'light'} extensions={editorExtensions}
                 onChange={code=>setFiles(previous=>previous.map(f=>f.name===file.name?{...f,code}:f))}
                 minHeight="90px" maxHeight="380px" basicSetup={{lineNumbers:true,foldGutter:false,highlightActiveLine:true,bracketMatching:true,closeBrackets:true}}
                 aria-label={t('sourceCode',{name:file.name})}/>
-        </div>:<div id={prefix+'-editor'}><CodeSample files={files} compact/></div>}
+        </div>:<div id={prefix+'-editor'}><CodeSample files={files} compact commentsVisible={commentsVisible} onCommentsChange={setCommentsVisible}/></div>}
         {(example.input!==undefined||editing)&&<label className="concept-stdin">{t('standardInput')}<textarea rows={2} maxLength={4000} disabled={running} value={input} onChange={e=>setInput(e.target.value)} placeholder={t('enterInput')}/></label>}
         <div className="concept-result">
             <div className="concept-output-label">{output===null?t('expectedOutput'):t('terminalOutput')}</div>

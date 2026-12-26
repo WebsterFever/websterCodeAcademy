@@ -183,5 +183,7 @@
   "chooseLessonDescription": "Öffne die Java-Grundlagen und wähle ein Modul und eine Lektion aus. Die Erklärung und der Code-Editor erscheinen erst nach der Auswahl.",
   "noLessonSelected": "Keine Lektion ausgewählt",
   "deleteFileNamed": "{name} löschen",
-  "requiredEntryFile": "Main.java ist zum Ausführen des Projekts erforderlich."
+  "requiredEntryFile": "Main.java ist zum Ausführen des Projekts erforderlich.",
+  "showComments":"Kommentare anzeigen",
+  "hideComments":"Kommentare ausblenden"
 }

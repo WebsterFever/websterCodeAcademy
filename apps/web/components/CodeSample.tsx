@@ -7,6 +7,8 @@ import {useLocale} from './LocaleProvider';
 import type {MessageKey} from '@/lib/i18n';
 import {javaLanguage} from '@codemirror/lang-java';
 import {highlightTree,classHighlighter} from '@lezer/highlight';
+import {explainCode} from '@/lib/code-comments';
+import CommentToggle from './CommentToggle';
 
 type Fragment={text:string;style?:string};
 
@@ -33,14 +35,18 @@ function colorize(code:string,language:'java'|'text'):Fragment[][] {
     return lines;
 }
 
-export default function CodeSample({files,label,compact=false}:{files:JavaFile[];label?:string;compact?:boolean}){
-    const {t}=useLocale();
+export default function CodeSample({files,label,compact=false,commentsVisible,onCommentsChange}:{files:JavaFile[];label?:string;compact?:boolean;commentsVisible?:boolean;onCommentsChange?:(show:boolean)=>void}){
+    const {t,locale}=useLocale();
     const projectLabel=label||t('exampleProjectLabel');
     const prefix=useId();
     const [active,setActive]=useState(files[0].name);
     const index=Math.max(0,files.findIndex(file=>file.name===active));
     const {code,name}=files[index];
     const lines=useMemo(()=>colorize(code.trimEnd(),'java'),[code]);
+    const [localComments,setLocalComments]=useState(false);
+    const showComments=commentsVisible??localComments;
+    const setComments=onCommentsChange??setLocalComments;
+    const notes=useMemo(()=>new Map(showComments?explainCode(code.trimEnd(),locale).map(note=>[note.line,note.text]):[]),[code,showComments,locale]);
     const [feedback,setFeedback]=useState<MessageKey|''>('');
     const [expanded,setExpanded]=useState(false);
     const dialogRef=useRef<HTMLDialogElement>(null);
@@ -69,7 +75,10 @@ export default function CodeSample({files,label,compact=false}:{files:JavaFile[]
     }
     function renderCode(id:string){
         return <pre id={id+'-panel'} role="tabpanel" aria-labelledby={id+'-tab-'+index} className="code-pre" style={{WebkitTextSizeAdjust:'none',textSizeAdjust:'none'}} tabIndex={0}><code>
-            {lines.map((line,index)=><span className="code-line" key={index}><span className="code-line-number" aria-hidden="true">{index+1}</span><span className="code-line-text">{line.map((part,i)=><span key={i} className={part.style}>{part.text}</span>)}</span></span>)}
+            {lines.map((line,index)=><span className="code-line-group" key={index}>
+                {notes.has(index+1)&&<span className="java-explanation-line"><span className="code-line-number" aria-hidden="true">·</span><span className="java-explanation-text">// {notes.get(index+1)}</span></span>}
+                <span className="code-line"><span className="code-line-number" aria-hidden="true">{index+1}</span><span className="code-line-text">{line.map((part,i)=><span key={i} className={part.style}>{part.text}</span>)}</span></span>
+            </span>)}
         </code></pre>;
     }
     function copyButton(){
@@ -86,6 +95,7 @@ export default function CodeSample({files,label,compact=false}:{files:JavaFile[]
             </div>
             {!expanded&&<span className="sr-only" aria-live="polite">{feedback?t(feedback):''}</span>}
         </div>
+        <div className="code-comment-toolbar"><CommentToggle show={showComments} onChange={setComments}/></div>
         <div className="project-preview-layout">
             <div className={'project-tab-bar '+(compact&&files.length===1?'compact-single-file':'')}>
                 <FileTabs files={files} active={name} prefix={prefix} label={t('sampleFiles',{label:projectLabel})} onSelect={selectFile}/>
@@ -103,6 +113,7 @@ export default function CodeSample({files,label,compact=false}:{files:JavaFile[]
                     </div>
                     <span className="sr-only" aria-live="polite">{feedback?t(feedback):''}</span>
                 </div>
+                <div className="code-comment-toolbar"><CommentToggle show={showComments} onChange={setComments}/></div>
                 <div className="expanded-project-layout">
                     <div className="project-tab-bar">
                         <FileTabs files={files} active={name} prefix={prefix+'-expanded'} label={t('expandedSampleFiles',{label:projectLabel})} onSelect={selectFile}/>
