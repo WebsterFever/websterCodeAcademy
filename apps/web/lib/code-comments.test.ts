@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {explainCode} from './code-comments';
 import {lessons} from './course-data';
-import {conceptExamplesFor} from './concept-examples';
+import {expandedExamplesFor} from './expanded-course';
 import {examplesFor} from './lesson-examples';
 import {localeOptions} from './i18n';
 
 test('every authored project with Java code receives explanations in all six languages',()=>{
     for(const lesson of lessons){
-        const files=[...lesson.example,...lesson.starter,...lesson.solution,...conceptExamplesFor(lesson.id).flatMap(e=>e.files),...examplesFor(lesson.id,'en').flatMap(e=>e.files)];
+        const files=[...lesson.example,...lesson.starter,...lesson.solution,...expandedExamplesFor(lesson.id).flatMap(e=>e.files),...examplesFor(lesson.id,'en').flatMap(e=>e.files)];
         for(const file of files){
             const source=file.code;
             const baseline=explainCode(source);

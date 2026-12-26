@@ -93,3 +93,9 @@ The output check is a learning aid, not a secure certification/grading system. T
 - Railway API is connected to GitHub main for automatic backend deployments. The current frontend was deployed from the web source on GitHub; link the Vercel project to the same repository with root apps/web for automatic future frontend deployments. Personal development beta only: use a suitable commercial hosting plan before monetization.
 
 Formatting new lessons: in apps/web, run `npm run format:lessons` then `npm run test:java`. The formatter preserves lesson IDs, business requirements, expected output.
+
+### Detailed concept curriculum
+
+Every one of the 48 Java Fundamentals lessons now has 12 independent concept IDEs (576 total), in addition to its original project and challenge. Each card includes a localized explanation, English Java source, expected console output, and supplied input where needed. Students can edit and run the code independently without altering their challenge draft. Optional inline explanation comments never modify the actual Java source.
+
+The lesson packs under `apps/web/lib/expansions/` retain the JavaPro course order and define the six translated explanation texts plus the runnable project for each concept. `lib/expanded-course.ts` joins those packs with the existing lesson data. Run `npm test` for structural, locale, and comment coverage, and `npm run test:concepts` with Java 21 installed to compile all 576 trusted curriculum projects and compare actual output with expected output.

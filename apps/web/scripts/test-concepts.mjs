@@ -6,11 +6,11 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import assert from 'node:assert/strict';
 import {lessons,matches} from '../lib/course-data.ts';
-import {conceptExamplesFor} from '../lib/concept-examples.ts';
+import {expandedExamplesFor} from '../lib/expanded-course.ts';
 
 const execute=promisify(execFile);
 const java=process.env.JAVA_HOME?join(process.env.JAVA_HOME,'bin','java'):'java';
-const jobs=lessons.flatMap(l=>conceptExamplesFor(l.id).map((example,i)=>({id:l.id+'#'+(i+1),example})));
+const jobs=lessons.flatMap(l=>expandedExamplesFor(l.id).map((example,i)=>({id:l.id+'#'+(i+1),example})));
 let next=0,passed=0;
 const failures=[];
 async function worker(){

@@ -10,6 +10,7 @@
     "test": "node --import tsx --test lib/*.test.ts",
     "prepare:java": "node scripts/prepare-java.mjs",
     "test:java": "node --import tsx scripts/test-java.mjs",
+    "test:concepts": "node --import tsx scripts/test-concepts.mjs",
     "format:lessons": "node scripts/format-java-lessons.mjs"
   },
   "dependencies": {
