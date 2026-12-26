@@ -105,14 +105,18 @@ export default async function Home(){
      <span className="path-icon spring"><Icon type="terminal"/></span><h3>{t('practicalJuniorJavaTitle')}</h3><p className="path-stage-summary">{t('practicalJuniorJavaSummary')}</p>
      <span className="path-status">{t('contentInDevelopment')}</span>
     </article>
-    <article className="path-stage future-stage">
-     <div className="path-stage-heading"><span className="stage-number">03</span><span className="planned-badge">{t('comingNext')}</span></div>
-     <span className="path-icon spring"><Icon type="server"/></span><h3>Spring Boot</h3><p className="path-stage-summary">{t('springSummary')}</p>
-     <ul className="path-topics"><li>{t('springTopic1')}</li><li>{t('springTopic2')}</li><li>{t('springTopic3')}</li></ul>
+    {([
+     {number:'03',title:'roadmapJpaTitle',summary:'roadmapJpaSummary',icon:'server'},
+     {number:'04',title:'roadmapSpringTitle',summary:'roadmapSpringSummary',icon:'terminal'},
+     {number:'05',title:'roadmapIntroTitle',summary:'roadmapIntroSummary',icon:'book'},
+     {number:'06',title:'roadmapErdTitle',summary:'roadmapErdSummary',icon:'layout'},
+    ] as const).map(stage=><article className="path-stage future-stage" key={stage.number}>
+     <div className="path-stage-heading"><span className="stage-number">{stage.number}</span><span className="planned-badge">{t('comingNext')}</span></div>
+     <span className="path-icon spring"><Icon type={stage.icon}/></span><h3>{t(stage.title)}</h3><p className="path-stage-summary">{t(stage.summary)}</p>
      <span className="path-status">{t('contentInDevelopment')}</span>
-    </article>
+    </article>)}
     <article className="path-stage future-stage">
-     <div className="path-stage-heading"><span className="stage-number">04</span><span className="planned-badge">{t('comingNext')}</span></div>
+     <div className="path-stage-heading"><span className="stage-number">07</span><span className="planned-badge">{t('comingNext')}</span></div>
      <span className="path-icon angular"><Icon type="layout"/></span><h3>Angular</h3><p className="path-stage-summary">{t('angularSummary')}</p>
      <ul className="path-topics"><li>{t('angularTopic1')}</li><li>{t('angularTopic2')}</li><li>{t('angularTopic3')}</li></ul>
      <span className="path-status">{t('contentInDevelopment')}</span>

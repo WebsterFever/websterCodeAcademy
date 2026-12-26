@@ -310,5 +310,13 @@
   "noBillingYet": "A cobrança ainda não está ativa. Nenhum pagamento é feito ao se cadastrar.",
   "footerNavigation": "Navegação do rodapé",
   "practicalJuniorJavaTitle": "Java do Zero – Projeto Prático Java Júnior",
-  "practicalJuniorJavaSummary": "Aplique os fundamentos de Java em um projeto prático de nível júnior."
+  "practicalJuniorJavaSummary": "Aplique os fundamentos de Java em um projeto prático de nível júnior.",
+  "roadmapJpaTitle": "Java do Zero – JPA e Hibernate com ORM",
+  "roadmapJpaSummary": "Introdução à persistência Java e ao mapeamento objeto-relacional.",
+  "roadmapSpringTitle": "Java do Zero – Iniciando com Spring Boot",
+  "roadmapSpringSummary": "Primeiros passos com Spring Boot.",
+  "roadmapIntroTitle": "JDevERP PRO – Introdução",
+  "roadmapIntroSummary": "Introdução ao projeto prático de ERP.",
+  "roadmapErdTitle": "JDevERP PRO – DER",
+  "roadmapErdSummary": "Modele as entidades e seus relacionamentos."
 }

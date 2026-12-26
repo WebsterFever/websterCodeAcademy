@@ -310,5 +310,13 @@
   "noBillingYet": "Die Abrechnung ist noch nicht aktiv. Bei der Registrierung erfolgt keine Zahlung.",
   "footerNavigation": "Fußzeilennavigation",
   "practicalJuniorJavaTitle": "Java von Grund auf – Praktisches Junior-Java-Projekt",
-  "practicalJuniorJavaSummary": "Wende die Java-Grundlagen in einem praktischen Projekt auf Junior-Niveau an."
+  "practicalJuniorJavaSummary": "Wende die Java-Grundlagen in einem praktischen Projekt auf Junior-Niveau an.",
+  "roadmapJpaTitle": "Java von Grund auf – JPA und Hibernate mit ORM",
+  "roadmapJpaSummary": "Einführung in Java-Persistenz und objektrelationales Mapping.",
+  "roadmapSpringTitle": "Java von Grund auf – Einstieg in Spring Boot",
+  "roadmapSpringSummary": "Erste Schritte mit Spring Boot.",
+  "roadmapIntroTitle": "JDevERP PRO – Einführung",
+  "roadmapIntroSummary": "Einführung in das praktische ERP-Projekt.",
+  "roadmapErdTitle": "JDevERP PRO – Entity-Relationship-Diagramm (ERD)",
+  "roadmapErdSummary": "Entitäten und ihre Beziehungen modellieren."
 }

@@ -310,5 +310,13 @@
   "noBillingYet": "Billing is not active yet. No payment is collected when you register.",
   "footerNavigation": "Footer navigation",
   "practicalJuniorJavaTitle": "Java from Zero – Practical Junior Java Project",
-  "practicalJuniorJavaSummary": "Apply Java fundamentals in a practical junior-level Java project."
+  "practicalJuniorJavaSummary": "Apply Java fundamentals in a practical junior-level Java project.",
+  "roadmapJpaTitle": "Java from Zero – JPA and Hibernate with ORM",
+  "roadmapJpaSummary": "Introduction to Java persistence and object-relational mapping.",
+  "roadmapSpringTitle": "Java from Zero – Getting Started with Spring Boot",
+  "roadmapSpringSummary": "Get started with Spring Boot.",
+  "roadmapIntroTitle": "JDevERP PRO – Introduction",
+  "roadmapIntroSummary": "Introduction to the practical ERP project.",
+  "roadmapErdTitle": "JDevERP PRO – Entity-Relationship Diagram (ERD)",
+  "roadmapErdSummary": "Model the entities and their relationships."
 }

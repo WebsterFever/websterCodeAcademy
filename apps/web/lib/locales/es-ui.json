@@ -310,5 +310,13 @@
   "noBillingYet": "La facturación aún no está activa. No se cobra al registrarse.",
   "footerNavigation": "Navegación del pie de página",
   "practicalJuniorJavaTitle": "Java desde cero – Proyecto práctico Java junior",
-  "practicalJuniorJavaSummary": "Aplica los fundamentos de Java en un proyecto práctico de nivel junior."
+  "practicalJuniorJavaSummary": "Aplica los fundamentos de Java en un proyecto práctico de nivel junior.",
+  "roadmapJpaTitle": "Java desde cero – JPA e Hibernate con ORM",
+  "roadmapJpaSummary": "Introducción a la persistencia Java y al mapeo objeto-relacional.",
+  "roadmapSpringTitle": "Java desde cero – Primeros pasos con Spring Boot",
+  "roadmapSpringSummary": "Primeros pasos con Spring Boot.",
+  "roadmapIntroTitle": "JDevERP PRO – Introducción",
+  "roadmapIntroSummary": "Introducción al proyecto ERP práctico.",
+  "roadmapErdTitle": "JDevERP PRO – Diagrama entidad-relación (DER)",
+  "roadmapErdSummary": "Modelar las entidades y sus relaciones."
 }
