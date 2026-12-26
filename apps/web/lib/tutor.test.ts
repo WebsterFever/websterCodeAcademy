@@ -78,3 +78,29 @@ test('provider request is stateless, capped, localized, and uses only OpenAI Res
     assert.equal(await askOpenAI('fake-key',body,mock),'Practice casting.');
     await assert.rejects(askOpenAI('fake-key',body,async()=>new Response('',{status:429})));
 });
+
+import {validateTutorExample} from './tutor-example';
+test('selected Main method concept includes its exact reference call, and example prompt preserves that mechanism',()=>{
+    const base=getLesson('hello-java')!;
+    const lesson={...base,bullets:expandedBullets(base,'en'),conceptExamples:expandedExamplesFor(base.id)};
+    const context=curriculumContext(lesson,{lessonId:'hello-java',source:'concept',index:0,action:'example'});
+    assert.equal(context.conceptNumber,1);
+    assert.match(context.teachingText,/main/i);
+    assert.match(context.trustedSource,/greet\(\);/);
+    const body=tutorRequestBody('test-model','example','en',context);
+    assert.match(body.input,/new main must also call a separate method/);
+    assert.equal(body.text?.format.type,'json_schema');
+    assert.equal(body.text?.format.strict,true);
+    assert.match(body.instructions,/exactFocus and teachingText/);
+});
+test('generated example must be a complete safe-shaped project, not prose or a fragment',()=>{
+    const result={title:'Call another method',explanation:'main invokes welcome, which prints the message.',files:[{name:'Main.java',code:'public class Main { public static void main(String[] args) { welcome(); } static void welcome() { System.out.println("Welcome"); } }'}],input:'',expected:'Welcome'};
+    assert.equal(validateTutorExample(result).files[0].name,'Main.java');
+    assert.equal(validateTutorExample(result).expected,'Welcome');
+    for(const invalid of [
+        {...result,files:[{name:'Main.java',code:'System.out.println("Welcome");'}]},
+        {...result,files:[{name:'../Main.java',code:result.files[0].code}]},
+        {...result,files:[...result.files,...result.files]},
+        {...result,expected:5},{...result,input:'a'.repeat(4001)},'not JSON'
+    ])assert.throws(()=>validateTutorExample(invalid));
+});

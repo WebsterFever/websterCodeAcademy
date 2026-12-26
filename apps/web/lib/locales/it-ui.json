@@ -188,7 +188,7 @@
   "hideComments":"Nascondi commenti",
   "tutorAsk":"Chiedi all’IA",
   "tutorGuided":"Tutor guidato",
-  "tutorChoose":"Scegli una domanda su questa lezione.",
+  "tutorChoose":"Scegli una domanda sulla sezione subito sopra.",
   "tutorSimpler":"Spiegalo più semplicemente",
   "tutorAnotherExample":"Fammi un altro esempio",
   "tutorErrorQuestion":"Perché ottengo questo errore?",
@@ -199,6 +199,8 @@
   "tutorLimit":"Limite di utilizzo del tutor raggiunto. Riprova più tardi.",
   "tutorRunFirst":"Esegui prima il codice nell’editor. Se fallisce, chiedi qui di spiegare l’errore.",
   "tutorUnavailable":"Il tutor è temporaneamente non disponibile. Riprova tra poco.",
+  "tutorGeneratedExample":"Nuovo esempio interattivo",
+  "tutorPredictedOutput":"Output previsto della console (IA)",
   "tutorAccuracy":"L’IA può sbagliare. Controlla gli esempi prima di usarli.",
   "tutorPrivacy":"Per spiegare gli errori, il codice Java e i diagnostici dell’ultima esecuzione vengono condivisi con il fornitore IA. Non includere segreti o dati personali."
 }

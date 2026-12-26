@@ -188,7 +188,7 @@
   "hideComments":"Kommentare ausblenden",
   "tutorAsk":"KI fragen",
   "tutorGuided":"Geführter Tutor",
-  "tutorChoose":"Wähle eine Frage zu dieser Lektion.",
+  "tutorChoose":"Wähle eine Frage zum Abschnitt direkt darüber.",
   "tutorSimpler":"Einfacher erklären",
   "tutorAnotherExample":"Gib mir ein weiteres Beispiel",
   "tutorErrorQuestion":"Warum erhalte ich diesen Fehler?",
@@ -199,6 +199,8 @@
   "tutorLimit":"Nutzungslimit erreicht. Versuche es später erneut.",
   "tutorRunFirst":"Führe den Code zuerst im Editor aus. Bei einem Fehler kannst du ihn hier erklären lassen.",
   "tutorUnavailable":"Der Tutor ist vorübergehend nicht verfügbar. Versuche es gleich noch einmal.",
+  "tutorGeneratedExample":"Neues interaktives Beispiel",
+  "tutorPredictedOutput":"Erwartete Konsolenausgabe (KI)",
   "tutorAccuracy":"KI kann Fehler machen. Prüfe ihre Beispiele vor der Verwendung.",
   "tutorPrivacy":"Zur Fehlerhilfe werden Java-Code und Compilerdiagnostik der letzten Ausführung an den KI-Anbieter übermittelt. Füge niemals Geheimnisse oder personenbezogene Daten ein."
 }

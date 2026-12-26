@@ -652,3 +652,10 @@ html[data-theme="dark"] .tutor-panel{--tutor-bg:#1a3536;--tutor-line:#3a635c;--t
 .tutor-answer-content .code-sample{max-width:100%;min-width:0;margin:10px 0}
 .tutor-error{font-size:12px}
 .ide-expanded[data-focus="files"]>.tutor-panel,.ide-expanded[data-focus="input"]>.tutor-panel{display:none}
+.tutor-generated{min-width:0;margin-top:12px}
+.tutor-generated-heading{margin:0 0 8px}
+.tutor-generated-heading span{font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:750;color:var(--tutor-ink)}
+.tutor-generated-heading h4{font-size:14px;line-height:1.45;color:var(--tutor-ink);margin:4px 0 0;overflow-wrap:anywhere}
+.tutor-generated .concept-ide{max-width:100%;min-width:0;margin:0}
+.tutor-answer-content .tutor-output{max-width:100%;overflow:auto;white-space:pre;padding:10px;border:1px solid var(--tutor-line);border-radius:6px;font-size:12px}
+@media(max-width:600px){.tutor-response:has(.tutor-generated){padding:8px 5px}.tutor-response:has(.tutor-generated)>.tutor-response-title,.tutor-response:has(.tutor-generated)>.tutor-answer-content,.tutor-response:has(.tutor-generated)>small{padding-inline:4px}}

@@ -9,6 +9,7 @@ import {validateTutorRequest} from '@/lib/tutor-actions';
 import {curriculumContext} from '@/lib/tutor-context';
 import {verifyDiagnostic} from '@/lib/tutor-diagnostic';
 import {askOpenAI,tutorRequestBody} from '@/lib/tutor-provider';
+import {validateTutorExample} from '@/lib/tutor-example';
 
 export const runtime='nodejs';
 export const maxDuration=60;
@@ -43,6 +44,10 @@ export async function POST(req:Request){
         if(!permit.ok)return json({error:permit.status===429?'limit':'unavailable'},permit.status===429?429:503);
         const answer=await askOpenAI(key,tutorRequestBody(process.env.OPENAI_MODEL?.trim()||'gpt-6-luna',payload.action,locale,
             {...context,...(diagnostic?{actualRun:{status:diagnostic.status,submittedCode:diagnostic.code,compilerDiagnostic:diagnostic.diagnostic}}:{})}));
+        if(payload.action==='example'){
+            const example=validateTutorExample(JSON.parse(answer));
+            return json({answer:example.explanation,example:{...example,input:example.input||''}});
+        }
         return json({answer});
     }catch{return json({error:'unavailable'},503);}
 }

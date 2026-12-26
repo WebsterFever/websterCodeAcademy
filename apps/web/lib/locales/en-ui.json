@@ -188,7 +188,7 @@
   "hideComments":"Hide comments",
   "tutorAsk":"Ask AI",
   "tutorGuided":"Guided tutor",
-  "tutorChoose":"Choose one of the questions about this lesson.",
+  "tutorChoose":"Choose a question about the section directly above.",
   "tutorSimpler":"Explain it more simply",
   "tutorAnotherExample":"Give me another example",
   "tutorErrorQuestion":"Why am I getting this error?",
@@ -199,6 +199,8 @@
   "tutorLimit":"AI tutor usage limit reached. Try again later.",
   "tutorRunFirst":"Run the code in the editor first. If it fails, ask here to explain the error.",
   "tutorUnavailable":"The tutor is temporarily unavailable. Try again shortly.",
+  "tutorGeneratedExample":"New interactive example",
+  "tutorPredictedOutput":"Predicted console output (AI)",
   "tutorAccuracy":"AI can make mistakes. Check its examples before using them.",
   "tutorPrivacy":"For error help, Java code and compiler diagnostics from your last run are shared with the AI provider. Never include secrets or personal data."
 }
