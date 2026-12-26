@@ -625,3 +625,30 @@ html[data-theme="dark"] .java-explanation-line,html[data-theme="dark"] .java-exp
 .java-explanation-widget{box-sizing:border-box;white-space:pre-wrap;overflow-wrap:anywhere;font:italic 12px/1.6 Consolas,monospace;color:#28613e;background:#edf6ee;padding-block:4px;padding-inline-end:10px;border-left:2px solid #9eccaa;max-width:100%}
 html[data-theme="dark"] .java-explanation-widget{color:#a9d7a5;background:#203b32;border-color:#558469}
 @media(max-width:650px){.comment-toggle{min-height:44px}.code-comment-toolbar{padding:2px 7px}.java-explanation-widget{padding-inline-start:8px!important}}
+
+/* Guided tutor: a compact action panel, never an unrestricted chat box. */
+.tutor-panel{--tutor-bg:#f3f9f7;--tutor-line:#bfddd4;--tutor-ink:#164b40;--tutor-copy:#405d58;--tutor-button:#fff;min-width:0;border:1px solid var(--tutor-line);border-radius:9px;background:var(--tutor-bg);color:var(--tutor-ink);margin:12px 0 0;overflow:hidden}
+html[data-theme="dark"] .tutor-panel{--tutor-bg:#1a3536;--tutor-line:#3a635c;--tutor-ink:#b7f0df;--tutor-copy:#c5d9d5;--tutor-button:#213f40}
+.concept-ide>.tutor-panel,.example>.tutor-panel,.ide-shell>.tutor-panel{margin:10px;border-radius:8px}
+.tutor-summary{display:flex;align-items:center;gap:8px;padding:11px 12px;min-height:42px;font-size:13px;font-weight:750;cursor:pointer;list-style:none;line-height:1.4}
+.tutor-summary::-webkit-details-marker{display:none}
+.tutor-symbol{display:grid;place-items:center;width:25px;height:25px;flex-shrink:0;border-radius:7px;color:var(--tutor-ink);background:var(--tutor-button);border:1px solid var(--tutor-line);font-size:16px}
+.tutor-label{overflow-wrap:anywhere}
+.tutor-tag{margin-left:auto;font-size:10px;line-height:1.3;color:var(--tutor-copy);font-weight:600;text-align:right}
+.tutor-chevron{flex-shrink:0;font-size:16px}
+.tutor-panel[open] .tutor-chevron{transform:rotate(180deg)}
+.tutor-body{border-top:1px solid var(--tutor-line);padding:12px;min-width:0}
+.tutor-body .tutor-hint,.tutor-body .tutor-privacy{margin:0 0 10px;color:var(--tutor-copy);font-size:12px;line-height:1.65}
+.tutor-body .tutor-privacy{margin:10px 0 0;font-size:11px}
+.tutor-actions{display:grid;grid-template-columns:1fr;gap:7px}
+.tutor-question{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:1px solid var(--tutor-line);background:var(--tutor-button);color:var(--tutor-ink);border-radius:7px;padding:9px 11px;font-size:13px;line-height:1.4;font-weight:650;min-height:44px;overflow-wrap:anywhere}
+.tutor-question[aria-pressed="true"]{border:2px solid var(--accent);padding:8px 10px}
+.tutor-question:hover{border-color:var(--accent)}
+.tutor-question svg{flex-shrink:0}
+.tutor-response{margin-top:12px;border:1px solid var(--tutor-line);border-radius:7px;padding:10px;background:var(--tutor-button);color:var(--tutor-copy);font-size:13px;line-height:1.65;min-width:0;overflow-wrap:anywhere}
+.tutor-response-title{font-weight:750;color:var(--tutor-ink);margin:0 0 6px}
+.tutor-answer-content p{white-space:pre-wrap;margin:8px 0;font-size:13px;line-height:1.7;color:var(--tutor-copy)}
+.tutor-response small{display:block;font-size:11px;line-height:1.5;margin-top:10px;color:var(--tutor-copy)}
+.tutor-answer-content .code-sample{max-width:100%;min-width:0;margin:10px 0}
+.tutor-error{font-size:12px}
+.ide-expanded[data-focus="files"]>.tutor-panel,.ide-expanded[data-focus="input"]>.tutor-panel{display:none}

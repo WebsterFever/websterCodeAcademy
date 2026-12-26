@@ -185,5 +185,21 @@
   "deleteFileNamed": "{name} löschen",
   "requiredEntryFile": "Main.java ist zum Ausführen des Projekts erforderlich.",
   "showComments":"Kommentare anzeigen",
-  "hideComments":"Kommentare ausblenden"
+  "hideComments":"Kommentare ausblenden",
+  "tutorAsk":"KI fragen",
+  "tutorGuided":"Geführter Tutor",
+  "tutorChoose":"Wähle eine Frage zu dieser Lektion.",
+  "tutorWhy":"Warum funktioniert dieser Code?",
+  "tutorSimpler":"Einfacher erklären",
+  "tutorAnotherExample":"Gib mir ein weiteres Beispiel",
+  "tutorErrorQuestion":"Warum erhalte ich diesen Fehler?",
+  "tutorExercises":"Gib mir Übungen",
+  "tutorThinking":"Erklärung wird vorbereitet…",
+  "tutorAnswer":"Tutor-Antwort",
+  "tutorNotConfigured":"Der KI-Tutor ist noch nicht aktiviert.",
+  "tutorLimit":"Nutzungslimit erreicht. Versuche es später erneut.",
+  "tutorRunFirst":"Führe den Code zuerst im Editor aus. Bei einem Fehler kannst du ihn hier erklären lassen.",
+  "tutorUnavailable":"Der Tutor ist vorübergehend nicht verfügbar. Versuche es gleich noch einmal.",
+  "tutorAccuracy":"KI kann Fehler machen. Prüfe ihre Beispiele vor der Verwendung.",
+  "tutorPrivacy":"Zur Fehlerhilfe werden Java-Code und Compilerdiagnostik der letzten Ausführung an den KI-Anbieter übermittelt. Füge niemals Geheimnisse oder personenbezogene Daten ein."
 }

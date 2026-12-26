@@ -17,6 +17,7 @@ import CourseSidebar from '@/components/CourseSidebar';
 import {useLocale} from '@/components/LocaleProvider';
 import CommentToggle from '@/components/CommentToggle';
 import {commentDecoration} from '@/lib/comment-decoration';
+import TutorPanel from '@/components/TutorPanel';
 import {displayMessage,knownError,type DisplayMessage,type MessageKey} from '@/lib/i18n';
 
 function EditorLoading(){const {t}=useLocale();return <div className="editor-loading">{t('loadingEditor')}</div>;}
@@ -51,6 +52,7 @@ export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTr
     const [output,setOutput]=useState<DisplayMessage>({key:'initialOutput'});
     const [running,setRunning]=useState(false);
     const [runStatus,setRunStatus]=useState<MessageKey|''>('');
+    const [errorTicket,setErrorTicket]=useState<string|undefined>();
     const [showSolution,setShowSolution]=useState(false);
     const [error,setError]=useState<DisplayMessage>('');
     const [newFileOpen,setNewFileOpen]=useState(false);
@@ -161,10 +163,12 @@ export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTr
 
     function selectFile(name:string){persist(filesRef.current,name);}
     function updateCode(name:string,value:string){
+        setErrorTicket(undefined);
         persist(filesRef.current.map(file=>file.name===name?{...file,code:value}:file),name);
     }
 
     function loadProject(project:JavaFile[],message:MessageKey){
+        setErrorTicket(undefined);
         persist(clone(project),'Main.java');
         setInput(lesson.input||'');
         setOutput({key:message});
@@ -183,6 +187,7 @@ export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTr
         }
         if(filesRef.current.length>=MAX_FILES){setFileError('tooManyFiles');return;}
         if(filesRef.current.some(file=>file.name.toLowerCase()===name.toLowerCase())){setFileError('duplicateFile');return;}
+        setErrorTicket(undefined);
         persist([...filesRef.current,{name,code:`public class ${name.slice(0,-5)} {\n    // Write your code here.\n}\n`}],name);
         setNewFilename('');
         setNewFileOpen(false);
@@ -194,6 +199,7 @@ export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTr
         if(!window.confirm(t('confirmRemove',{name})))return;
         const remaining=filesRef.current.filter(file=>file.name!==name);
         const selected=current.name===name?'Main.java':current.name;
+        setErrorTicket(undefined);
         persist(remaining,selected);
         setFileError('');
         requestAnimationFrame(()=>document.getElementById(tabPrefix+'-tab-'+remaining.findIndex(file=>file.name===selected))?.focus({preventScroll:true}));
@@ -206,6 +212,7 @@ export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTr
         catch(e){const message=(e as Error).message;const key=knownError(message);setError(key?{key}:message);return;}
         inFlight.current=true;
         setRunning(true);
+        setErrorTicket(undefined);
         setError('');
         setRunStatus('runningJava');
         setOutput([{key:project.length===1?'compilingOne':'compiling',params:{count:project.length}},{key:'runningMain'}]);
@@ -215,6 +222,7 @@ export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTr
             const d=await r.json().catch(()=>null);
             if(r.status===401){location.replace(loginPath('/learn/'+lesson.id));return;}
             if(!r.ok||!d)throw Error(d?.message||'Compiler service unavailable. Try again shortly.');
+            if(JSON.stringify(project)===JSON.stringify(filesRef.current))setErrorTicket(typeof d.errorTicket==='string'?d.errorTicket:undefined);
             setOutput([d.stdout,d.stderr].filter(Boolean).join('\n')||{key:'noOutput'});
             setRunStatus(d.status==='success'?(d.passed?'exercisePassed':'processFinished'):d.status==='compile_error'?'compileError':d.status==='timeout'?'timeout':'runtimeError');
             if(d.passed&&d.progressSaved)setCompleted(previous=>Array.from(new Set([...previous,lesson.id])));
@@ -231,7 +239,7 @@ export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTr
             <div className="lesson-top"><span className="badge">{t(lesson.level==='Beginner'?'beginner':lesson.level==='Intermediate'?'intermediate':'advanced')}</span><span className="muted-text">◷ {t('minutes',{count:lesson.minutes})}</span></div>
             <h1 id="lesson-title">{lesson.title}</h1>
             <p className="curriculum-note">{t('foundationsModule',{number:lesson.module.slice(0,2)})}</p>
-            <div className="reading-intro"><p className="lead"><LessonText text={lesson.explanation}/></p></div>
+            <div className="reading-intro"><p className="lead"><LessonText text={lesson.explanation}/></p><TutorPanel key={lesson.id+"-intro"} lessonId={lesson.id} source="lesson"/></div>
             <nav className="reading-jump-links" aria-label={t('keyConcepts')}>
                 <a href="#lesson-key-concepts"><span aria-hidden="true">01</span>{t('keyConcepts')}</a>
                 <a href="#lesson-examples"><span aria-hidden="true">02</span>{t('exampleProject')}</a>
@@ -245,17 +253,20 @@ export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTr
                 <p className="project-hint">{t('exampleHint')}</p>
                 <CodeSample files={lesson.example}/>
                 {lesson.exampleOutput!==undefined&&<div className="example-result"><p className="expected-label">{t('expectedOutput')}</p><pre className="expected">{lesson.exampleOutput}</pre></div>}
+                <TutorPanel key={lesson.id+"-example"} lessonId={lesson.id} source="example"/>
             </div>
-            {lesson.additionalExamples?.map(example=><section className="example extra-example" key={example.id} aria-label={example.title}>
+            {lesson.additionalExamples?.map((example,extraIndex)=><section className="example extra-example" key={example.id} aria-label={example.title}>
                 <div className="example-head"><span>{example.title}</span><button className="text-button" onClick={()=>{loadProject(example.files,'exampleLoaded');document.getElementById('practice')?.scrollIntoView({behavior:'smooth'});}}>{t('tryExample')} →</button></div>
                 <p className="extra-example-description"><LessonText text={example.explanation}/></p>
                 <CodeSample files={example.files} label={example.title}/>
                 <div className="example-result"><p className="expected-label">{t('expectedOutput')}</p><pre className="expected">{example.expected}</pre></div>
+                <TutorPanel lessonId={lesson.id} source="extra" index={extraIndex}/>
             </section>)}
             <div id="lesson-challenge" className="exercise-card"><span className="eyebrow">{t('challenge')}</span><h2>{t('practiceTitle')}</h2>
                 <p><LessonText text={lesson.task}/></p><p className="expected-label">{t('expectedOutput')}</p><pre className="expected">{lesson.expected}</pre>
                 <button className="text-button" onClick={()=>setShowSolution(!showSolution)}>{t(showSolution?'hideSolution':'showSolution')}</button>
-                {showSolution&&<div className="solution-wrap"><CodeSample files={lesson.solution} label={t('solutionProjectLabel')}/></div>}
+                <TutorPanel key={lesson.id+"-exercise"} lessonId={lesson.id} source="exercise" exercise/>
+                {showSolution&&<div className="solution-wrap"><CodeSample files={lesson.solution} label={t('solutionProjectLabel')}/><TutorPanel lessonId={lesson.id} source="solution"/></div>}
             </div>
             <div className="lesson-nav">
                 {index>0?<Link className="secondary" href={'/learn/'+lessons[index-1].id}>← {t('previous')}</Link>:<span/>}
@@ -290,10 +301,11 @@ export default function Workspace({lesson,tracks}:{lesson:Lesson;tracks:CourseTr
                 </div>
             </div>
             <div className="run-controls"><button className="run" disabled={running} onClick={()=>run()}>{running?'◌ '+t('running'):'▶ '+t('runProject')}</button><button className="check" disabled={running} onClick={()=>run(true)}>✓ {t('checkExercise')}</button><span>Ctrl / ⌘ + Enter</span></div>
-            <div className="stdin-label ide-input-panel"><div className="ide-input-heading"><label htmlFor={tabPrefix+'-input'}>{t('standardInput')} <span>{t('optional')}</span></label>{panelButton('input','standardInput')}</div><textarea id={tabPrefix+'-input'} value={input} onChange={e=>setInput(e.target.value)} rows={2} maxLength={4000} placeholder={t('enterInput')}/></div>
+            <div className="stdin-label ide-input-panel"><div className="ide-input-heading"><label htmlFor={tabPrefix+'-input'}>{t('standardInput')} <span>{t('optional')}</span></label>{panelButton('input','standardInput')}</div><textarea id={tabPrefix+'-input'} value={input} onChange={e=>{setErrorTicket(undefined);setInput(e.target.value);}} rows={2} maxLength={4000} placeholder={t('enterInput')}/></div>
             {error&&<p role="alert" className="error">{displayMessage(error,t)}</p>}
-            <div className="ide-terminal"><div className="console-title"><span>{t('terminalOutput')}</span><div className="ide-panel-actions"><button onClick={()=>{setOutput('');setRunStatus('');}} className="text-button">{t('clear')}</button>{panelButton('console','terminalOutput')}</div></div>
+            <div className="ide-terminal"><div className="console-title"><span>{t('terminalOutput')}</span><div className="ide-panel-actions"><button onClick={()=>{setOutput('');setRunStatus('');setErrorTicket(undefined);}} className="text-button">{t('clear')}</button>{panelButton('console','terminalOutput')}</div></div>
             <pre className="console" aria-live="polite" tabIndex={0}>{displayMessage(output,t)}</pre><div className="console-status" role="status">{t(runStatus||'ready')}{completed.includes(lesson.id)&&<span> · {t('lessonCompleted')}</span>}</div></div>
+            <TutorPanel key={lesson.id+"-playground"} lessonId={lesson.id} source="playground" exercise errorTicket={errorTicket}/>
         </dialog>
     </main>;
 }

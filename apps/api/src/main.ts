@@ -5,6 +5,7 @@ import {NestFactory} from '@nestjs/core';
 import {Pool} from 'pg';
 import {randomBytes, scryptSync, timingSafeEqual, createHash} from 'node:crypto';
 import type {Request} from 'express';
+import {reserveTutorQuota,tutorQuotaSchema} from './tutor-quota';
 
 const digest=(s:string)=>createHash('sha256').update(s).digest('hex');
 function field(v:unknown,max:number,min=1):string {if(typeof v!=='string'||v.length>max||v.length<min) throw new BadRequestException('Invalid input');return v;}
@@ -16,6 +17,7 @@ CREATE TABLE IF NOT EXISTS academy_users (id UUID PRIMARY KEY, name TEXT NOT NUL
 CREATE TABLE IF NOT EXISTS academy_sessions (token_hash TEXT PRIMARY KEY, user_id UUID NOT NULL REFERENCES academy_users(id) ON DELETE CASCADE, expires_at TIMESTAMPTZ NOT NULL);
 CREATE TABLE IF NOT EXISTS academy_progress (user_id UUID REFERENCES academy_users(id) ON DELETE CASCADE, lesson_id TEXT NOT NULL, completed_at TIMESTAMPTZ DEFAULT now(), PRIMARY KEY(user_id,lesson_id));
 CREATE TABLE IF NOT EXISTS academy_run_quota (day DATE NOT NULL, scope TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(day,scope));
+${tutorQuotaSchema}
 `;
 @Injectable()
 class AcademyService implements OnModuleInit{
@@ -34,6 +36,7 @@ class AcademyService implements OnModuleInit{
  async logout(h:string|undefined){await this.db.query('DELETE FROM academy_sessions WHERE token_hash=$1',[this.token(h)]);return {ok:true};}
  async progress(h:string|undefined){const u=await this.user(h);const {rows}=await this.db.query('SELECT lesson_id FROM academy_progress WHERE user_id=$1 ORDER BY completed_at',[u.id]);return {completed:rows.map(r=>r.lesson_id)};}
  async complete(h:string|undefined,b:any){const u=await this.user(h);const id=field(b?.lessonId,100);if(!/^[a-z0-9-]+$/.test(id))throw new BadRequestException('Invalid lesson');await this.db.query('INSERT INTO academy_progress(user_id,lesson_id) VALUES($1,$2) ON CONFLICT DO NOTHING',[u.id,id]);return this.progress(h);}
+ async reserveTutor(h:string|undefined){const u=await this.user(h);return reserveTutorQuota(this.db,u.id);}
  async reserve(h:string|undefined){const u=await this.user(h);const c=await this.db.connect();try{await c.query('BEGIN');for(const [scope,limit] of [['global',Number(process.env.RUNS_GLOBAL_PER_DAY||100)],[u.id,Number(process.env.RUNS_PER_USER_PER_DAY||15)]] as const){if(!Number.isSafeInteger(limit)||limit<1||limit>10000)throw Error('Invalid runner limit');const r=await c.query('INSERT INTO academy_run_quota(day,scope,count) VALUES(current_date,$1,1) ON CONFLICT(day,scope) DO UPDATE SET count=academy_run_quota.count+1 WHERE academy_run_quota.count<$2 RETURNING count',[scope,limit]);if(!r.rowCount)throw new HttpException('Daily code execution limit reached. Try again tomorrow.',429);}await c.query('COMMIT');return {ok:true};}catch(e){await c.query('ROLLBACK');throw e;}finally{c.release();}}
 }
 @Controller()
@@ -48,6 +51,7 @@ class AcademyController{
  @Get('auth/me') me(@Headers('authorization') h?:string){return this.svc.user(h);}
  @Get('progress') progress(@Headers('authorization') h?:string){return this.svc.progress(h);}
  @Post('progress') complete(@Headers('authorization') h:string,@Body() b:any){return this.svc.complete(h,b);}
+ @Post('tutor/reserve') reserveTutor(@Headers('authorization') h?:string){return this.svc.reserveTutor(h);}
  @Post('runs/reserve') reserve(@Headers('authorization') h?:string){return this.svc.reserve(h);}
 }
 @Module({controllers:[AcademyController],providers:[AcademyService]})class AppModule{}

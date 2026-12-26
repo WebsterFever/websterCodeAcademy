@@ -185,5 +185,21 @@
   "deleteFileNamed": "Delete {name}",
   "requiredEntryFile": "Main.java is required to run the project.",
   "showComments":"Show comments",
-  "hideComments":"Hide comments"
+  "hideComments":"Hide comments",
+  "tutorAsk":"Ask AI",
+  "tutorGuided":"Guided tutor",
+  "tutorChoose":"Choose one of the questions about this lesson.",
+  "tutorWhy":"Why does this code work?",
+  "tutorSimpler":"Explain it more simply",
+  "tutorAnotherExample":"Give me another example",
+  "tutorErrorQuestion":"Why am I getting this error?",
+  "tutorExercises":"Give me exercises",
+  "tutorThinking":"Preparing your explanation…",
+  "tutorAnswer":"Tutor answer",
+  "tutorNotConfigured":"The AI tutor is not enabled yet.",
+  "tutorLimit":"AI tutor usage limit reached. Try again later.",
+  "tutorRunFirst":"Run the code in the editor first. If it fails, ask here to explain the error.",
+  "tutorUnavailable":"The tutor is temporarily unavailable. Try again shortly.",
+  "tutorAccuracy":"AI can make mistakes. Check its examples before using them.",
+  "tutorPrivacy":"For error help, Java code and compiler diagnostics from your last run are shared with the AI provider. Never include secrets or personal data."
 }

@@ -1,5 +1,7 @@
 import {NextResponse} from 'next/server';
-import {authorizedMutation,api} from '@/lib/backend';
+import {cookies} from 'next/headers';
+import {issueDiagnostic} from '@/lib/tutor-diagnostic';
+import {authorizedMutation,api,cookieName} from '@/lib/backend';
 import {validateRun,runJava} from '@/lib/runner';
 import {getLesson,matches} from '@/lib/course';
 import {hasValidSession} from '@/lib/session';
@@ -17,6 +19,7 @@ export async function POST(req:Request){
  const result=await runJava(payload.files,payload.input);
  const passed=!payload.exampleOnly&&result.status==='success'&&payload.input===(lesson.input||'')&&matches(result.stdout,lesson.expected);
  if(passed){const saved=await api('progress','POST',{lessonId:lesson.id});return NextResponse.json({...result,passed,progressSaved:saved.ok});}
- return NextResponse.json({...result,passed:false,progressSaved:false});
+ const errorTicket=issueDiagnostic(payload.lessonId,payload.files,result,(await cookies()).get(cookieName)?.value||'');
+ return NextResponse.json({...result,passed:false,progressSaved:false,...(errorTicket?{errorTicket}:{})});
  }catch(e){return NextResponse.json({message:'Compiler service unavailable or timed out. Check configuration and try again.'},{status:503});}
 }

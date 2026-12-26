@@ -14,12 +14,13 @@ import FileTabs from './FileTabs';
 import {useLocale} from './LocaleProvider';
 import CommentToggle from './CommentToggle';
 import {commentDecoration} from '@/lib/comment-decoration';
+import TutorPanel from './TutorPanel';
 
 const Editor=dynamic(()=>import('@uiw/react-codemirror'),{ssr:false});
 const extensions=[java()];
 
 // Keep examples independent from the exercise draft and from one another.
-export default function ConceptIDE({example,lessonId}:{example:ConceptExample;lessonId:string}){
+export default function ConceptIDE({example,lessonId,conceptIndex}:{example:ConceptExample;lessonId:string;conceptIndex:number}){
     const {t,locale}=useLocale();
     const {theme}=useAcademyTheme();
     const prefix=useId();
@@ -32,6 +33,7 @@ export default function ConceptIDE({example,lessonId}:{example:ConceptExample;le
     const [running,setRunning]=useState(false);
     const [output,setOutput]=useState<DisplayMessage|null>(null);
     const [status,setStatus]=useState<MessageKey|null>(null);
+    const [errorTicket,setErrorTicket]=useState<string|undefined>();
     const inFlight=useRef(false);
     const file=files.find(f=>f.name===active)||files[0];
 
@@ -39,6 +41,7 @@ export default function ConceptIDE({example,lessonId}:{example:ConceptExample;le
         if(inFlight.current)return;
         inFlight.current=true;
         setRunning(true);
+        setErrorTicket(undefined);
         setStatus('runningJava');
         setOutput({key:'runningMain'});
         try{
@@ -50,6 +53,7 @@ export default function ConceptIDE({example,lessonId}:{example:ConceptExample;le
             if(response.status===401){location.replace(loginPath('/learn/'+lessonId));return;}
             const result=await response.json().catch(()=>null);
             if(!response.ok||!result)throw Error(result?.message||'Compiler service unavailable. Try again shortly.');
+            setErrorTicket(typeof result.errorTicket==='string'?result.errorTicket:undefined);
             setOutput([result.stdout,result.stderr].filter(Boolean).join('\n')||{key:'noOutput'});
             setStatus(result.status==='success'?'processFinished':result.status==='compile_error'?'compileError':result.status==='timeout'?'timeout':'runtimeError');
         }catch(err){
@@ -60,6 +64,7 @@ export default function ConceptIDE({example,lessonId}:{example:ConceptExample;le
         }finally{setRunning(false);inFlight.current=false;}
     }
     function reset(){
+        setErrorTicket(undefined);
         setFiles(example.files.map(f=>({...f})));
         setActive(example.files[0].name);
         setInput(example.input||'');
@@ -77,15 +82,16 @@ export default function ConceptIDE({example,lessonId}:{example:ConceptExample;le
             <div className="concept-edit-file">{file.name}</div>
             <div className="code-comment-toolbar"><CommentToggle show={commentsVisible} onChange={setCommentsVisible}/></div>
             <Editor key={file.name} value={file.code} editable={!running} theme={theme==='dark'?oneDark:'light'} extensions={editorExtensions}
-                onChange={code=>setFiles(previous=>previous.map(f=>f.name===file.name?{...f,code}:f))}
+                onChange={code=>{setErrorTicket(undefined);setFiles(previous=>previous.map(f=>f.name===file.name?{...f,code}:f));}}
                 minHeight="90px" maxHeight="380px" basicSetup={{lineNumbers:true,foldGutter:false,highlightActiveLine:true,bracketMatching:true,closeBrackets:true}}
                 aria-label={t('sourceCode',{name:file.name})}/>
         </div>:<div id={prefix+'-editor'}><CodeSample files={files} compact commentsVisible={commentsVisible} onCommentsChange={setCommentsVisible}/></div>}
-        {(example.input!==undefined||editing)&&<label className="concept-stdin">{t('standardInput')}<textarea rows={2} maxLength={4000} disabled={running} value={input} onChange={e=>setInput(e.target.value)} placeholder={t('enterInput')}/></label>}
+        {(example.input!==undefined||editing)&&<label className="concept-stdin">{t('standardInput')}<textarea rows={2} maxLength={4000} disabled={running} value={input} onChange={e=>{setErrorTicket(undefined);setInput(e.target.value);}} placeholder={t('enterInput')}/></label>}
         <div className="concept-result">
             <div className="concept-output-label">{output===null?t('expectedOutput'):t('terminalOutput')}</div>
             <pre aria-live="polite">{output===null?example.expected:displayMessage(output,t)}</pre>
             {status&&<div role="status" className="concept-run-status">{t(status)}</div>}
         </div>
+        <TutorPanel lessonId={lessonId} source="concept" index={conceptIndex} errorTicket={errorTicket}/>
     </div>;
 }

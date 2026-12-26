@@ -185,5 +185,21 @@
   "deleteFileNamed": "Elimina {name}",
   "requiredEntryFile": "Main.java è necessario per eseguire il progetto.",
   "showComments":"Mostra commenti",
-  "hideComments":"Nascondi commenti"
+  "hideComments":"Nascondi commenti",
+  "tutorAsk":"Chiedi all’IA",
+  "tutorGuided":"Tutor guidato",
+  "tutorChoose":"Scegli una domanda su questa lezione.",
+  "tutorWhy":"Perché questo codice funziona?",
+  "tutorSimpler":"Spiegalo più semplicemente",
+  "tutorAnotherExample":"Fammi un altro esempio",
+  "tutorErrorQuestion":"Perché ottengo questo errore?",
+  "tutorExercises":"Dammi degli esercizi",
+  "tutorThinking":"Preparazione della spiegazione…",
+  "tutorAnswer":"Risposta del tutor",
+  "tutorNotConfigured":"Il tutor IA non è ancora attivo.",
+  "tutorLimit":"Limite di utilizzo del tutor raggiunto. Riprova più tardi.",
+  "tutorRunFirst":"Esegui prima il codice nell’editor. Se fallisce, chiedi qui di spiegare l’errore.",
+  "tutorUnavailable":"Il tutor è temporaneamente non disponibile. Riprova tra poco.",
+  "tutorAccuracy":"L’IA può sbagliare. Controlla gli esempi prima di usarli.",
+  "tutorPrivacy":"Per spiegare gli errori, il codice Java e i diagnostici dell’ultima esecuzione vengono condivisi con il fornitore IA. Non includere segreti o dati personali."
 }
