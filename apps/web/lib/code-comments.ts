@@ -156,7 +156,8 @@ export function explainCode(code:string,locale:Locale='en'):Note[]{
             case 'InstanceofExpression':add(n,'instanceof');break;
             case 'ArrayInitializer':if(n.parent?.name==='ArrayInitializer')add(n,'row');break;
             case 'ObjectCreationExpression':
-                if(n.parent?.name!=='VariableDeclarator'){
+                if(raw(n).startsWith('new Scanner(System.in)'))add(n,'inputScanner');
+                else if(n.parent?.name!=='VariableDeclarator'){
                     const type=shorten(raw(children(n).find(node=>/Type/.test(node.name))));
                     if(type)add(n,'createObject',{type});
                 }
@@ -180,6 +181,10 @@ export function explainCode(code:string,locale:Locale='en'):Note[]{
                 const pos=methodNode||n;
                 if(method==='println'&&raw(n).startsWith('System.out.')){
                     add(pos,'print',{value:shorten(raw(n.getChild('ArgumentList')).replace(/^\(|\)$/g,''))||'""'});
+                }else if(method==='useLocale'&&raw(n).includes('Locale.US')){
+                    add(pos,'scannerLocale');
+                }else if(method==='close'&&raw(n).startsWith('scanner.')){
+                    add(pos,'closeResource');
                 }else if(method==='of'&&raw(n).startsWith('List.of(')){
                     add(pos,'listOf');
                 }else if(/^comparing(?:Int|Long|Double)?$/.test(method)&&raw(n).startsWith('Comparator.')){

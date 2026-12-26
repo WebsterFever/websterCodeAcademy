@@ -124,11 +124,20 @@
     },
     "jp-scanner": {
       "title": "Lendo dados com Scanner",
-      "explanation": "A aula de Scanner lê nome, idade e salário. A entrada padrão nesta IDE funciona como digitar no console do Eclipse: insira cada valor na caixa de entrada e execute.",
+      "explanation": "Até agora, a maioria dos valores dos nossos programas Java foi escrita diretamente no código. Scanner permite que o usuário informe valores durante a execução, como o nome de um aluno ou o salário de um funcionário. Java lê a entrada, converte para o tipo solicitado e armazena em uma variável. No Eclipse, você digita cada resposta no console. Neste site, informe as respostas em ENTRADA PADRÃO antes de clicar em Executar projeto. Todos os exemplos abaixo têm dados iniciais que você pode alterar para observar o resultado.",
       "bullets": [
-        "nextLine lê uma linha completa.",
-        "nextInt lê um valor inteiro.",
-        "Use Locale.US para uma entrada decimal previsível nestes exercícios."
+        "O que é Scanner? Scanner é uma classe da biblioteca padrão do Java que lê e interpreta entradas. Em vez de escrever um nome fixo no código, o programa pode ler um nome diferente a cada execução. Ela pertence a java.util, por isso importe com import java.util.Scanner;",
+        "Criar o scanner — Scanner scanner = new Scanner(System.in); cria um objeto Scanner. O primeiro Scanner é a classe/o tipo, scanner é o nome da variável, new cria o objeto e System.in é o fluxo de entrada padrão do Java (normalmente o teclado em um console local). Esse objeto permite ler dados com métodos como nextLine().",
+        "Fazer uma pergunta ao usuário: System.out.println mostra uma mensagem para indicar o que a pessoa deve informar. Ele não lê os dados. A próxima instrução, scanner.nextLine(), recebe a resposta. Nesta IDE online, os dados são fornecidos antes da execução; por isso o console mostra a pergunta e o resultado sem repetir o que foi digitado.",
+        "Ler um nome completo com nextLine(): String name = scanner.nextLine(); lê todo o restante da linha, incluindo espaços, e consome a quebra de linha. Retorna uma String armazenada em name. Teste Alex Smith ou seu próprio nome completo.",
+        "next() e nextLine(): next() lê um token, normalmente até encontrar um espaço em branco. nextLine() lê o restante da linha. Para Alex Smith, next() retorna primeiro Alex; outro next() retorna Smith. Para nomes completos ou endereços, use nextLine().",
+        "Ler inteiros com nextInt(): int age = scanner.nextInt(); ignora espaços iniciais e lê o próximo token inteiro, convertendo para int. Se o usuário informar 25, age contém um número e não o texto \"25\". Java pode calcular age + 1 diretamente.",
+        "Ler números decimais com nextDouble(): double salary = scanner.nextDouble(); lê um token e o converte em double, permitindo valores como 1500.50. É útil para aprender entrada numérica; para cálculos monetários exatos, use posteriormente BigDecimal em vez de double.",
+        "Formato decimal e Locale: import java.util.Locale; e scanner.useLocale(Locale.US) instruem Scanner a interpretar números segundo as convenções dos EUA, com ponto decimal (1500.50). Algumas regiões usam vírgula. Usamos Locale.US para que os exemplos funcionem igualmente nos seis idiomas.",
+        "O erro comum entre nextInt() e nextLine(): nextInt() consome o número, mas normalmente deixa a quebra de linha. Um nextLine() imediatamente depois pode retornar uma String vazia, pois lê o restante da linha atual. Se a próxima resposta estiver em uma nova linha, chame nextLine() uma vez para consumir esse restante e novamente para ler a resposta real. Execute o exemplo e observe os colchetes vazios.",
+        "Validar antes de ler: nextInt() lança InputMismatchException se o próximo token não for um int válido; também pode falhar se não houver mais entrada. Use hasNextInt() para verificar primeiro. Troque abc por 25 no exemplo: o mesmo código trata os dois casos.",
+        "Ler várias informações e usá-las juntas: o programa completo lê o nome como String, a idade como int e o salário como double, nessa ordem. System.out.println(name + \", \" + age + \", \" + salary) junta o texto e os valores em uma linha. Informe três linhas separadas: Maya, depois 25, depois 1500. O resultado é Maya, 25, 1500.0.",
+        "Fechar o scanner quando terminar: scanner.close() libera o recurso de entrada. Quando Scanner utiliza System.in, fechar o objeto também fecha System.in. Use um Scanner para o programa e feche-o somente quando não precisar mais de dados. Neste programa independente, isso acontece após ler todas as respostas."
       ],
       "task": "Leia o nome, a idade e o salário fornecidos. Imprima-os separados por vírgulas."
     },
