@@ -254,12 +254,19 @@ export const javaProLessons: Lesson[] = [
     "title": "Local type inference with var",
     "level": "Beginner",
     "minutes": 15,
-    "explanation": "The source compares Integer with var age, Float with var and Double with var. var asks the compiler to infer a local variable’s type from its initial value. It does not make Java dynamically typed.",
+    "explanation": "Instead of writing the type of every local variable, you can let Java determine it from the expression on the right of =. For example, int age = 38; and var age = 38; declare the same type of variable. This feature is called local type inference and was introduced in Java 10. It is not a new data type: the compiler simply fills in the type for you.",
     "bullets": [
-      "var age = 38 infers int, not Integer.",
-      "Use 38F for float; 38.0 is double.",
-      "var requires an initializer and cannot declare instance fields."
+      "How var works: in var inferredAge = 38; Java looks at 38, recognizes an int literal, and treats inferredAge as an int. The variable has a type even though you did not write it.",
+      "Line 4 — Integer age = 38; explicitly declares a wrapper object. Line 5 — var inferredAge = 38; infers the primitive int, not Integer. To infer an Integer, initialize var with an Integer object, such as Integer.valueOf(38).",
+      "Lines 6–7: Float rate = 38F; declares a wrapper. var inferredRate = 38F; infers float because the F suffix makes the literal a float. Without F, 38.0 would be double.",
+      "Line 8 — var average = 38.0; infers double. 38 is int, 38F is float, 38.0 is double, and 38L is long. Java chooses according to the initial expression, not the variable name.",
+      "Lines 9–11: inferredAge + 2 is the int 40, inferredRate + 2F is the float 40.0, and average + 2 is the double 40.0. The console shows 40, 40.0 and 40.0 on separate lines.",
+      "The type stays fixed: var quantity = 10; can later receive another int such as 20, but quantity = \"twenty\"; is a compilation error. Java is still statically typed.",
+      "An initial value is required: var number; is invalid because Java cannot infer a type. var number = null; is also invalid because null alone does not identify a type. Write Integer number = null; if a nullable Integer is needed.",
+      "Where to use it: use var for local variables inside methods or blocks when the expression makes the type obvious. Do not use it for fields, ordinary method parameters or method return types.",
+      "When to choose it: var can reduce repetitive type declarations, but use an explicit type if it makes the business meaning or numeric precision clearer. Readability is more important than making every declaration shorter."
     ],
+    "exampleOutput": "40\n40.0\n40.0",
     "example": [
       {
         "name": "Main.java",

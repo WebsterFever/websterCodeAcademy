@@ -105,6 +105,88 @@ export const extraExamples:Record<string,ExtraExample[]> = {
                 pt:{title:'Exemplo 4: Boxing, unboxing e null',explanation:"Integer.valueOf(age) converte explicitamente o primitivo 38 em um objeto Integer. boxed.intValue() recupera explicitamente o valor int desse objeto. Essas chamadas ilustram as conversões automáticas do exemplo 1. unknownAge é null: nenhum objeto foi atribuído e o console imprime null. Um int não pode guardar null. Nunca converta unknownAge diretamente para int: isso causaria uma NullPointerException, pois não há objeto Integer do qual recuperar um número. Isso importa quando um campo do banco pode estar ausente."}
             }
         }
+    ],
+    // Additional comparisons based on OperadorVar.java.
+    'jp-var':[
+        {
+            id:'infer-from-values',
+            files:main(`public class Main {
+
+    public static void main(String[] args) {
+        var age = 38;           // int
+        var population = 38L;   // long
+        var rate = 38F;         // float
+        var average = 38.0;     // double
+        var name = "Alex";      // String
+        var active = true;      // boolean
+
+        System.out.println(age);
+        System.out.println(population);
+        System.out.println(rate);
+        System.out.println(average);
+        System.out.println(name);
+        System.out.println(active);
+    }
+}`),
+            expected:'38\n38\n38.0\n38.0\nAlex\ntrue',
+            text:{
+                en:{title:'Example 2: Infer types from different values',explanation:'The compiler infers six different types from six initial expressions. Notice that 38 and 38L print the same digits, while 38F and 38.0 print the same decimal text. Console output alone does not tell you the type. The literal suffix or expression determines it. Comments show the inferred types. Change one initial literal and run again.'},
+                fr:{title:'Exemple 2 : Déduire les types de différentes valeurs',explanation:'Le compilateur déduit six types à partir de six expressions initiales. 38 et 38L affichent les mêmes chiffres, tandis que 38F et 38.0 affichent le même texte décimal. La sortie console seule ne révèle pas le type. Le suffixe du littéral ou l’expression le détermine. Les commentaires indiquent les types déduits. Modifiez un littéral et relancez.'},
+                es:{title:'Ejemplo 2: Inferir tipos de distintos valores',explanation:'El compilador infiere seis tipos a partir de seis expresiones iniciales. 38 y 38L imprimen los mismos dígitos, mientras que 38F y 38.0 imprimen el mismo texto decimal. La salida por sí sola no revela el tipo. El sufijo del literal o la expresión lo determina. Los comentarios muestran los tipos inferidos. Cambia un literal y vuelve a ejecutar.'},
+                it:{title:'Esempio 2: Inferire tipi da valori diversi',explanation:'Il compilatore deduce sei tipi da sei espressioni iniziali. 38 e 38L stampano le stesse cifre, mentre 38F e 38.0 stampano lo stesso testo decimale. La sola console non rivela il tipo. Il suffisso del letterale o l’espressione lo determina. I commenti indicano i tipi dedotti. Cambia un letterale e riesegui.'},
+                de:{title:'Beispiel 2: Typen aus unterschiedlichen Werten ableiten',explanation:'Der Compiler leitet sechs Typen aus sechs Anfangsausdrücken ab. 38 und 38L geben dieselben Ziffern aus, 38F und 38.0 denselben Dezimaltext. Die Konsolenausgabe allein verrät den Typ nicht. Das Literal-Suffix oder der Ausdruck bestimmt ihn. Die Kommentare zeigen die abgeleiteten Typen. Ändere ein Literal und führe das Programm erneut aus.'},
+                pt:{title:'Exemplo 2: Inferir tipos de valores diferentes',explanation:'O compilador infere seis tipos a partir de seis expressões iniciais. 38 e 38L imprimem os mesmos dígitos, enquanto 38F e 38.0 imprimem o mesmo texto decimal. A saída do console sozinha não revela o tipo. O sufixo do literal ou a expressão determina o tipo. Os comentários mostram os tipos inferidos. Altere um literal e execute novamente.'}
+            }
+        },
+        {
+            id:'infer-wrapper',
+            files:main(`public class Main {
+
+    public static void main(String[] args) {
+        var age = Integer.valueOf(38);
+        var rate = Float.valueOf(38F);
+        var average = Double.valueOf(38.0);
+
+        System.out.println(age.getClass().getSimpleName());
+        System.out.println(rate.getClass().getSimpleName());
+        System.out.println(average.getClass().getSimpleName());
+    }
+}`),
+            expected:'Integer\nFloat\nDouble',
+            text:{
+                en:{title:'Example 3: var can also infer objects',explanation:'Integer.valueOf returns an Integer object, so var age infers Integer, not int. Float.valueOf and Double.valueOf return wrapper objects too. getClass().getSimpleName() prints each object’s class name. These calls work because the variables hold objects. A primitive int does not have object methods. This example demonstrates that var depends on the actual initial expression.'},
+                fr:{title:'Exemple 3 : var peut aussi déduire des objets',explanation:'Integer.valueOf renvoie un objet Integer, donc var age déduit Integer et non int. Float.valueOf et Double.valueOf renvoient également des objets enveloppes. getClass().getSimpleName() affiche le nom de la classe de chaque objet. Ces appels fonctionnent car les variables contiennent des objets. Un int primitif ne possède pas de méthodes d’objet. var dépend de l’expression initiale réelle.'},
+                es:{title:'Ejemplo 3: var también puede inferir objetos',explanation:'Integer.valueOf devuelve un objeto Integer, por lo que var age infiere Integer y no int. Float.valueOf y Double.valueOf también devuelven objetos envoltorio. getClass().getSimpleName() imprime el nombre de la clase del objeto. Estas llamadas funcionan porque las variables contienen objetos. Un int primitivo no tiene métodos de objeto. var depende de la expresión inicial real.'},
+                it:{title:'Esempio 3: var può inferire anche oggetti',explanation:'Integer.valueOf restituisce un oggetto Integer, quindi var age deduce Integer e non int. Float.valueOf e Double.valueOf restituiscono oggetti wrapper. getClass().getSimpleName() stampa il nome della classe di ogni oggetto. Queste chiamate funzionano perché le variabili contengono oggetti. Un int primitivo non ha metodi di oggetto. var dipende dall’espressione iniziale effettiva.'},
+                de:{title:'Beispiel 3: var kann auch Objekte ableiten',explanation:'Integer.valueOf gibt ein Integer-Objekt zurück, daher leitet var age Integer statt int ab. Float.valueOf und Double.valueOf geben ebenfalls Wrapper-Objekte zurück. getClass().getSimpleName() gibt den Klassennamen des jeweiligen Objekts aus. Diese Aufrufe funktionieren, weil die Variablen Objekte enthalten. Ein primitives int hat keine Objektmethoden. var hängt vom tatsächlichen Anfangsausdruck ab.'},
+                pt:{title:'Exemplo 3: var também pode inferir objetos',explanation:'Integer.valueOf retorna um objeto Integer, então var age infere Integer, não int. Float.valueOf e Double.valueOf também retornam objetos wrapper. getClass().getSimpleName() imprime o nome da classe de cada objeto. Essas chamadas funcionam porque as variáveis contêm objetos. Um int primitivo não tem métodos de objeto. var depende da expressão inicial real.'}
+            }
+        },
+        {
+            id:'fixed-type',
+            files:main(`public class Main {
+
+    public static void main(String[] args) {
+        var quantity = 10;
+        quantity = 20; // Valid: still an int
+
+        // quantity = "twenty"; // Error: String is not int
+        // var missing;         // Error: no initializer
+        // var unknown = null;  // Error: cannot infer type
+
+        System.out.println(quantity);
+    }
+}`),
+            expected:'20',
+            text:{
+                en:{title:'Example 4: var does not change type',explanation:'Run this valid program first: quantity is inferred as int, reassigned to 20, and printed. The three invalid statements are comments. In the IDE, try removing the comment marks from one invalid statement at a time, run it, read the compiler error, then restore the comment. This shows that the compiler enforces the inferred type and requires an initial expression with a known type.'},
+                fr:{title:'Exemple 4 : var ne change pas de type',explanation:'Exécutez d’abord ce programme valide : quantity est déduit comme int, reçoit 20 puis est affiché. Les trois instructions invalides sont commentées. Dans l’IDE, décommentez une instruction invalide à la fois, exécutez, lisez l’erreur de compilation puis restaurez le commentaire. Le compilateur impose le type déduit et exige une expression initiale dont le type est connu.'},
+                es:{title:'Ejemplo 4: var no cambia de tipo',explanation:'Ejecuta primero este programa válido: quantity se infiere como int, recibe 20 y se imprime. Las tres instrucciones inválidas son comentarios. En el IDE, descomenta una instrucción inválida a la vez, ejecuta, lee el error de compilación y vuelve a comentarla. El compilador exige el tipo inferido y una expresión inicial de tipo conocido.'},
+                it:{title:'Esempio 4: var non cambia tipo',explanation:'Esegui prima il programma valido: quantity è dedotto come int, riceve 20 e viene stampato. Le tre istruzioni non valide sono commentate. Nell’IDE togli il commento a una sola istruzione non valida per volta, esegui, leggi l’errore del compilatore e ripristina il commento. Il compilatore impone il tipo dedotto e richiede un’espressione iniziale di tipo noto.'},
+                de:{title:'Beispiel 4: var ändert seinen Typ nicht',explanation:'Führe zuerst dieses gültige Programm aus: quantity wird als int abgeleitet, erhält 20 und wird ausgegeben. Die drei ungültigen Anweisungen sind auskommentiert. Entferne in der IDE jeweils die Kommentarzeichen einer ungültigen Anweisung, führe sie aus, lies den Compilerfehler und kommentiere sie wieder aus. Der Compiler erzwingt den abgeleiteten Typ und benötigt einen Anfangsausdruck mit bekanntem Typ.'},
+                pt:{title:'Exemplo 4: var não muda de tipo',explanation:'Execute primeiro este programa válido: quantity é inferido como int, recebe 20 e é impresso. As três instruções inválidas estão comentadas. Na IDE, remova o comentário de uma instrução inválida por vez, execute, leia o erro de compilação e restaure o comentário. O compilador impõe o tipo inferido e exige uma expressão inicial de tipo conhecido.'}
+            }
+        }
     ]
 };
 

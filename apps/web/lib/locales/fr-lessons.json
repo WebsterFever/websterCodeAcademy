@@ -78,11 +78,17 @@
     },
     "jp-var": {
       "title": "Inférence de type local avec var",
-      "explanation": "Le code source compare Integer avec var age, Float avec var et Double avec var. var demande au compilateur de déduire le type d’une variable locale à partir de sa valeur initiale. Java ne devient pas pour autant un langage à typage dynamique.",
+      "explanation": "Au lieu d’écrire le type de chaque variable locale, vous pouvez laisser Java le déterminer à partir de l’expression à droite de =. Par exemple, int age = 38; et var age = 38; déclarent le même type de variable. Cette inférence de type local a été introduite dans Java 10. Ce n’est pas un nouveau type de données : le compilateur détermine simplement le type pour vous.",
       "bullets": [
-        "var age = 38 déduit int, et non Integer.",
-        "Utilisez 38F pour float ; 38.0 est un double.",
-        "var nécessite une valeur initiale et ne permet pas de déclarer les champs d’instance."
+        "Fonctionnement de var : dans var inferredAge = 38; Java reconnaît 38 comme un littéral int et traite inferredAge comme un int. La variable possède un type même si vous ne l’avez pas écrit.",
+        "Ligne 4 — Integer age = 38; déclare explicitement un objet enveloppe. Ligne 5 — var inferredAge = 38; déduit le primitif int, pas Integer. Pour déduire Integer, initialisez var avec un objet Integer, comme Integer.valueOf(38).",
+        "Lignes 6–7 : Float rate = 38F; déclare une classe enveloppe. var inferredRate = 38F; déduit float car le suffixe F indique un littéral float. Sans F, 38.0 serait double.",
+        "Ligne 8 — var average = 38.0; déduit double. 38 est int, 38F est float, 38.0 est double et 38L est long. Java choisit selon l’expression initiale, pas le nom de la variable.",
+        "Lignes 9–11 : inferredAge + 2 donne l’entier 40, inferredRate + 2F donne le float 40.0 et average + 2 donne le double 40.0. La console affiche 40, 40.0 et 40.0 sur des lignes séparées.",
+        "Le type reste fixe : var quantity = 10; peut ensuite recevoir un autre int, comme 20, mais quantity = \"twenty\"; provoque une erreur de compilation. Java reste statiquement typé.",
+        "Valeur initiale obligatoire : var number; est invalide car Java ne peut pas déduire le type. var number = null; est également invalide car null seul ne précise aucun type. Écrivez Integer number = null; si nécessaire.",
+        "Où l’utiliser : var convient aux variables locales dans une méthode ou un bloc si l’expression rend le type évident. Ne l’utilisez pas pour les champs, les paramètres ordinaires de méthode ou les types de retour.",
+        "Quand le choisir : var réduit les déclarations redondantes, mais préférez un type explicite s’il clarifie le sens métier ou la précision numérique. La lisibilité prime sur la brièveté."
       ],
       "task": "Déclarez var total = 12.5 et affichez total multiplié par 2."
     },
