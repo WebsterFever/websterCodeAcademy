@@ -5,7 +5,7 @@ import {NestFactory} from '@nestjs/core';
 import {Pool} from 'pg';
 import {randomBytes, scryptSync, timingSafeEqual, createHash} from 'node:crypto';
 import type {Request} from 'express';
-import {reserveTutorQuota,tutorQuotaSchema} from './tutor-quota';
+import {reserveTutorQuota,tutorQuotaSchema,unlimitedTutorTesting} from './tutor-quota';
 
 const digest=(s:string)=>createHash('sha256').update(s).digest('hex');
 function field(v:unknown,max:number,min=1):string {if(typeof v!=='string'||v.length>max||v.length<min) throw new BadRequestException('Invalid input');return v;}
@@ -22,7 +22,7 @@ ${tutorQuotaSchema}
 @Injectable()
 class AcademyService implements OnModuleInit{
  private db=new Pool({connectionString:process.env.DATABASE_URL,max:8});
- async onModuleInit(){this.db.on('error',()=>console.error('Idle database connection interrupted'));if(!process.env.DATABASE_URL)throw Error('DATABASE_URL is required');await this.db.query(schema);}
+ async onModuleInit(){this.db.on('error',()=>console.error('Idle database connection interrupted'));if(!process.env.DATABASE_URL)throw Error('DATABASE_URL is required');await this.db.query(schema);console.info(unlimitedTutorTesting()?'Unlimited tutor testing enabled for all authenticated students':'Standard tutor quotas enabled');}
  async health(){await this.db.query('SELECT 1');return {ok:true};}
  async session(id:string){const t=randomBytes(32).toString('hex');await this.db.query("INSERT INTO academy_sessions VALUES ($1,$2,now()+interval '7 days')",[digest(t),id]);return t;}
  async register(b:any){const n=field(b?.name,80).trim();if(!n)throw new BadRequestException('Name is required');const e=email(b?.email),p=field(b?.password,128,10),id=crypto.randomUUID();

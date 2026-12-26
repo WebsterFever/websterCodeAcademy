@@ -15,9 +15,17 @@ function limit(name:string,fallback:number,max:number){
     return n;
 }
 
+// During the owner's private beta all authenticated students may ask without
+// daily or monthly caps. Set TUTOR_UNLIMITED_TEST_MODE=false before launch
+// to restore the transactional limits below.
+export function unlimitedTutorTesting(env:NodeJS.ProcessEnv=process.env){
+    return (env.TUTOR_UNLIMITED_TEST_MODE??'true').trim().toLowerCase()==='true';
+}
+
 // Reserve before calling the AI provider. All three counters update atomically;
 // if any limit is reached, the earlier increments are rolled back.
 export async function reserveTutorQuota(db:Pool,userId:string){
+    if(unlimitedTutorTesting())return {ok:true};
     const scopes=[
         {name:'global-month',period:"date_trunc('month',now() AT TIME ZONE 'UTC')::date",max:limit('TUTOR_GLOBAL_PER_MONTH',1000,100000)},
         {name:'global-day',period:"(now() AT TIME ZONE 'UTC')::date",max:limit('TUTOR_GLOBAL_PER_DAY',50,10000)},
