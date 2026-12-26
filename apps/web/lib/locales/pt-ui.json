@@ -318,5 +318,15 @@
   "roadmapIntroTitle": "JDevERP PRO – Introdução",
   "roadmapIntroSummary": "Introdução ao projeto prático de ERP.",
   "roadmapErdTitle": "JDevERP PRO – DER",
-  "roadmapErdSummary": "Modele as entidades e seus relacionamentos."
+  "roadmapErdSummary": "Modele as entidades e seus relacionamentos.",
+  "roadmapBackendProjectTitle": "JDevERP PRO – Criando o projeto back-end",
+  "roadmapBackendProjectSummary": "Crie o projeto back-end.",
+  "roadmapJpaMappingTitle": "JDevERP PRO – ORM – Mapeando Entidade JPA",
+  "roadmapJpaMappingSummary": "Mapeie entidades usando JPA.",
+  "roadmapRepositoryArchitectureTitle": "JDevERP PRO – Arquitetura do Repositório Spring Data JPA",
+  "roadmapRepositoryArchitectureSummary": "Aprenda a arquitetura de repositórios Spring Data JPA.",
+  "roadmapRepositoryAiTitle": "JDevERP PRO – Criação do Repository com IA",
+  "roadmapRepositoryAiSummary": "Crie repositórios com apoio de IA.",
+  "roadmapServiceAiTitle": "JDevERP PRO – Criação do Service com IA",
+  "roadmapServiceAiSummary": "Crie a camada de serviço com apoio de IA."
 }

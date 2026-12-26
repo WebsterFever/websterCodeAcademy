@@ -318,5 +318,15 @@
   "roadmapIntroTitle": "JDevERP PRO – Einführung",
   "roadmapIntroSummary": "Einführung in das praktische ERP-Projekt.",
   "roadmapErdTitle": "JDevERP PRO – Entity-Relationship-Diagramm (ERD)",
-  "roadmapErdSummary": "Entitäten und ihre Beziehungen modellieren."
+  "roadmapErdSummary": "Entitäten und ihre Beziehungen modellieren.",
+  "roadmapBackendProjectTitle": "JDevERP PRO – Erstellung des Back-End-Projekts",
+  "roadmapBackendProjectSummary": "Erstelle das Back-End-Projekt.",
+  "roadmapJpaMappingTitle": "JDevERP PRO – ORM – Abbildung von JPA-Entitäten",
+  "roadmapJpaMappingSummary": "Bilde Entitäten mit JPA ab.",
+  "roadmapRepositoryArchitectureTitle": "JDevERP PRO – Spring-Data-JPA-Repository-Architektur",
+  "roadmapRepositoryArchitectureSummary": "Lerne die Architektur von Spring-Data-JPA-Repositories.",
+  "roadmapRepositoryAiTitle": "JDevERP PRO – Erstellung des Repositorys mit KI",
+  "roadmapRepositoryAiSummary": "Erstelle Repositories mit KI-Unterstützung.",
+  "roadmapServiceAiTitle": "JDevERP PRO – Erstellung des Service mit KI",
+  "roadmapServiceAiSummary": "Erstelle die Serviceschicht mit KI-Unterstützung."
 }

@@ -110,13 +110,18 @@ export default async function Home(){
      {number:'04',title:'roadmapSpringTitle',summary:'roadmapSpringSummary',icon:'terminal'},
      {number:'05',title:'roadmapIntroTitle',summary:'roadmapIntroSummary',icon:'book'},
      {number:'06',title:'roadmapErdTitle',summary:'roadmapErdSummary',icon:'layout'},
+     {number:'07',title:'roadmapBackendProjectTitle',summary:'roadmapBackendProjectSummary',icon:'terminal'},
+     {number:'08',title:'roadmapJpaMappingTitle',summary:'roadmapJpaMappingSummary',icon:'box'},
+     {number:'09',title:'roadmapRepositoryArchitectureTitle',summary:'roadmapRepositoryArchitectureSummary',icon:'server'},
+     {number:'10',title:'roadmapRepositoryAiTitle',summary:'roadmapRepositoryAiSummary',icon:'spark'},
+     {number:'11',title:'roadmapServiceAiTitle',summary:'roadmapServiceAiSummary',icon:'spark'},
     ] as const).map(stage=><article className="path-stage future-stage" key={stage.number}>
      <div className="path-stage-heading"><span className="stage-number">{stage.number}</span><span className="planned-badge">{t('comingNext')}</span></div>
      <span className="path-icon spring"><Icon type={stage.icon}/></span><h3>{t(stage.title)}</h3><p className="path-stage-summary">{t(stage.summary)}</p>
      <span className="path-status">{t('contentInDevelopment')}</span>
     </article>)}
     <article className="path-stage future-stage">
-     <div className="path-stage-heading"><span className="stage-number">07</span><span className="planned-badge">{t('comingNext')}</span></div>
+     <div className="path-stage-heading"><span className="stage-number">12</span><span className="planned-badge">{t('comingNext')}</span></div>
      <span className="path-icon angular"><Icon type="layout"/></span><h3>Angular</h3><p className="path-stage-summary">{t('angularSummary')}</p>
      <ul className="path-topics"><li>{t('angularTopic1')}</li><li>{t('angularTopic2')}</li><li>{t('angularTopic3')}</li></ul>
      <span className="path-status">{t('contentInDevelopment')}</span>
