@@ -100,14 +100,19 @@ export default async function Home(){
      </details>
      <Link href={joinHref} className="foundation-cta" prefetch={false}>{signedIn?t('openCourse'):t('startLearning')} <span aria-hidden="true">→</span></Link>
     </article>
-    <article className="path-stage future-stage">
+    <article className="path-stage future-stage practical-stage">
      <div className="path-stage-heading"><span className="stage-number">02</span><span className="planned-badge">{t('comingNext')}</span></div>
+     <span className="path-icon spring"><Icon type="terminal"/></span><h3>{t('practicalJuniorJavaTitle')}</h3><p className="path-stage-summary">{t('practicalJuniorJavaSummary')}</p>
+     <span className="path-status">{t('contentInDevelopment')}</span>
+    </article>
+    <article className="path-stage future-stage">
+     <div className="path-stage-heading"><span className="stage-number">03</span><span className="planned-badge">{t('comingNext')}</span></div>
      <span className="path-icon spring"><Icon type="server"/></span><h3>Spring Boot</h3><p className="path-stage-summary">{t('springSummary')}</p>
      <ul className="path-topics"><li>{t('springTopic1')}</li><li>{t('springTopic2')}</li><li>{t('springTopic3')}</li></ul>
      <span className="path-status">{t('contentInDevelopment')}</span>
     </article>
     <article className="path-stage future-stage">
-     <div className="path-stage-heading"><span className="stage-number">03</span><span className="planned-badge">{t('comingNext')}</span></div>
+     <div className="path-stage-heading"><span className="stage-number">04</span><span className="planned-badge">{t('comingNext')}</span></div>
      <span className="path-icon angular"><Icon type="layout"/></span><h3>Angular</h3><p className="path-stage-summary">{t('angularSummary')}</p>
      <ul className="path-topics"><li>{t('angularTopic1')}</li><li>{t('angularTopic2')}</li><li>{t('angularTopic3')}</li></ul>
      <span className="path-status">{t('contentInDevelopment')}</span>

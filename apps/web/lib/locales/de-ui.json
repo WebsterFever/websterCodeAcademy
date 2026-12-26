@@ -308,5 +308,7 @@
   "plannedMembership": "Geplanter Mitgliedspreis",
   "perMonth": "Monat",
   "noBillingYet": "Die Abrechnung ist noch nicht aktiv. Bei der Registrierung erfolgt keine Zahlung.",
-  "footerNavigation": "Fußzeilennavigation"
+  "footerNavigation": "Fußzeilennavigation",
+  "practicalJuniorJavaTitle": "Praktisches Junior-Java-Projekt",
+  "practicalJuniorJavaSummary": "Wende die Java-Grundlagen in einem praktischen Projekt auf Junior-Niveau an."
 }
