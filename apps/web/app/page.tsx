@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import {lessons,modules} from '@/lib/course';
 import BrandMark from '@/components/BrandMark';
+import CommerceGallery from '@/components/CommerceGallery';
 import {readUI} from '@/lib/i18n-server';
 import {hasValidSession} from '@/lib/session';
 import type {MessageKey,Translate} from '@/lib/i18n';
@@ -25,27 +26,6 @@ function Icon({type,size=24}:{type:IconName;size?:number}){
  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[type]}</svg>;
 }
 
-function CapstonePreview({t}:{t:Translate}){
- return <figure className="capstone-preview" aria-label={t('capstonePreviewLabel')}>
-  <div className="capstone-frame">
-   <div className="capstone-frame-top"><span className="landing-window-dots"><i/><i/><i/></span><span>commerce.app</span><span className="capstone-preview-pill">{t('plannedPreview')}</span></div>
-   <div className="store-demo">
-    <div className="store-demo-header"><strong><Icon type="bag" size={18}/> MODERN <span>STORE</span></strong><span><Icon type="cart" size={19}/></span></div>
-    <div className="store-demo-hero"><div><small>{t('projectCustomer')}</small><strong>{t('projectCatalog')}</strong><span>{t('projectBrowse')}</span></div><div className="store-demo-package"><Icon type="box" size={44}/></div></div>
-    <div className="store-demo-products">
-     {(['box','bag','box'] as const).map((icon,i)=><div className={'store-demo-card product-'+i} key={i}><div className="store-demo-item"><Icon type={icon} size={30}/></div><span>{t('projectProduct')} {i+1}</span><div className="store-demo-card-bottom"><i/><span><Icon type="cart" size={12}/></span></div></div>)}
-    </div>
-   </div>
-   <div className="store-admin">
-    <div className="store-admin-icon"><Icon type="chart" size={22}/></div>
-    <div className="store-admin-copy"><strong>{t('projectAdmin')}</strong><span>{t('projectInventory')} · {t('projectOrders')}</span></div>
-    <div className="store-admin-chart" aria-hidden="true">{[38,63,49,88,65,98].map((h,i)=><i key={i} style={{height:h+'%'}}/>)}</div>
-   </div>
-   <div className="capstone-frame-footer"><span><i/> Spring Boot API</span><span>Angular</span><span>PostgreSQL</span></div>
-  </div>
-  <figcaption>{t('capstonePreviewCaption')}</figcaption>
- </figure>;
-}
 const fundamentalsGroups=[
  {range:'01–06',title:'fundamentalsBasics',summary:'stage1Summary'},
  {range:'07–11',title:'stage2Title',summary:'stage2Summary'},
@@ -79,9 +59,9 @@ export default async function Home(){
       <Link href={joinHref} prefetch={false} className="landing-primary">{joinLabel} <span aria-hidden="true">→</span></Link>
       <a href="#curriculum" className="landing-secondary">{t('viewCurriculum')}</a>
      </div>
-     <div className="landing-hero-note"><span>✓ {t('beginnerFriendly')}</span><span>✓ {t('realCompiler')}</span><span>✓ {t('teacherAudioShort')}</span></div>
+     <div className="landing-hero-note"><span>✓ {t('beginnerFriendly')}</span><span>✓ {t('realCompiler')}</span><span>✓ {t('teacherAudioShort')}</span><span>✓ {t('galleryHumanChatShort')}</span></div>
     </div>
-    <div className="landing-preview"><div className="landing-preview-tag"><span/> {t('capstoneKicker')}</div><CapstonePreview t={t}/></div>
+    <div className="landing-preview"><div className="landing-preview-tag"><span/> {t('capstoneKicker')}</div><CommerceGallery/></div>
    </div>
   </section>
 
@@ -151,7 +131,7 @@ export default async function Home(){
     <article><Icon type="server"/><h3>{t('capstoneBackend')}</h3><p>{t('capstoneBackendDesc')}</p></article>
     <article><Icon type="chart"/><h3>{t('projectAdmin')}</h3><p>{t('capstoneAdminDesc')}</p></article>
    </div></div>
-   <CapstonePreview t={t}/>
+   <CommerceGallery/>
   </section>
 
   <section className="landing-section landing-final-section" id="join">
